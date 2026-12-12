@@ -10423,7 +10423,7 @@ function folhaPecaSVG(pc, extra = {}) {
   grupos.forEach(g => g.furos.sort((a, b) => a.y - b.y));
   const dir = grupos.filter(g => g.x > W / 2), esq = grupos.filter(g => g.x <= W / 2);
   const nCadeiaDir = dir.filter(g => g.furos.length > 1).length, nCadeiaEsq = esq.filter(g => g.furos.length > 1).length;
-  const larguraDir = 10 + Math.max(0, nCadeiaDir - 1) * FOLHA.cotaEntre + (dir.length ? 16 : 0), larguraEsq = 10 + (nCadeiaEsq + 1) * FOLHA.cotaEntre;
+  const larguraDir = 10 + Math.max(0, nCadeiaDir - 1) * FOLHA.cotaEntre + (furos.length ? 16 : 0), larguraEsq = 10 + (nCadeiaEsq + 1) * FOLHA.cotaEntre;
 
   // posição da frontal: bloco centralizado na altura da coluna da esquerda (grade — regra 10)
   const bloco = 20 + H * S + 14 + E * S + 16;
@@ -10459,8 +10459,9 @@ function folhaPecaSVG(pc, extra = {}) {
     for (let i = 0; i + 1 < ys.length; i++) cotaV(Y(ys[i]), Y(ys[i + 1]), lado > 0 ? X(W) : X(0), xl, n(ys[i + 1] - ys[i])); };
   dir.filter(g => g.furos.length > 1).forEach((g, k) => cadeia(g, k, 1));
   esq.filter(g => g.furos.length > 1).forEach((g, k) => cadeia(g, k, -1));
-  if (dir.length) { const xo = X(W) + FOLHA.cotaPrimeira + Math.max(0, nCadeiaDir - 1) * FOLHA.cotaEntre + 9;
-    const ysO = [...new Set(dir.flatMap(g => g.furos.map(f => Math.round(f.y * 10) / 10)))].sort((a, b) => a - b);
+  // item 83: a altura de TODOS os furos sai nesta coluna (antes só a dos furos da metade direita; com a peça deitada faltava a dos outros)
+  if (furos.length) { const xo = X(W) + FOLHA.cotaPrimeira + Math.max(0, nCadeiaDir - 1) * FOLHA.cotaEntre + 9;
+    const ysO = [...new Set(furos.map(f => Math.round(f.y * 10) / 10))].sort((a, b) => a - b);
     [0, ...ysO].forEach(y => { ln(X(W) + 1.5, Y(y), xo - 1, Y(y), L.chamada); t(xo, Y(y) + 1, y ? n(y) : '0', 2.6); });
     t(xo + 4, Y(H) - 5, 'a partir da base', 2.2, 'middle'); }
   // posição de cada coluna de furos a partir da borda mais perto (em cima da peça)
