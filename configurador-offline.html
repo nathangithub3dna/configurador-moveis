@@ -1028,6 +1028,8 @@ body{padding-left:calc(var(--trilho) + 28px)}
       <label class="ed-linha">Puxador das portas<select data-modulo="puxador"></select></label>
       <label class="ed-linha">Material das frentes<select data-modulo="materialFrentes"></select></label>
       <label class="ed-linha">Material da caixa<select data-modulo="materialCaixa"></select></label>
+      <label class="ed-linha">Tampo<select data-modulo="topoPassante"><option value="">Topo entre as laterais (do método)</option><option value="passante">Passante: cobre as laterais e a frente, rente</option></select></label>
+      <label class="ed-linha">Frente da gaveta<select data-modulo="frenteGaveta"><option value="">Sobreposta (cobre as laterais)</option><option value="embutida">Embutida (entre as laterais)</option></select></label>
     </div>
   </section>
   <section class="ed-cat" data-cat="ajustes" data-fechada>
@@ -10371,7 +10373,7 @@ const { OrbitControls } = __OrbitControls, { CSS2DRenderer, CSS2DObject } = __CS
 /* =====================================================================
    1. REGRAS DE MARCENARIA (mm) — valem para todos os tipos de móvel
    ===================================================================== */
-const R = (({ _explicacao, ...r }) => r)({"_explicacao":{"borda":"folga das frentes nas bordas externas","entre":"folga entre duas frentes","corredica":"corrediça telescópica 45 mm: desconto de 26 mm na largura da gaveta (13 por lado)","canecoDiam":"Blum CLIP top BLUMOTION 71B3550: diâmetro, profundidade e centro do caneco a partir da borda; dobradicaBorda = distância da 1ª e da última dobradiça até a ponta da porta","folgaAltGaveta":"altura da caixa = altura da gaveta − 70 (arredondado a 10)","faixaEsgoto":"± em volta do centro do esgoto","serra":"plano de corte: espessura do disco e limpeza das bordas da chapa","dobradicasPorAltura":"quantidade de dobradiças conforme a altura da porta (null = acima do último valor)","transporteMenorLado":"transporte: padrão do projeto — o menor lado de uma peça (módulo desmontado) ou do módulo (montado) não passa disto. O projeto pode informar outro valor. [Suposição — confirmar com o veículo e as portas/escadas da obra]","densidade":"kg/m³ para o peso das peças, volumes, portas de correr e basculantes (MDF 730; fibra 900 [Provável])","embalagem":"embalagem simulada: pilha nova acima de pesoMax (kg, uma pessoa carrega) ou alturaMax (mm); margem por lado (mm). [Suposição — ajustar]","basculante":"pistão a gás: força (kg) = peso × (meia altura ÷ curso útil 91) × 1,25; 2 pistões a partir de 600 de largura; forças de mercado 60–140 N (Soprano/Completa)","dobradicasPorPeso":"Blum: 4–6 kg → 2, 6–12 kg → 3 (porta até 600 de largura); 22 kg → 5, 27 → 6, 32 → 7 em portas altas; 17 kg → 4 [Provável — interpolado]. Vale o maior entre altura, peso e distância máxima.","dobradicaDistMax":"Duratex: no máximo 60 cm entre dobradiças","dobradicaLarguraExtra":"Blum: porta mais larga que 600 ganha 1 dobradiça","minifix":"Minifix 15 (Häfele/Würth/Zinni): tambor Ø15 na face da peça que encosta, a 34 da ponta, prof. 12 (MDF 15) / 13,5 (MDF 18); canal Ø8 no topo até o tambor; pino Ø5 na face da outra peça [Provável prof. 11]","cavilha":"Cavilha 8 × 30: furo Ø8, 1/3 na face (10) e 2/3 no topo (20) (manual Zinni); ao lado do minifix, a 32 dele","fitaEsp":"espessura da fita de borda (mm): 0,45 é o padrão de mercado em BP [Suposição — o Nathan pediu o padrão; confirmar com a loja]","lojaPadrao":"perfil de loja usado enquanto as lojas não respondem: descontaFita = a loja recebe a medida final e desconta a fita sozinha [Suposição — perguntar à loja]","cantoFolga":"canto do L: folga mínima entre as portas de duas paredes; menos que isso → aviso com sugestão de enchimento (cego) [Suposição — confirmar com o montador]","orcamento":"padrões do orçamento (%, dias): markup 15–25% sobre o material, lucro 10–20% sobre a mão de obra, sinal 50% (guia de precificação, pesquisa F9). Impostos: o Nathan informa. Taxa por hora não tem padrão: o Nathan preenche."},"borda":1.5,"entre":3,"corredica":13,"corredicas":[250,300,350,400,450,500,550],"canecoDiam":35,"canecoProf":13,"canecoBorda":22,"dobradicaBorda":100,"enchimento":25,"sarrafo":60,"travessa":100,"recuoPrat":20,"folgaPrat":1,"folgaPratVidro":2,"espVidroPrat":6,"folgaFundoPrat":6,"folgaAltGaveta":70,"folgaPisoGaveta":12,"faixaEsgoto":75,"portaMaxLarg":600,"angMaxDobradica":105,"puxadorComp":160,"chapa":[2750,1850],"aproveitamento":0.85,"perdaFita":1.1,"serra":4,"refilo":10,"dobradicasPorAltura":[{"ateAltura":900,"quantidade":2},{"ateAltura":1600,"quantidade":3},{"ateAltura":null,"quantidade":4}],"transporteMenorLado":1220,"densidade":{"mdf":730,"hdf":900},"embalagem":{"pesoMax":25,"alturaMax":150,"margem":20},"basculante":{"cursoPistao":91,"fatorSeguranca":1.25,"larguraDoisPistoes":600,"forcas":[60,80,100,120,140]},"dobradicasPorPeso":[{"atePeso":6,"quantidade":2},{"atePeso":12,"quantidade":3},{"atePeso":17,"quantidade":4},{"atePeso":22,"quantidade":5},{"atePeso":27,"quantidade":6},{"atePeso":32,"quantidade":7}],"dobradicaDistMax":600,"dobradicaLarguraExtra":600,"minifix":{"distancia":34,"tamborDiam":15,"tamborProf":{"15":12,"18":13.5},"pinoFaceDiam":5,"pinoFaceProf":11,"canalTopoDiam":8},"cavilha":{"diam":8,"comp":30,"profFace":10,"profTopo":20,"desvio":32},"fitaEsp":0.45,"lojaPadrao":{"nome":"Loja padrão (sem perfil)","descontaFita":true},"cantoFolga":50,"orcamento":{"markup":20,"lucro":15,"impostos":0,"sinal":50,"prazoDias":30,"validadeDias":15}});
+const R = (({ _explicacao, ...r }) => r)({"_explicacao":{"borda":"folga das frentes nas bordas externas","entre":"folga entre duas frentes","folgaEmbutida":"frente da gaveta embutida (entre as laterais): folga em volta da frente, contra a caixa","corredica":"corrediça telescópica 45 mm: desconto de 26 mm na largura da gaveta (13 por lado)","canecoDiam":"Blum CLIP top BLUMOTION 71B3550: diâmetro, profundidade e centro do caneco a partir da borda; dobradicaBorda = distância da 1ª e da última dobradiça até a ponta da porta","folgaAltGaveta":"altura da caixa = altura da gaveta − 70 (arredondado a 10)","faixaEsgoto":"± em volta do centro do esgoto","serra":"plano de corte: espessura do disco e limpeza das bordas da chapa","dobradicasPorAltura":"quantidade de dobradiças conforme a altura da porta (null = acima do último valor)","transporteMenorLado":"transporte: padrão do projeto — o menor lado de uma peça (módulo desmontado) ou do módulo (montado) não passa disto. O projeto pode informar outro valor. [Suposição — confirmar com o veículo e as portas/escadas da obra]","densidade":"kg/m³ para o peso das peças, volumes, portas de correr e basculantes (MDF 730; fibra 900 [Provável])","embalagem":"embalagem simulada: pilha nova acima de pesoMax (kg, uma pessoa carrega) ou alturaMax (mm); margem por lado (mm). [Suposição — ajustar]","basculante":"pistão a gás: força (kg) = peso × (meia altura ÷ curso útil 91) × 1,25; 2 pistões a partir de 600 de largura; forças de mercado 60–140 N (Soprano/Completa)","dobradicasPorPeso":"Blum: 4–6 kg → 2, 6–12 kg → 3 (porta até 600 de largura); 22 kg → 5, 27 → 6, 32 → 7 em portas altas; 17 kg → 4 [Provável — interpolado]. Vale o maior entre altura, peso e distância máxima.","dobradicaDistMax":"Duratex: no máximo 60 cm entre dobradiças","dobradicaLarguraExtra":"Blum: porta mais larga que 600 ganha 1 dobradiça","minifix":"Minifix 15 (Häfele/Würth/Zinni): tambor Ø15 na face da peça que encosta, a 34 da ponta, prof. 12 (MDF 15) / 13,5 (MDF 18); canal Ø8 no topo até o tambor; pino Ø5 na face da outra peça [Provável prof. 11]","cavilha":"Cavilha 8 × 30: furo Ø8, 1/3 na face (10) e 2/3 no topo (20) (manual Zinni); ao lado do minifix, a 32 dele","fitaEsp":"espessura da fita de borda (mm): 0,45 é o padrão de mercado em BP [Suposição — o Nathan pediu o padrão; confirmar com a loja]","lojaPadrao":"perfil de loja usado enquanto as lojas não respondem: descontaFita = a loja recebe a medida final e desconta a fita sozinha [Suposição — perguntar à loja]","cantoFolga":"canto do L: folga mínima entre as portas de duas paredes; menos que isso → aviso com sugestão de enchimento (cego) [Suposição — confirmar com o montador]","orcamento":"padrões do orçamento (%, dias): markup 15–25% sobre o material, lucro 10–20% sobre a mão de obra, sinal 50% (guia de precificação, pesquisa F9). Impostos: o Nathan informa. Taxa por hora não tem padrão: o Nathan preenche."},"borda":1.5,"entre":3,"folgaEmbutida":2,"corredica":13,"corredicas":[250,300,350,400,450,500,550],"canecoDiam":35,"canecoProf":13,"canecoBorda":22,"dobradicaBorda":100,"enchimento":25,"sarrafo":60,"travessa":100,"recuoPrat":20,"folgaPrat":1,"folgaPratVidro":2,"espVidroPrat":6,"folgaFundoPrat":6,"folgaAltGaveta":70,"folgaPisoGaveta":12,"faixaEsgoto":75,"portaMaxLarg":600,"angMaxDobradica":105,"puxadorComp":160,"chapa":[2750,1850],"aproveitamento":0.85,"perdaFita":1.1,"serra":4,"refilo":10,"dobradicasPorAltura":[{"ateAltura":900,"quantidade":2},{"ateAltura":1600,"quantidade":3},{"ateAltura":null,"quantidade":4}],"transporteMenorLado":1220,"densidade":{"mdf":730,"hdf":900},"embalagem":{"pesoMax":25,"alturaMax":150,"margem":20},"basculante":{"cursoPistao":91,"fatorSeguranca":1.25,"larguraDoisPistoes":600,"forcas":[60,80,100,120,140]},"dobradicasPorPeso":[{"atePeso":6,"quantidade":2},{"atePeso":12,"quantidade":3},{"atePeso":17,"quantidade":4},{"atePeso":22,"quantidade":5},{"atePeso":27,"quantidade":6},{"atePeso":32,"quantidade":7}],"dobradicaDistMax":600,"dobradicaLarguraExtra":600,"minifix":{"distancia":34,"tamborDiam":15,"tamborProf":{"15":12,"18":13.5},"pinoFaceDiam":5,"pinoFaceProf":11,"canalTopoDiam":8},"cavilha":{"diam":8,"comp":30,"profFace":10,"profTopo":20,"desvio":32},"fitaEsp":0.45,"lojaPadrao":{"nome":"Loja padrão (sem perfil)","descontaFita":true},"cantoFolga":50,"orcamento":{"markup":20,"lucro":15,"impostos":0,"sinal":50,"prazoDias":30,"validadeDias":15}});
 // Puxadores reais (medidas do fabricante; "conf" = medida não publicada, estimada — confirmar na loja)
 const PUXADORES = Object.fromEntries(Object.entries({"1":{"ref":"pux-hettich-brema-128","rot":"Hettich Brema 128 · inox escovado","modelo":"barra","furacao":128,"comp":140,"larg":14,"proj":35,"cor":"#b9bec2"},"2":{"ref":"pux-hettich-como-320","rot":"Hettich Como 320 · inox escovado","modelo":"barra","furacao":320,"comp":332,"larg":26,"proj":45,"cor":"#b9bec2"},"3":{"ref":"pux-zen-citizen-96","rot":"Zen Citizen 96 · gold escovado","modelo":"barra","furacao":96,"comp":130,"larg":12,"proj":30,"cor":"#c8a35e","conf":"largura e saliência"},"4":{"ref":"pux-zen-elemento-128","rot":"Zen Elemento G 128 · preto fosco","modelo":"bloco","furacao":128,"comp":192,"larg":30,"proj":18,"cor":"#2a2c2e"},"5":{"ref":"pux-zen-shell-64","rot":"Zen Shell 64 (concha) · gold escovado","modelo":"concha","furacao":64,"comp":90,"larg":34,"proj":24,"cor":"#c8a35e","conf":"largura e saliência"},"6":{"ref":"pux-perfil-g-18x30","rot":"Perfil G 18 × 30 (cava na borda) · alumínio","modelo":"perfil","furacao":0,"comp":0,"larg":30,"proj":0,"reducao":20,"cor":"#c3c7ca","conf":"encaixe de 10 mm na borda da porta (a porta fica 20 mm mais curta) — medida suposta, conferir na peça"}}).map(([k, v]) => [k, { ...v, cor: parseInt(v.cor.slice(1), 16) }]));
 const opcoesPuxador = Object.entries(PUXADORES).filter(([,v]) => v.modelo !== 'perfil').map(([k,v]) => [Number(k), v.rot]);   // perfil de borda: só no Móvel livre e no ambiente (núcleo)
@@ -10678,14 +10680,20 @@ registrarEscolha({ grupo:'frente', id:'correr', rotulo:'Correr', ordem:40, icone
 registrarFrente({ id:'gaveta', gerar(ctx, g) { ctx.gavetaExterna(g); } });
 
 function fazerGavetaExterna(ctx, g) {
-  const { E, t, tf, P, zFr, Dc, add, ferr, cont, folga, m } = ctx;
+  const { E, t, tf, P, Dc, add, ferr, cont, folga, m, embutida, topoRente } = ctx;
+  // frente embutida (item 80): a frente fica entre as laterais, na face do móvel, e a caixa da gaveta começa atrás dela
+  const zFr = embutida ? ctx.zFr - t : ctx.zFr, fe = tipo => tipo === 'externa' ? R.folgaEmbutida : R.entre/2;
   const i = cont.gaveta++, k = i + 1;
-  const h = g.fy1 - g.fy0, Lc = [...R.corredicas].reverse().find(cc => cc <= Dc - 10), px = m.puxadorGaveta, proj = px.proj;
+  // altura de referência da caixa: a da face do vão (o tampo passante come a espessura do topo da face, não do espaço interno)
+  const h = g.fy1 - g.fy0 + (topoRente && g.b.cima === 'externa' ? t : 0), Lc = [...R.corredicas].reverse().find(cc => cc <= (embutida ? Dc - t : Dc) - 10), px = m.puxadorGaveta, proj = px.proj;
   const mov = { tipo:'gaveta', idx:i, curso:(Lc||0)*0.9 };
   const perfil = px.modelo === 'perfil', toque = px.modelo === 'toque';   // perfil de borda: frente mais curta, perfil em cima
-  const fy0 = g.fy0 + folga(g.b.baixo), fy1 = g.fy1 - folga(g.b.cima) - (perfil ? px.reducao : 0), fx0 = g.fx0 + folga(g.b.esq), fx1 = g.fx1 - folga(g.b.dir);
+  const red = perfil ? px.reducao : 0;
+  const [fy0, fy1, fx0, fx1] = embutida ? [g.iy0 + fe(g.b.baixo), g.iy1 - fe(g.b.cima) - red, g.ix0 + fe(g.b.esq), g.ix1 - fe(g.b.dir)]
+    : [g.fy0 + folga(g.b.baixo), g.fy1 - folga(g.b.cima) - red, g.fx0 + folga(g.b.esq), g.fx1 - folga(g.b.dir)];
+  const zF0 = embutida ? zFr : ctx.zFr, zF1 = embutida ? ctx.zFr : P;   // espessura da frente
   const wf = fx1 - fx0, xm = (g.fx0 + g.fx1)/2, ym = (fy0 + fy1)/2;
-  const frente = add({ id:`gaveta-${k}-frente`, nome:`Frente da gaveta ${k}`, nomeLista:'Frente da gaveta', cat:'frente', a:wf, b:fy1-fy0, fita:[2,2], box:[fx0,fx1,fy0,fy1,zFr,P], mov,
+  const frente = add({ id:`gaveta-${k}-frente`, nome:`Frente da gaveta ${k}`, nomeLista:'Frente da gaveta', cat:'frente', a:wf, b:fy1-fy0, fita:[2,2], box:[fx0,fx1,fy0,fy1,zF0,zF1], mov,
     des:{ w:wf, h:fy1-fy0, fita:['t','b','l','r'], vista:'Vista pela face interna', furos: perfil || toque ? [] : [-1,1].map(sn => ({ x:wf/2+sn*px.furacao/2, y:ym-fy0, d:5, prof:0, tipo:'puxador' })) } });
   if (!Lc) { E.push('Não cabe corrediça na profundidade da caixa.'); return; }
   const hb = Math.floor((h - R.folgaAltGaveta)/10)*10;
@@ -10702,7 +10710,7 @@ function fazerGavetaExterna(ctx, g) {
   const yc = yb + hb/2;
   ferr({ id:`gaveta-${k}-corredica-esq`, nome:`Corrediça ${Lc} mm esquerda`, box:[g.ix0,xg0,yc-22.5,yc+22.5,zg0,zFr], ref:'kit-corredica-45' });
   ferr({ id:`gaveta-${k}-corredica-dir`, nome:`Corrediça ${Lc} mm direita`, box:[xg1,g.ix1,yc-22.5,yc+22.5,zg0,zFr], ref:'kit-corredica-45' });
-  if (perfil) ferr({ id:`gaveta-${k}-puxador`, nome:`Perfil puxador da gaveta ${k}`, forma:{ tipo:'puxador', dir:'h', modelo:'perfil' }, cor:px.cor, ref:px.ref, comp:wf, larg:px.reducao, box:[fx0,fx1,fy1,fy1+px.reducao,zFr,P], mov, expPai:frente.id, obs:`${px.rot}: cortar com ${fmt(wf)} mm.` });
+  if (perfil) ferr({ id:`gaveta-${k}-puxador`, nome:`Perfil puxador da gaveta ${k}`, forma:{ tipo:'puxador', dir:'h', modelo:'perfil' }, cor:px.cor, ref:px.ref, comp:wf, larg:px.reducao, box:[fx0,fx1,fy1,fy1+px.reducao,zF0,zF1], mov, expPai:frente.id, obs:`${px.rot}: cortar com ${fmt(wf)} mm.` });
   else if (toque) fazerFechoToque(ctx, { id:`gaveta-${k}-fecho-toque`, nome:`Fecho toque da gaveta ${k}`, x:xm, y:yc, z0:zg0 - 10, z1:zg0 });   // atrás da traseira, no meio
   else ferr({ id:`gaveta-${k}-puxador`, nome:`Puxador da gaveta ${k}`, forma:{ tipo:'puxador', dir:'h', modelo:px.modelo, furacao:px.furacao }, cor:px.cor, ref:px.ref, box:[xm-px.comp/2,xm+px.comp/2,ym-px.larg/2,ym+px.larg/2,P,P+proj], mov, expPai:frente.id });
 }
@@ -11113,7 +11121,7 @@ registrarEscolha({ grupo:'conteudo', id:'vassoura+sapateira', legado:true, rotul
    Devolve true quando o fundo é sobreposto (ele sai depois da árvore, em fundo.js, dividido conforme a chapa). */
 
 function fazerCaixa(ctx) {
-  const { DcC, H, H0, HB, RD, W, add, c, entre, rasgo, rod, t, tf, xa, xb, yBase, yLat0, yLat1, zFr, zFundo, zfC } = ctx;
+  const { DcC, H, H0, HB, P, RD, W, add, c, entre, rasgo, rod, t, tf, topoRente, topoSobre, xa, xb, yBase, yLat0, yLat1, zFr, zFundo, zfC } = ctx;
   let fundoPendente = false;
   // CAIXA
   const Hl = yLat1 - yLat0, xC0 = entre ? xa : xa + t, xC1 = entre ? xb : xb - t, WC = xC1 - xC0;
@@ -11123,7 +11131,11 @@ function fazerCaixa(ctx) {
   if (c.topo === 'travessas') {
     add({ id:'travessa-frontal', nome:'Travessa superior frontal', nomeLista:'Travessa superior frontal', cat:'caixa', a:WC, b:R.travessa, fita:[1,0], box:[xC0,xC1,H-t,H,zFr-R.travessa,zFr], des:{ w:WC, h:R.travessa, fita:['b'], frente:'b', vista:'Vista de cima' } });
     add({ id:'travessa-traseira', nome:'Travessa superior traseira', nomeLista:'Travessa superior traseira', cat:'caixa', a:WC, b:R.travessa, box:[xC0,xC1,H-t,H,zfC,zfC+R.travessa], des:{ w:WC, h:R.travessa, vista:'Vista de cima' } });
-  } else add({ id:'topo', nome:'Topo', nomeLista:'Topo', cat:'caixa', a:WC, b:DcC, fita:entre ? [1,2] : [1,0], box:[xC0,xC1,H-t,H,zfC,zFr], des:{ w:WC, h:DcC, fita:['b'], frente:'b', vista:'Vista de cima' } });
+  } else {
+    // topo passante (item 80): cobre as laterais e vai rente até a face das frentes
+    const xT0 = topoSobre ? xa : xC0, xT1 = topoSobre ? xb : xC1, zT1 = topoRente ? P : zFr, WT = xT1 - xT0, DT = zT1 - zfC;
+    add({ id:'topo', nome:'Topo', nomeLista:'Topo', cat:'caixa', a:WT, b:DT, fita:topoSobre ? [1,2] : [1,0], box:[xT0,xT1,H-t,H,zfC,zT1], des:{ w:WT, h:DT, fita:['b'], frente:'b', vista:'Vista de cima' } });
+  }
   if (rod && RD > 0) {
     const rec = c.rodape.recuo;
     add({ id:'rodape-frontal', nome:'Rodapé frontal', nomeLista:'Rodapé', cat:'caixa', a:WC, b:RD, box:[xC0,xC1,0,RD,zFr-rec-t,zFr-rec], des:{ w:WC, h:RD, vista:'Vista de frente' } });
@@ -11387,7 +11399,8 @@ function calcularFixacoes(pecas) {
    e os rasgos do fundo encaixado. Roda depois do ajuste por peça, para os furos saírem na peça real. */
 
 function fazerFuracao(ctx) {
-  const { H, c, entre, ferr, pecas, rasgo, t, tf, xa, xb, zFr, zFundo, zf } = ctx;
+  const { H, c, entre, ferr, pecas, rasgo, t, tf, topoSobre, embutida, xa, xb, zFr, zFundo, zf } = ctx;
+  const zCor = embutida ? zFr - t : zFr;   // frente da gaveta embutida: a corrediça começa atrás dela
   // FURAÇÃO DAS LATERAIS (montagem, pinos, calços, corrediças)
   if (c.furarLaterais) ['esq','dir'].forEach(lado => {
     const lat = pecas.find(q => q.papel === 'lateral' && q.lado === lado); if (!lat) return;
@@ -11395,7 +11408,7 @@ function fazerFuracao(ctx) {
     const X = z => lado === 'esq' ? lz1 - z : z - lz0, Y = y => y - ly0;
     const furos = [], linhas = [], furo = (z,y,d,prof,tipo) => furos.push({ x:X(z), y:Y(y), d, prof, tipo });
     const xIn = lado === 'esq' ? xa + t : xb - t, encosta = pc => Math.abs((lado === 'esq' ? pc.box[0] : pc.box[1]) - xIn) < 0.6;
-    pecas.filter(q => ((q.papel === 'base' && !entre) || q.papel === 'divisoria' || (q.papel === 'topo' && !entre)) && encosta(q)).forEach(b => {
+    pecas.filter(q => ((q.papel === 'base' && !entre) || q.papel === 'divisoria' || (q.papel === 'topo' && !topoSobre)) && encosta(q)).forEach(b => {
       const za = Math.max(lz0, b.box[4]), zb = Math.min(lz1, b.box[5]);
       const yc = (b.box[2]+b.box[3])/2, zs = [zb-50,(za+zb)/2,za+50], J = c.juncao || 'parafuso';
       if (J === 'parafuso') { if (b.papel !== 'topo') zs.forEach(z => furo(z,yc,4,0,'montagem')); return; }
@@ -11435,10 +11448,10 @@ function fazerFuracao(ctx) {
       else for (let y = y0 - 32*Math.floor((y0 - ly0)/32); y < ly1; y += 32) pino(z, y);
     }));
     pecas.filter(q => q.papel === 'dobradica' && q.mov?.lado === lado && Math.abs(q.mov.pivX - (lado === 'esq' ? xa : xb)) < 0.6).forEach(h => { const yc = (h.box[2]+h.box[3])/2; [yc-16, yc+16].forEach(y => furo(zFr-37, y, 3, 10, 'calco')); });
-    pecas.filter(q => q.papel === 'corredica' && q.lado === lado && Math.abs((lado === 'esq' ? q.box[0] : q.box[1]) - xIn) < 0.6).forEach(cr => { const yc = (cr.box[2]+cr.box[3])/2; linhas.push({ x1:X(zFr), y1:Y(yc), x2:X(cr.box[4]), y2:Y(yc), txt:'eixo da corrediça' }); [zFr-37, cr.box[4]+37].forEach(z => furo(z, yc, 3, 10, 'corredica')); });
+    pecas.filter(q => q.papel === 'corredica' && q.lado === lado && Math.abs((lado === 'esq' ? q.box[0] : q.box[1]) - xIn) < 0.6).forEach(cr => { const yc = (cr.box[2]+cr.box[3])/2; linhas.push({ x1:X(zCor), y1:Y(yc), x2:X(cr.box[4]), y2:Y(yc), txt:'eixo da corrediça' }); [zCor-37, cr.box[4]+37].forEach(z => furo(z, yc, 3, 10, 'corredica')); });
     lat.des.furos = furos; lat.des.linhas = linhas;
   });
-  if (c.furarLaterais && entre) ['base','topo'].forEach(pp => { const pc = pecas.find(q => q.papel === pp); if (!pc) return;
+  if (c.furarLaterais && topoSobre) (entre ? ['base','topo'] : ['topo']).forEach(pp => { const pc = pecas.find(q => q.papel === pp); if (!pc) return;
     const fur = [];
     for (const xx of [t/2, pc.box[1]-pc.box[0]-t/2]) for (const z of [pc.box[5]-50, (pc.box[4]+pc.box[5])/2, pc.box[4]+50]) fur.push({ x:xx, y:pc.box[5] - z, d:4, prof:0, tipo:'montagem' });
     pc.des.furos = fur; });
@@ -11480,10 +11493,14 @@ function gerarModuloV3(m, contrato = {}) {
   const xa = eE, xb = L - eD, W = xb - xa, Wi = W - 2*t;
   const rod = c.apoio === 'rodape', RD = rod ? c.rodape.altura : 0;
   const yBase = rod ? RD : c.pes, yApoio = rod ? 0 : c.pes;
-  const yLat0 = entre ? yBase + t : yApoio, yLat1 = entre ? H - t : H;
+  // TAMPO PASSANTE (item 80): só o topo passa por cima das laterais e vai rente até a frente; a base fica como está
+  const topoRente = !!c.topoPassante && c.topo !== 'travessas', topoSobre = entre || topoRente;
+  // FRENTE DA GAVETA EMBUTIDA (item 80): a caixa vai até a frente e a frente da gaveta fica entre as laterais
+  const embutida = c.frenteGaveta === 'embutida';
+  const yLat0 = entre ? yBase + t : yApoio, yLat1 = topoSobre ? H - t : H;
   // fundo sobreposto: caixa começa atrás do fundo; fundo em rasgo: caixa vai até a parede e o fundo entra recuado
   const rasgo = c.fundo.tipo === 'rasgo', zFundo = rasgo ? c.fundo.recuo : 0;
-  const zfC = rasgo ? 0 : tf, zFr = P - t, DcC = zFr - zfC;           // peças da caixa
+  const zfC = rasgo ? 0 : tf, zFr = embutida ? P : P - t, DcC = zFr - zfC;           // peças da caixa
   const zf = rasgo ? zFundo + tf : tf, Dc = zFr - zf;                  // espaço útil (na frente do fundo)
   const add = o => {
     const pc = Object.assign({ lista:true, mov:null, obs:'', esp:t, mat:'mdf-ru-branco', fita:[0,0] }, o);
@@ -11496,7 +11513,7 @@ function gerarModuloV3(m, contrato = {}) {
   const cont = { porta:0, gaveta:0, vao:0, divV:0, divH:0, trav:0 };
   // o que as partes do módulo (caixa, árvore, frentes, conteúdos, fundo, furação…) enxergam; o resto entra depois da árvore
   const ctx = { contrato, m, c, amb, entre, t, tf, L, H0, P, HB, H, montado, limT, Tpeca, eE, eD, xa, xb, W, Wi, rod, RD, yBase, yApoio,
-    yLat0, yLat1, rasgo, zFundo, zfC, zFr, DcC, zf, Dc, E, A, pecas, add, ferr, cont };
+    yLat0, yLat1, topoRente, topoSobre, embutida, rasgo, zFundo, zfC, zFr, DcC, zf, Dc, E, A, pecas, add, ferr, cont };
 
   // CAIXA — nucleo/caixa.js
   ctx.fundoPendente = fazerCaixa(ctx);
@@ -11504,7 +11521,7 @@ function gerarModuloV3(m, contrato = {}) {
   // ÁRVORE DE VÃOS
   const colunas = [], juntasFundo = [];                                            // vãos de 1º nível na horizontal (travessas de fixação)
   const ventilacao = [];
-  const regiao0 = { ix0:xa+t, ix1:xb-t, iy0:yBase+t, iy1:H-t, fx0:xa, fx1:xb, fy0:yBase, fy1:H, b:{ esq:'externa', dir:'externa', baixo:'externa', cima:'externa' } };
+  const regiao0 = { ix0:xa+t, ix1:xb-t, iy0:yBase+t, iy1:H-t, fx0:xa, fx1:xb, fy0:yBase, fy1:topoRente ? H - t : H, b:{ esq:'externa', dir:'externa', baixo:'externa', cima:'externa' } };
   const folga = tipo => tipo === 'externa' ? R.borda : R.entre/2;
   const dp = Dc - R.recuoPrat - R.folgaFundoPrat;
 
@@ -11526,6 +11543,9 @@ function gerarModuloV3(m, contrato = {}) {
   Object.assign(ctx, { folga, eixos, mesmoEixo, regiao0, ventilacao, colunas, juntasFundo, regioes, dp, percorrer, vao,
     porta, prateleira, portasCorrer, basculante, gavetaExterna, gavetasInternas });
   percorrer(m.raiz, regiao0, 0);
+  if (embutida && pecas.some(q => q.cat === 'frente' && !/^gaveta-\d+-frente$/.test(q.id)))
+    E.push('Frente embutida por enquanto vale só para gaveta: portas e basculantes ficariam 18 mm para fora. Use "Frente da gaveta: sobreposta" neste móvel.');
+  if (c.topoPassante && c.topo === 'travessas') A.push('Tampo passante não vale com topo em travessas: o topo ficou como estava.');
 
   fazerFundoSobreposto(ctx);        // nucleo/fundo.js
 
@@ -14896,7 +14916,7 @@ function montarEditorModulo() {
   // medidas e construção do módulo
   const valor = { largura:m.largura, altura:m.altura, profundidade:m.profundidade, beiral:m.construcao?.beiral ?? 0,
     metodo:m.metodo, entrega:m.entrega || 'desmontado', puxador:Object.keys(PUXADORES).find(k => PUXADORES[k].ref === m.puxadorPorta?.ref) || '1',
-    materialFrentes:m.materiais?.frentes || 'mdf-ru-branco', materialCaixa:m.materiais?.caixa || '' };
+    materialFrentes:m.materiais?.frentes || 'mdf-ru-branco', materialCaixa:m.materiais?.caixa || '', topoPassante:m.construcao?.topoPassante ? 'passante' : '', frenteGaveta:m.construcao?.frenteGaveta === 'embutida' ? 'embutida' : '' };
   const opcoes = {
     metodo: Object.entries(METODOS_CONSTRUCAO.metodos).map(([k, v]) => [k, v.nome]),
     puxador: Object.entries(PUXADORES).map(([k, v]) => [k, v.rot]),
@@ -15065,6 +15085,9 @@ $('form').addEventListener('change', e => {
     if (k === 'entrega') m.entrega = v;
     if (k === 'puxador') { m.puxadorPorta = { ...PUXADORES[v], altura: m.puxadorPorta?.altura ?? 1050 }; m.puxadorGaveta = { ...PUXADORES[v] }; }   // o mesmo modelo nas portas e nas gavetas (o perfil de borda corre nas duas)
     if (k === 'materialFrentes') m.materiais = { ...m.materiais, frentes: v };
+    // item 80: tampo passante e frente da gaveta embutida ficam na construção do módulo (não somem ao trocar o método)
+    if (k === 'topoPassante') { m.construcao = { ...m.construcao, topoPassante: true }; if (!v) delete m.construcao.topoPassante; }
+    if (k === 'frenteGaveta') { m.construcao = { ...m.construcao, frenteGaveta: 'embutida' }; if (!v) delete m.construcao.frenteGaveta; }
     if (k === 'materialCaixa') { m.materiais = { ...m.materiais, caixa: v }; if (!v) delete m.materiais.caixa; }
   });
   if (kv) mudarModulo(m => {
