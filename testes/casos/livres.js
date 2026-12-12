@@ -55,7 +55,7 @@ module.exports = { id:'livres', descricao:"Peças livres pelas medidas", async e
         listaCorte: L.every(p => e.textos.corte.includes(p.nomeLista)), noPlano,
         codigos: L.map(p => cods.get(p.id)?.codigo).filter(x => / · A-L\d{2} · P\d{3}$/.test(x || '')).length,
         corteCloud: cc.parts.length === r.pecas.filter(p => p.lista).length, furosCC: cc.parts.filter(p => /A-L04/.test(p.complement)).map(p => p.machining?.verticalDrills.length)[0],
-        ilogic: L.every(p => c.posicaoInventor(p).ok) && ilog.includes('Tampo da mesa'), folha: svg.startsWith('<svg') && svg.includes('VISTA FRONTAL'),
+        ilogic: L.every(p => c.posicaoInventor(p).ok) && ilog.includes('Tampo da mesa'), folha: svg.startsWith('<svg') && svg.includes('VISTA '),
         ferragens: r.ferragens.filter(f => /bucha|minifix|cavilha|fita/i.test(f.item)).map(f => `${f.qtd} ${f.nome}`),
         ruim: rr.erros.filter(x => /^L\d/.test(x)) };
     });

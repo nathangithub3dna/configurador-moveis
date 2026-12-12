@@ -65,7 +65,7 @@ $('copIlogic').addEventListener('click', () => { if (!estado.res.erros.length) c
 $('btnPdf').addEventListener('click', async () => {
   if (estado.res.erros.length || !window.jspdf) return;
   toast('Montando as folhas…');
-  try { salvar(slug() + '-folhas-A3.pdf', await folhasPDF(pecasComFolha(), extraFolha)); } catch (e) { toast('Falha ao montar as folhas.'); }
+  try { salvar(slug() + '-folhas-A3.pdf', await pdfDasFolhas()); } catch (e) { toast('Falha ao montar as folhas.'); }
 });
 $('btnPdf2').addEventListener('click', baixarPDF);
 // o projeto como texto (.json): com erro, salva só o projeto para continuar depois (sem peças, que estão inconsistentes)
@@ -98,7 +98,7 @@ $('btnZip').addEventListener('click', async () => {
     zip.file('pedido-loja-de-corte.csv', csvLoja());
     zip.file('lista-de-compras.csv', csvCompras());
     if (window.jspdf) {
-      zip.file('desenhos-folhas-A3.pdf', await folhasPDF(pecasComFolha(), extraFolha));
+      zip.file('desenhos-folhas-A3.pdf', await pdfDasFolhas());
       zip.file('lista-e-plano-de-corte.pdf', gerarPDF({ semDesenhos:true }));
     }
     zip.file('inventor-gerar-pecas.iLogicVb', gerarILogic());

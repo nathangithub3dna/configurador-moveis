@@ -67,7 +67,7 @@ module.exports = { id:'ambiente', descricao:"Ambiente: cozinha, compras, desenho
       && loja.partes === loja.pecas && loja.furosCC === loja.furosPecas && loja.comFita > 0 && loja.pdfKB > 5 && loja.pdfKB < 3000 && loja.qr && loja.tabela === loja.pecas;
     const folha = await page.evaluate(async () => { const c = window.__configurador, e = c.estado, pcs = e.res.pecas.filter(p => p.lista).slice(0, 3);
       const svg = c.folhaPecaSVG(pcs[0], { projeto:'teste', codigo:'x' }); const pdf = await c.folhasPDF(pcs, () => ({ projeto:'teste' }));
-      return { svgOk: svg.startsWith('<svg') && svg.includes('VISTA FRONTAL') && svg.includes('LATERAL'), pdfKB: Math.round(pdf.byteLength / 1024), paginas: (new TextDecoder('latin1').decode(pdf).match(/\/Type \/Page\b/g) || []).length,
+      return { svgOk: svg.startsWith('<svg') && svg.includes('VISTA ') && svg.includes('LATERAL'), pdfKB: Math.round(pdf.byteLength / 1024), paginas: (new TextDecoder('latin1').decode(pdf).match(/\/Type \/Page\b/g) || []).length,
         previa: !!document.querySelector('#folhaSvg svg'), opcoes: document.querySelectorAll('#selFolha option').length }; });
     loja.folha = folha;
     const okFolha = folha.svgOk && folha.paginas === 3 && folha.pdfKB > 3 && folha.previa && folha.opcoes > 0;

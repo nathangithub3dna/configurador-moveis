@@ -28,8 +28,16 @@ $('btnCorteCloud').addEventListener('click', () => {
 mostrarLoja();
 
 /* ---------- Folha A3 da peça (5c parte 2): prévia e PDF de todas ---------- */
-function extraFolha(pc) { const r = rotuloDocumento(estado.projeto); return { projeto: estado.projeto.nome, codigo: estado.codigos?.get(pc.id)?.codigo || '', rev: r.rev, aviso: r.fabricar ? '' : r.longo }; }
-function pecasComFolha() { const r = estado.res; return r ? listaDesenhos(r.pecas).map(it => it.pc) : []; }
+function extraFolha(pc) { const r = rotuloDocumento(estado.projeto); return { projeto: estado.projeto.nome, codigo: estado.codigos?.get(pc.id)?.codigo || '', rev: r.rev, aviso: r.fabricar ? '' : r.longo, todas: estado.res?.pecas.filter(q => q.lista) || [] }; }
+// capa das folhas (item 83): o móvel montado e a lista de todas as peças com código, medida, material e fita
+function capaFolhas() { const r = estado.res, rot = rotuloDocumento(estado.projeto), p = estado.projeto.parametros; if (!r) return null;
+  const itens = listaDesenhos(r.pecas).map(it => ({ pc:it.pc, qtd:it.qtd, nome:it.titulo, ids:it.ids, codigo:estado.codigos?.get(it.pc.id)?.codigo || '' }));
+  const medidas = p?.largura && p?.altura && p?.profundidade ? `${p.largura} × ${p.altura} × ${p.profundidade} mm (L × A × P)` : '';
+  return { itens, extra:{ projeto:estado.projeto.nome, medidas, rev:rot.rev, aviso:rot.fabricar ? '' : rot.longo, todas:r.pecas.filter(q => q.lista) } }; }
+// instrutivo de montagem no fim das folhas (item 84; partes em js/montagem/)
+function paginasMontagem(capa) { if (!capa) return []; try { return montagemSVG(capa.itens, capa.extra, estado.res); } catch (e) { return []; } }
+async function pdfDasFolhas() { const capa = capaFolhas(); return folhasPDF(pecasComFolha(), extraFolha, capa, paginasMontagem(capa)); }
+function pecasComFolha() { const r = estado.res; return r ? listaDesenhos(r.pecas).map(it => Object.assign(Object.create(Object.getPrototypeOf(it.pc)), it.pc, { qtdFolha:it.qtd, nomeFolha:it.titulo, idsFolha:it.ids })) : []; }
 function mostrarFolha() {
   const r = estado.res, sel = $('selFolha'); if (!r) return;
   if (r.erros.length) { $('folhaSvg').replaceChildren(el('p', { class:'vazio', text:'Corrija os erros para ver as folhas.' })); $('btnFolhas').disabled = true; return; }
@@ -42,6 +50,6 @@ $('selFolha').addEventListener('change', e => { estado.folhaSel = e.target.value
 $('btnFolhas').addEventListener('click', async () => {
   if (estado.res.erros.length) return;
   toast('Montando as folhas…');
-  try { salvar(slug() + '-folhas-A3.pdf', await folhasPDF(pecasComFolha(), extraFolha)); } catch (e) { toast('Falha ao montar as folhas.'); }
+  try { salvar(slug() + '-folhas-A3.pdf', await pdfDasFolhas()); } catch (e) { toast('Falha ao montar as folhas.'); }
 });
 mostrarFolha();
