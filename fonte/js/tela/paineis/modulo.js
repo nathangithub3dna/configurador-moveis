@@ -29,11 +29,12 @@ function montarEditorModulo() {
   // medidas e construção do módulo
   const valor = { largura:m.largura, altura:m.altura, profundidade:m.profundidade, beiral:m.construcao?.beiral ?? 0,
     metodo:m.metodo, entrega:m.entrega || 'desmontado', puxador:Object.keys(PUXADORES).find(k => PUXADORES[k].ref === m.puxadorPorta?.ref) || '1',
-    materialFrentes:m.materiais?.frentes || 'mdf-ru-branco' };
+    materialFrentes:m.materiais?.frentes || 'mdf-ru-branco', materialCaixa:m.materiais?.caixa || '' };
   const opcoes = {
     metodo: Object.entries(METODOS_CONSTRUCAO.metodos).map(([k, v]) => [k, v.nome]),
     puxador: Object.entries(PUXADORES).map(([k, v]) => [k, v.rot]),
     materialFrentes: Object.entries(MATERIAIS).filter(([k]) => k.startsWith('mdf')).map(([k, v]) => [k, v.nome]),
+    materialCaixa: [['', 'Padrão do método (MDF RU branco)'], ...Object.entries(MATERIAIS).filter(([k]) => k.startsWith('mdf') && k !== 'mdf-ru-branco').map(([k, v]) => [k, v.nome])],
   };
   ed.querySelectorAll('[data-modulo]').forEach(e => {
     const k = e.dataset.modulo;
@@ -197,6 +198,7 @@ $('form').addEventListener('change', e => {
     if (k === 'entrega') m.entrega = v;
     if (k === 'puxador') { m.puxadorPorta = { ...PUXADORES[v], altura: m.puxadorPorta?.altura ?? 1050 }; m.puxadorGaveta = { ...PUXADORES[v] }; }   // o mesmo modelo nas portas e nas gavetas (o perfil de borda corre nas duas)
     if (k === 'materialFrentes') m.materiais = { ...m.materiais, frentes: v };
+    if (k === 'materialCaixa') { m.materiais = { ...m.materiais, caixa: v }; if (!v) delete m.materiais.caixa; }
   });
   if (kv) mudarModulo(m => {
     const no = ED.no(m.raiz, cam);

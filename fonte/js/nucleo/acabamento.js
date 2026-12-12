@@ -3,7 +3,8 @@
 function acabamentoPecas(pecas, mats, loja = R.lojaPadrao) {
   for (const q of pecas.filter(p => p.lista)) {
     if (q.cat === 'frente' && mats.frentes) q.mat = mats.frentes;
-    else if (['caixa','enchimento','gaveta'].includes(q.cat) && mats.caixa && q.mat !== 'mdf-branco') q.mat = mats.caixa;
+    else if (['caixa','enchimento'].includes(q.cat) && mats.caixa && q.mat !== 'mdf-branco') q.mat = mats.caixa;
+    if (q.matPeca && MATERIAIS[q.matPeca]) q.mat = q.matPeca;   // escolhido na ficha da peça (item 79)
     const temVeio = !!MATERIAIS[q.mat]?.veio;
     // veio: frentes de porta na vertical (altura da peça); demais peças no comprimento
     const alt = q.box ? q.box[3] - q.box[2] : null, vertical = q.cat === 'frente' && q.mov?.tipo !== 'gaveta' && alt !== null;

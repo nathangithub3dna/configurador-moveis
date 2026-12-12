@@ -35,6 +35,28 @@
     "veio": true,
     "obs": "Genérico para teste: o padrão real (fabricante, linha, código e textura) entra no catálogo de acabamentos."
   },
+  "mdf-guararapes-cipres": {
+    "nome": "Guararapes Cipres (Naturale)",
+    "cor": "#d0c0b1",
+    "veio": true,
+    "textura": "guararapes-cipres",
+    "fabricante": "Guararapes",
+    "linha": "Naturale",
+    "acabamento": "Textura Naturale, marcante de madeira",
+    "chapa": [
+      2750,
+      1850
+    ],
+    "espessuras": [
+      6,
+      9,
+      12,
+      15,
+      18,
+      25
+    ],
+    "obs": "Padrão escolhido pelo Nathan pela foto de uma porta (12/12/2026). Conferir a amostra física antes de fechar o pedido."
+  },
   "vidro-temperado": {
     "nome": "Vidro temperado incolor",
     "cor": "#cfe6ea",

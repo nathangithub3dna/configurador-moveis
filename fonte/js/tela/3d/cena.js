@@ -35,12 +35,40 @@ const matFix = {
   'pino-oculto': new THREE.MeshLambertMaterial({ color:0x1f4f80, clippingPlanes:planos }),
 };
 const matCor = {};
-const matDe = pc => pc.cor === undefined ? matCat[pc.cat] : (matCor[pc.cor] ||= new THREE.MeshLambertMaterial({ color:pc.cor, clippingPlanes:planos }));
+// TEXTURA REAL (item 79): peça de material com "textura" (dados/texturas.json) mostra a imagem do padrão, na escala da chapa e com o veio na direção da peça
+const matTex = {};
+function texturaDoMaterial(mat) {
+  const id = MATERIAIS[mat]?.textura, T = id && TEXTURAS?.[id];
+  if (!T) return null;
+  if (!matTex[mat]) {
+    const tx = new THREE.TextureLoader().load(T.img);
+    tx.wrapS = tx.wrapT = THREE.MirroredRepeatWrapping; tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 4;
+    matTex[mat] = new THREE.MeshLambertMaterial({ map:tx, clippingPlanes:planos, side:THREE.DoubleSide, polygonOffset:true, polygonOffsetFactor:1, polygonOffsetUnits:1 });
+  }
+  return { mat: matTex[mat], T };
+}
+// coordenadas da imagem em mm: o veio (vertical da imagem) segue o comprimento ou a largura da peça, conforme pc.veio
+function mapearTextura(g, pc, T) {
+  const b = pc.box, ext = [b[1]-b[0], b[3]-b[2], b[5]-b[4]];
+  const esp = [0,1,2].reduce((a, i) => Math.abs(ext[i] - pc.esp) < Math.abs(ext[a] - pc.esp) ? i : a, 0);
+  const planos2 = [0,1,2].filter(i => i !== esp), alvo = pc.veio === 'larg' ? pc.larg : pc.comp;
+  const veio = planos2.find(i => Math.abs(ext[i] - alvo) < 0.6) ?? planos2.reduce((a, i) => ext[i] > ext[a] ? i : a, planos2[0]);
+  const pos = g.attributes.position, nor = g.attributes.normal, uv = new Float32Array(pos.count * 2);
+  for (let k = 0; k < pos.count; k++) {
+    const p = [pos.getX(k), pos.getY(k), pos.getZ(k)], n = [nor.getX(k), nor.getY(k), nor.getZ(k)].map(Math.abs);
+    const face = n[0] >= n[1] && n[0] >= n[2] ? 0 : n[1] >= n[2] ? 1 : 2;
+    const outros = [0,1,2].filter(i => i !== face), v = outros.includes(veio) ? veio : outros[1], u = outros.find(i => i !== v);
+    uv[2*k] = p[u] / T.largMm; uv[2*k+1] = p[v] / T.altMm;
+  }
+  g.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+}
+const matDe = pc => pc.cor !== undefined ? (matCor[pc.cor] ||= new THREE.MeshLambertMaterial({ color:pc.cor, clippingPlanes:planos }))
+  : (texturaDoMaterial(pc.mat)?.mat || matCat[pc.cat]);
 const geoFix = {}, geoCabeca = new THREE.CylinderGeometry(4, 4, 2, 12);
 let fixObjs = [];
 function aplicarFix() {
   const on = estado.fix;
-  for (const c of ['caixa','gaveta','enchimento','fundo','frente']) { const m = matCat[c]; if (!m) continue; m.transparent = on; m.opacity = on ? 0.16 : 1; m.depthWrite = !on; m.needsUpdate = true; }
+  for (const m of [...['caixa','gaveta','enchimento','fundo','frente'].map(c => matCat[c]), ...Object.values(matTex)]) { if (!m) continue; m.transparent = on; m.opacity = on ? 0.16 : 1; m.depthWrite = !on; m.needsUpdate = true; }
   fixObjs.forEach(o => o.visible = on);
   const leg = document.getElementById('legFix'); if (leg) leg.hidden = !on;
 }
@@ -128,7 +156,8 @@ function construirCena(res) {
   const centro = pc => new THREE.Vector3((pc.box[0]+pc.box[1])/2, (pc.box[2]+pc.box[3])/2, (pc.box[4]+pc.box[5])/2);
   const porId = new Map(res.pecas.map(pc => [pc.id, pc]));
   for (const pc of res.pecas) {
-    const g = geometriaDe(pc);
+    const g = geometriaDe(pc), tex = pc.cor === undefined && texturaDoMaterial(pc.mat);
+    if (tex) mapearTextura(g, pc, tex.T);
     const mesh = new THREE.Mesh(g, matDe(pc));
     mesh.userData.peca = pc;
     if (pc.cat !== 'tampo') mesh.add(new THREE.LineSegments(new THREE.EdgesGeometry(g, 25), matLinha));

@@ -15,6 +15,8 @@ function dobradicasRegra(h, w, esp) {
 }
 
 const MATERIAIS = /*@dados:materiais*/null;
+// texturas dos padrões reais (item 79): imagem embutida + quantos mm de chapa ela cobre; o material aponta para cá em "textura"
+const TEXTURAS = /*@dados:texturas*/null;
 /* =====================================================================
    1b. BIBLIOTECA — chapas e ferragens reais (como os catálogos do Promob).
    Cada item: o que é, marca/código, unidade e embalagem de compra, dados técnicos
