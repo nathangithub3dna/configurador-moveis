@@ -25,6 +25,7 @@ const TEXTURAS = /*@dados:texturas*/null;
    ===================================================================== */
 const BIBLIOTECA = /*@dados:biblioteca*/null;
 const METODOS_CONSTRUCAO = /*@dados:metodos-construcao*/null;
+const FIXACAO_PAREDE = /*@dados:fixacao-parede*/null;   // item 82: fixação de móvel suspenso calculada pela carga
 
 /* =====================================================================
    1c. FUNÇÃO (PAPEL) DE CADA PEÇA — definida num lugar só.

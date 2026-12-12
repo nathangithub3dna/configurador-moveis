@@ -1,0 +1,60 @@
+/* FIXAÇÃO NA PAREDE DO MÓVEL SUSPENSO (item 82) — quantidade e tipo de bucha calculados pela carga.
+   Dados, fontes e suposições em dados/fixacao-parede.json. Roda depois do ajuste por peça e antes da furação:
+   reescreve os furos "parede" das travessas de fixação; as fixações (fixacoes.js) e as compras saem desses furos.
+   Móvel apoiado no chão (pés ou rodapé) não passa por aqui: fica como sempre foi. */
+
+function moduloSuspenso(c) { return c.apoio === 'pes' && !(Number(c.pes) > 0) && !c.rodapeEncaixe; }
+
+function fazerFixacaoParede(ctx) {
+  const { A, E, P, c, m, pecas } = ctx, F = FIXACAO_PAREDE;
+  // formulários (Gabinete/Armário) têm compras próprias e ficam como estão por enquanto (pendência do item 82)
+  if (!moduloSuspenso(c) || ctx.contrato.finalizar === false) return;
+  const trav = pecas.filter(q => q.papel === 'travessa-fixacao' && q.box);
+  if (!trav.length) { E.push('Móvel suspenso sem travessa de fixação na parede.'); return; }
+  const cfg = c.fixacaoParede || {};
+  const furosEm = (q, n, bucha) => {
+    const w = q.box[1] - q.box[0], y = (q.box[3] - q.box[2]) / 2;
+    const xs = n === 1 ? [w/2] : Array.from({ length:n }, (_, i) => 50 + i*(w - 100)/(n - 1));
+    q.des.furos = [...(q.des.furos || []).filter(f => f.tipo !== 'parede'), ...xs.map(x => ({ x, y, d:bucha?.broca ?? 6, prof:0, tipo:'parede', ...(bucha ? { ref:bucha.ref } : {}) }))];
+  };
+  // SEM CÁLCULO (escolha do Nathan, por conta dele): quantidade digitada ou a de sempre
+  if (cfg.modo === 'manual') {
+    const n = Number(cfg.parafusos) >= 2 ? Math.round(Number(cfg.parafusos)) : null;
+    if (n) trav.forEach(q => furosEm(q, n, null));
+    A.push('Fixação na parede SEM CÁLCULO: a quantidade de parafusos não foi conferida com a carga.');
+    return;
+  }
+  // CARGA: peso próprio (peças da lista) + carga de uso do tipo escolhido (editável)
+  const parede = F.paredes[cfg.parede] ? cfg.parede : 'tijolo-macico', fator = F.paredes[parede].fator;
+  const uso = F.cargasUso[cfg.uso] ? cfg.uso : 'armario', U = F.cargasUso[uso];
+  const Lm = m.largura / 1000;
+  const Q = Number(cfg.cargaKg) >= 0 && cfg.cargaKg !== '' && cfg.cargaKg != null ? Number(cfg.cargaKg) : (U.kg ?? U.kgPorMetro * Lm);
+  const G = pecas.filter(q => q.lista && q.comp && q.larg && q.esp && !['ferragem','tampo'].includes(q.cat)).reduce((s, q) => s + pesoPeca(q), 0);
+  const yPivo = Math.min(...pecas.filter(q => q.lista && q.box && q.cat !== 'ferragem').map(q => q.box[2]));
+  const yLinha = Math.min(...trav.map(q => (q.box[2] + q.box[3]) / 2)), h = yLinha - yPivo;   // a linha mais baixa é a que tem menos braço
+  const eQ = U.braco === 'frente' ? P : P / 2, g = 9.81 / 1000;                                 // kgf → kN
+  const T = (G * g * P/2 + Q * g * eQ) / Math.max(h, 1), V = (G + Q) * g, R0 = Math.hypot(T, V);  // kN
+  // BUCHA: a que precisa de menos unidades (empate: a menor); respeita o espaçamento mínimo em cada travessa
+  const cabe = q => Math.max(2, Math.floor((q.box[1] - q.box[0] - 100) / F.espacamentoMin) + 1);
+  const maxTotal = trav.reduce((s, q) => s + cabe(q), 0);
+  const opcoes = F.buchas.filter(b => b.carga[parede]).map(b => { const cap = b.carga[parede] * fator; return { b, cap, n:Math.max(2*trav.length, Math.ceil(R0 / cap)) }; });
+  const ok = opcoes.filter(o => o.n <= maxTotal).sort((a, b) => a.n - b.n || a.b.broca - b.b.broca)[0];
+  const resumo = `peso do móvel ${Math.round(G)} kg + uso ${Math.round(Q)} kg (${U.nome}); tração ${T.toFixed(2)} kN e corte ${V.toFixed(2)} kN na linha dos parafusos (${Math.round(h)} mm acima da borda de baixo)`;
+  ctx.fixacaoParede = { parede, uso, G, Q, T, V, h, resumo };
+  if (!ok) {
+    const melhor = opcoes.sort((a, b) => b.cap - a.cap)[0];
+    E.push(`Fixação na parede NÃO SEGURA: ${resumo}. Precisaria de ${melhor?.n ?? '?'} buchas ${melhor?.b.nome ?? ''} e só cabem ${maxTotal}. ` +
+      'Saídas: mão-francesa ou suporte metálico embaixo (dá braço contra a parede), menos carga de uso, móvel mais alto (mais distância até os parafusos) ou parede de concreto. Chumbador químico não resolve em tijolo: quem limita é o tijolo. Ou escolha "sem cálculo" em Construção, por sua conta.');
+    trav.forEach(q => furosEm(q, Math.min(cabe(q), 2), melhor?.b));
+    return;
+  }
+  // distribui pelas travessas na proporção da largura, pelo menos 2 em cada
+  const larg = trav.map(q => q.box[1] - q.box[0]), soma = larg.reduce((s, w) => s + w, 0);
+  const ns = trav.map((q, i) => Math.min(cabe(q), Math.max(2, Math.round(ok.n * larg[i] / soma))));
+  for (let i = 0; ns.reduce((s, n) => s + n, 0) < ok.n; i = (i + 1) % trav.length) if (ns[i] < cabe(trav[i])) ns[i]++;
+  trav.forEach((q, i) => { furosEm(q, ns[i], ok.b);
+    q.obs = `${ns[i]} × ${ok.b.nome}. Bucha inteira dentro do tijolo (depois do reboco): parafuso ≥ ${fmt(q.esp)} mm da travessa + reboco + ${ok.b.comprimentoBucha} mm.`; });
+  ctx.fixacaoParede.escolha = { ref:ok.b.ref, nome:ok.b.nome, n:ns.reduce((s, n) => s + n, 0), porBucha:R0 / ns.reduce((s, n) => s + n, 0), cap:ok.cap };
+  A.push(`Fixação na parede calculada: ${ctx.fixacaoParede.escolha.n} × ${ok.b.nome} (${resumo}; cada bucha ${ctx.fixacaoParede.escolha.porBucha.toFixed(2)} de ${ok.cap.toFixed(2)} kN). ` +
+    `Carga da tabela fischer para tijolo ≥ Mz 12 × ${fator} para tijolo comum [Suposição]: confirme com um teste de arrancamento na obra.`);
+}

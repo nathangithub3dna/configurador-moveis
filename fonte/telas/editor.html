@@ -122,6 +122,12 @@
       <label class="ed-linha">Material das frentes<select data-modulo="materialFrentes"></select></label>
       <label class="ed-linha">Material da caixa<select data-modulo="materialCaixa"></select></label>
       <label class="ed-linha">Tampo<select data-modulo="topoPassante"><option value="">Topo entre as laterais (do método)</option><option value="passante">Passante: cobre as laterais e a frente, rente</option></select></label>
+      <label class="ed-linha">Fixação na parede<select data-modulo="fixModo"><option value="">Calculada pela carga</option><option value="manual">Sem cálculo (por sua conta)</option></select></label>
+      <label class="ed-linha" data-se="fixCalc">Parede<select data-modulo="fixParede"></select></label>
+      <label class="ed-linha" data-se="fixCalc">Uso do móvel<select data-modulo="fixUso"></select></label>
+      <label class="ed-linha" data-se="fixCalc">Carga de uso (kg)<input type="number" inputmode="decimal" data-modulo="fixCarga"></label>
+      <label class="ed-linha" data-se="fixManual">Parafusos por travessa<select data-modulo="fixParafusos"><option value="">Como hoje (2 por vão)</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="8">8</option></select></label>
+      <span class="ed-nota" data-texto="notaFixacao"></span>
       <label class="ed-linha">Frente da gaveta<select data-modulo="frenteGaveta"><option value="">Sobreposta (cobre as laterais)</option><option value="embutida">Embutida (entre as laterais)</option></select></label>
     </div>
   </section>

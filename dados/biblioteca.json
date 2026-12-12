@@ -706,5 +706,29 @@
     "unid": "un",
     "emb": 1,
     "obs": "[Suposição] genérico; exemplo real: Giosul 7 varetas (aço cromado, 44 mm de altura, para vão de 450 × 500 mm de fundo). Pedir pela largura e profundidade do vão."
+  },
+  "fischer-sx-8x40": {
+    "grupo": "Fixação",
+    "nome": "Bucha fischer SX 8 × 40 + parafuso p/ madeira 6 mm (parede)",
+    "marca": "fischer",
+    "codigo": "",
+    "unid": "un",
+    "emb": 1
+  },
+  "fischer-sx-10x50": {
+    "grupo": "Fixação",
+    "nome": "Bucha fischer SX 10 × 50 + parafuso p/ madeira 8 mm (parede)",
+    "marca": "fischer",
+    "codigo": "",
+    "unid": "un",
+    "emb": 1
+  },
+  "fischer-sx-12x60": {
+    "grupo": "Fixação",
+    "nome": "Bucha fischer SX 12 × 60 + parafuso p/ madeira 10 mm (parede)",
+    "marca": "fischer",
+    "codigo": "",
+    "unid": "un",
+    "emb": 1
   }
 }

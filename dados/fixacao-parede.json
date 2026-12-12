@@ -1,0 +1,28 @@
+{
+  "_explicacao": {
+    "geral": "Item 82: fixação de móvel suspenso na parede calculada pela carga. Só vale para móvel sem apoio no chão (pés 0, sem rodapé).",
+    "conta": "O móvel gira em torno da borda de baixo, encostada na parede. Momento = peso próprio × metade da profundidade + carga de uso × braço. Tração nos parafusos = momento ÷ distância da borda de baixo até a linha dos parafusos. Corte = peso + carga. Cada bucha recebe a resultante (tração e corte) dividida pelo número de buchas e não pode passar da carga recomendada do fabricante × fator da parede.",
+    "cargaRecomendada": "Carga recomendada por bucha (kN), com os coeficientes de segurança do fabricante já aplicados, válida para tração, corte e carga inclinada; vale com parafuso para madeira do diâmetro indicado. Fonte: fischer, ficha técnica da bucha SX, tabela 'Recommended loads', linha 'Solid brick ≥ Mz 12' (SX 8 = 0,60; SX 10 = 0,65; SX 12 = 0,70 kN); mesmos valores no catálogo fischer Brasil 2024 (61, 66, 71 kgf).",
+    "fatorParede": "[Suposição] A tabela da fischer é para tijolo maciço ≥ Mz 12 (12 MPa). O tijolo maciço comum no Brasil costuma ser bem mais fraco (classe C da antiga NBR 7170: 4 MPa). Sem ensaio, o app usa metade da carga da tabela. Confirmar com um teste de arrancamento na obra.",
+    "espacamentoMin": "[Suposição] distância mínima entre duas buchas na mesma travessa, em mm.",
+    "cargasUso": "Carga de uso padrão por tipo de móvel, editável no projeto. [Suposição] valores de partida: mesa = uma pessoa apoiando na borda da frente; armário = kg por metro de largura, no meio da profundidade; nicho = kg por metro."
+  },
+  "paredes": {
+    "tijolo-macico": { "nome": "Tijolo maciço", "fator": 0.5 }
+  },
+  "buchas": [
+    { "ref": "fischer-sx-8x40", "nome": "Bucha fischer SX 8 × 40 + parafuso p/ madeira 6 mm", "broca": 8, "parafuso": 6, "comprimentoBucha": 40, "carga": { "tijolo-macico": 0.60 } },
+    { "ref": "fischer-sx-10x50", "nome": "Bucha fischer SX 10 × 50 + parafuso p/ madeira 8 mm", "broca": 10, "parafuso": 8, "comprimentoBucha": 50, "carga": { "tijolo-macico": 0.65 } },
+    { "ref": "fischer-sx-12x60", "nome": "Bucha fischer SX 12 × 60 + parafuso p/ madeira 10 mm", "broca": 12, "parafuso": 10, "comprimentoBucha": 60, "carga": { "tijolo-macico": 0.70 } }
+  ],
+  "espacamentoMin": 100,
+  "cargasUso": {
+    "mesa":    { "nome": "Mesa / bancada suspensa (pessoa apoiando na borda)", "kg": 100, "braco": "frente" },
+    "armario": { "nome": "Armário / aéreo (kg por metro de largura)", "kgPorMetro": 60, "braco": "meio" },
+    "nicho":   { "nome": "Nicho / prateleira (kg por metro de largura)", "kgPorMetro": 30, "braco": "meio" }
+  },
+  "fontes": [
+    "https://www.webareal.sk/fotky28222/fotov/_ps_2741LT_01_SX_SEN_AIP_V1.pdf",
+    "https://fliphtml5.com/xckwxw/gjey/Cat%C3%A1logo_%7C_Sistemas_de_Fixa%C3%A7%C3%A3o_%7C_fischer_Brasil_2024/"
+  ]
+}

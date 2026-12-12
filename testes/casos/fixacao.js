@@ -1,0 +1,53 @@
+// Item 82: fixação do móvel suspenso na parede calculada pela carga (bucha e quantidade), sem cálculo por escolha, e móvel no chão sem mudança.
+
+module.exports = { id:'fixacao', descricao:'Fixação na parede pela carga', async executar({ ctx, pagina, nm }) {
+  let falhas = 0;
+  const page = await ctx.newPage(); const erros = [];
+  page.on('pageerror', e => erros.push(e.message));
+  await page.setViewportSize({ width: 1400, height: 1000 });
+  await page.addInitScript(() => { try { localStorage.clear(); } catch (e) {} });
+  await page.route('**/*', route => {
+    const u = route.request().url();
+    if (u.startsWith('http://teste/')) return route.fulfill({ body: pagina, contentType: 'text/html' });
+    const m = u.match(/three@0\.160\.0\/(.*)$/);
+    if (m) return route.fulfill({ path: nm('three/' + m[1]), contentType: 'application/javascript' });
+    if (u.includes('jspdf')) return route.fulfill({ path: nm('jspdf/dist/jspdf.umd.min.js'), contentType: 'application/javascript' });
+    if (u.includes('jszip')) return route.fulfill({ path: nm('jszip/dist/jszip.min.js'), contentType: 'application/javascript' });
+    if (u.includes('qrcode-generator')) return route.fulfill({ path: nm('qrcode-generator/qrcode.js'), contentType: 'application/javascript' });
+    if (u.includes('svg2pdf')) return route.fulfill({ path: nm('svg2pdf.js/dist/svg2pdf.umd.min.js'), contentType: 'application/javascript' });
+    return route.abort();
+  });
+  await page.goto('http://teste/');
+  await page.waitForFunction(() => window.__configurador?.estado?.res, null, { timeout: 20000 });
+  await page.selectOption('#tipoMovel', 'modulo'); await page.waitForTimeout(500);
+  // mesa suspensa 1200 × 170 × 450, uma gaveta (como o projeto do Nathan)
+  const t = await page.evaluate(() => { const c = window.__configurador, base = JSON.parse(JSON.stringify(c.estado.projeto.parametros));
+    Object.assign(base, { largura:1200, altura:170, profundidade:450, metodoAjustes:{ apoio:'pes', pes:0, rodapeEncaixe:null } });
+    base.construcao = { ...base.construcao, beiral:0, topoPassante:true }; base.raiz = { tipo:'vao', frente:{ tipo:'gaveta' }, conteudo:[] };
+    const com = fx => { const m = JSON.parse(JSON.stringify(base)); m.construcao.fixacaoParede = fx; return c.gerarModuloV3(m); };
+    const furos = r => r.pecas.filter(q => q.papel === 'travessa-fixacao').map(q => q.des.furos.filter(f => f.tipo === 'parede').map(f => [Math.round(f.x), f.d, f.ref || '']));
+    const mesa = com({ uso:'mesa' }), nicho = com({ uso:'nicho' }), leve = com({ uso:'mesa', cargaKg:10 }), manual = com({ modo:'manual', parafusos:4 });
+    const noChao = (() => { const m = JSON.parse(JSON.stringify(base)); m.metodoAjustes = { apoio:'rodape' }; return c.gerarModuloV3(m); })();
+    return { mesaErro: mesa.erros.some(e => /NÃO SEGURA/.test(e)), mesaT: +mesa.fixacaoParede.T.toFixed(2),
+      nicho: nicho.fixacaoParede.escolha, nichoFuros: furos(nicho), leve: leve.fixacaoParede.escolha?.n, leveErros: leve.erros,
+      manualFuros: furos(manual), manualAviso: manual.avisos.some(a => /SEM CÁLCULO/.test(a)), manualErros: manual.erros,
+      noChao: !!noChao.fixacaoParede, noChaoFuros: furos(noChao) };
+  });
+  // pela tela: a escolha fica na construção do módulo e a nota mostra o resultado
+  await page.evaluate(() => { const c = window.__configurador, m = c.estado.projeto.parametros;
+    Object.assign(m, { largura:1200, altura:170, profundidade:450, metodoAjustes:{ apoio:'pes', pes:0, rodapeEncaixe:null } });
+    m.construcao = { ...m.construcao, beiral:0 }; m.raiz = { tipo:'vao', frente:{ tipo:'gaveta' }, conteudo:[] }; c.estado.vaoSel = ''; c.atualizar(); });
+  await page.waitForTimeout(400);
+  await page.click('#form [data-cat="construcao"] .ed-cat-abrir'); await page.waitForTimeout(200);
+  await page.selectOption('#form [data-modulo="fixUso"]', 'nicho'); await page.waitForTimeout(400);
+  t.tela = await page.evaluate(() => ({ cfg:window.__configurador.estado.projeto.parametros.construcao.fixacaoParede, nota:document.querySelector('#form [data-texto="notaFixacao"]')?.textContent,
+    compras:(window.__configurador.estado.res.ferragens || []).filter(f => /fischer/.test(f.ref)).map(f => [f.ref, f.qtd]) }));
+  const ok = t.mesaErro && t.mesaT > 4 && t.nicho?.ref === 'fischer-sx-12x60' && t.nicho.n === 4 && t.nichoFuros[0].length === 4 && t.nichoFuros[0].every(f => f[1] === 12 && f[2] === 'fischer-sx-12x60')
+    && t.leve >= 2 && !t.leveErros.length && t.manualFuros[0].length === 4 && t.manualAviso && !t.manualErros.length
+    && !t.noChao && t.noChaoFuros[0].length === 2 && t.noChaoFuros[0].every(f => f[1] === 6 && f[2] === '')
+    && t.tela.cfg?.uso === 'nicho' && /4 × Bucha fischer SX 12/.test(t.tela.nota || '') && t.tela.compras.some(([r, q]) => r === 'fischer-sx-12x60' && q === 4) && !erros.length;
+  if (!ok) { falhas++; console.log('FIXAÇÃO NA PAREDE PELA CARGA (82) ERRADO  ' + JSON.stringify({ ...t, paginaErros: erros })); }
+  else console.log('FIXAÇÃO NA PAREDE PELA CARGA (82) OK  ' + JSON.stringify({ mesaT: t.mesaT, nicho: t.nicho?.n, leve: t.leve }));
+  await page.close();
+  return falhas;
+} };

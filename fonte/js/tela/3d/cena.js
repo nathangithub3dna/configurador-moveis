@@ -179,12 +179,12 @@ function construirCena(res) {
     const no = nos.get(f.dono); if (!no) continue;
     const chave = f.d + 'x' + f.comp;
     if (!geoFix[chave]) geoFix[chave] = new THREE.CylinderGeometry(f.d/2, f.d/2, f.comp, 10);
-    const m = new THREE.Mesh(geoFix[chave], matFix[f.tipo] || matFix['paraf-40x50']);
+    const m = new THREE.Mesh(geoFix[chave], matFix[f.tipo] || (/^fischer-sx/.test(f.tipo) ? matFix['paraf-50x60-bucha'] : matFix['paraf-40x50']));
     const d = new THREE.Vector3(...f.dir);
     m.quaternion.setFromUnitVectors(eixoY, d);
     m.position.set(...f.p).addScaledVector(d, f.comp/2).add(no.mesh.position);
     m.userData.fix = f; no.mover.add(m); fixObjs.push(m);
-    if (f.tipo === 'paraf-40x50' || f.tipo === 'paraf-50x60-bucha') {          // cabeça
+    if (f.tipo === 'paraf-40x50' || f.tipo === 'paraf-50x60-bucha' || /^fischer-sx/.test(f.tipo)) {          // cabeça
       const c = new THREE.Mesh(geoCabeca, m.material); c.quaternion.copy(m.quaternion);
       c.position.set(...f.p).addScaledVector(d, 1).add(no.mesh.position); no.mover.add(c); fixObjs.push(c);
     }

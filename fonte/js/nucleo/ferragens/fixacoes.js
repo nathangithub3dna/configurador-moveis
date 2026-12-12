@@ -49,7 +49,7 @@ function calcularFixacoes(pecas) {
   }
   // parafusos de parede nas travessas
   for (const pc of pecas.filter(pc => pc.papel === 'travessa-fixacao')) for (const f of (pc.des?.furos || []).filter(f => f.tipo === 'parede'))
-    add('paraf-50x60-bucha', [pc.box[0] + f.x, pc.box[2] + f.y, pc.box[5]], [0,0,-1], 60 + pc.box[5] - pc.box[4], 5, pc.id);
+    add(f.ref || 'paraf-50x60-bucha', [pc.box[0] + f.x, pc.box[2] + f.y, pc.box[5]], [0,0,-1], 60 + pc.box[5] - pc.box[4], 5, pc.id);
   // pinos das prateleiras soltas (4 por prateleira, nas paredes do vão); o modelo do suporte vem do tipo da prateleira (item 19)
   for (const pc of pecas.filter(pc => pc.papel === 'prateleira')) {
     const [x0,x1,y0,,z0,z1] = pc.box, f = pc.folga ?? R.folgaPrat, tipo = MODELOS_PRAT[pc.apoio]?.suporte || 'pino-5';

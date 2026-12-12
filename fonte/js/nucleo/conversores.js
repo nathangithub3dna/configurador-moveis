@@ -15,7 +15,8 @@ function moduloDeGabinete(p, alturasValidadas = null) {
     largura:n('largura'), altura:n('altura'), profundidade:n('profundidade'),
     metodo:'gabinete-atual', metodoAjustes:{ pes:n('pes') },
     construcao:{ espMDF:n('espMDF'), espFundo:n('espFundo'), beiral:0,
-      paredeEsq:!!p.paredeEsq, paredeDir:!!p.paredeDir, enchimento:!!p.enchimento, tampo:{ larg:n('tampoLarg'), prof:n('tampoProf'), esp:n('tampoEsp') } },
+      paredeEsq:!!p.paredeEsq, paredeDir:!!p.paredeDir, enchimento:!!p.enchimento, tampo:{ larg:n('tampoLarg'), prof:n('tampoProf'), esp:n('tampoEsp') },
+      fixacaoParede:{ modo:'manual' } },   // item 82: o gabinete do formulário fixa como sempre (sem cálculo, com aviso); a conta com o peso da pedra fica pendente
     ambiente:{ esgoto:{ altura:n('esgoto'), recorteLarg:n('recorteLarg'), recorteProf:n('recorteProf') } },
     puxadorPorta:pux, puxadorGaveta:pux, raiz,
   };

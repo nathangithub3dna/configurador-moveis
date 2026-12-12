@@ -82,6 +82,8 @@ function gerarModuloV3(m, contrato = {}) {
   // AJUSTE POR PEÇA (passo 1c): desligar ou mudar a medida — antes da furação, para os furos saírem na peça real
   aplicarAjustesPecas(pecas, m.pecasAjuste, E, A);
 
+  fazerFixacaoParede(ctx);          // nucleo/ferragens/fixacao-parede.js (item 82): móvel suspenso, buchas pela carga
+
   fazerFuracao(ctx);                // nucleo/ferragens/furacao-laterais.js
 
   if (contrato.finalizar === false) return { pecas, erros:E, avisos:A, vaos:regioes };
@@ -92,5 +94,5 @@ function gerarModuloV3(m, contrato = {}) {
   // portas que se atravessariam ao abrir (ex.: dobradiça na mesma divisória, uma de cada lado): o lado fica como escolhido
   // e as duas abrem só até o ângulo em que ainda não se tocam (o "Abrir portas" do 3D abre todas juntas)
   limitarPortasQueBatem(pecas, A);
-  return { pecas, erros:E, avisos:A, volumes, compras: comprasV3(pecas), vaos: regioes };
+  return { pecas, erros:E, avisos:A, volumes, compras: comprasV3(pecas), vaos: regioes, ...(ctx.fixacaoParede ? { fixacaoParede: ctx.fixacaoParede } : {}) };
 }
