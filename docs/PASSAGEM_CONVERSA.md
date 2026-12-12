@@ -1,78 +1,67 @@
-# Passagem — Configurador de Móveis — 16/11/2026 00:10
+# Passagem — Configurador de Móveis — 12/12/2026 09:55
 
 ## Onde paramos
-O item 29 (puxador por vão) está completo e publicado no link do Claude na **versão 64** (commit 4c16590; passagem em 88861a3). Cada vão pode ter modelo próprio, altura do puxador (em cima/meio/embaixo), "sem puxador · fecho toque" e o botão "Usar este puxador em todos os vãos". Faltam duas pendências curtas antes do bloco 1 (guarda-roupa).
+O item 79 (biblioteca de texturas) está publicado na **versão 74** do link do Claude (commits 620ed4c e seguinte; versão do artifact 1797079698-ace7). Primeira textura real: Guararapes Cipres, com a imagem da chapa inteira. Construção ganhou "Material da caixa". A ficha da peça (toque no 3D) ganhou "Material desta peça" e "Veio desta peça". O Nathan ainda não viu a textura no celular: o projeto que ele abriu era o salvo antes, sem Cipres.
 
 ## Próximo passo
-1. Perguntar ao Nathan, em múltipla escolha: (a) se a **1c-i** (ajuste por peça) está aprovada; (b) se ele conferiu o item 29 na v64 (celular e PC).
-2. Fechar o **0.9**: a skill configurador-moveis carregada em 15/11 já fala de testes por área e de `npm run pagina-publicar` [Provável: a proposta foi salva]. Conferir se falta o "cabeçalho curto em cada arquivo" pedido no 0.9 e marcar ✅ em `docs/plano-execucao.md`.
-3. Começar o **item 19** (bloco 1): prateleira de vidro, prateleira "invisível", divisória dupla — `nucleo/conteudos/prateleiras.js`, `divisorias.js`, vidro em `dados/materiais.json`. Pesquisar itens reais antes (suporte de prateleira de vidro, suporte invisível).
+1. Perguntar ao Nathan, em múltipla escolha, se a textura apareceu (abrindo `mesa-suspensa-cipres.json` ou escolhendo Cipres em Construção). Se não apareceu nem assim, conferir se o celular está com a v74 (fechar e reabrir o link).
+2. Fazer o **item 80** (está em `docs/plano-mestre.md`):
+   - Tampo passante: o topo cobre as laterais e vai até a frente, rente, sem sobra.
+   - Escolha da frente da gaveta: sobreposta (embaixo do tampo) ou embutida (entre as laterais).
+   - Nada mais muda: o Nathan pediu "só não mude outras coisas que não estou pedindo".
+   - Onde mexer: `fonte/js/nucleo/caixa.js` (peça `topo`, `lateral-esq/dir`), `fonte/js/nucleo/gerar-modulo.js` (yLat1, regiões, `fy1`), `fonte/js/nucleo/frentes/gaveta.js` (frente e caixa da gaveta) e a opção em Construção (`fonte/telas/editor.html` + `tela/paineis/modulo.js`). Pode virar um ajuste do método (`metodoAjustes`), como o `apoio:'pes'` do aéreo.
+   - Referência: foto da mesa branca de 2 gavetas, com o tampo passando por cima das laterais e das frentes.
 
 ## Feito nesta conversa
-- Item 29 concluído — era a pendência combinada antes do bloco 1.
-  - "Sem puxador · fecho toque": frente sem furo; 1 fecho por porta/gaveta/basculante nas compras; aviso por vão (porta: dobradiça sem amortecedor; gaveta: corrediça com abertura por toque; correr: continua com concha).
-  - Altura do puxador por vão (Automática / Em cima / No meio / Embaixo), só em porta de giro com puxador de furo; o puxador nunca sai da porta.
-  - "Usar este puxador em todos os vãos": copia modelo e altura; com "padrão do móvel" devolve todos ao padrão.
-- Teste novo em `testes/casos/interface.js` (altura, fecho em porta/gaveta/basculante, aviso, usar em todos). Teste completo igual à referência; nenhuma referência mudou.
-- Publicado v64; `codigo/configurador-moveis.html` e `claude/plano-mestre.md`, `plano-execucao.md`, `passagem-conversa.md` copiados para o projeto; arquivo sem internet enviado.
-- Passagens antigas movidas para `docs/HISTORICO.md` (a passagem agora guarda só a última conversa).
+- O Nathan pediu para abrir o app: mandei o link do artifact.
+- `mesa-suspensa-travessa.json` não abria. O arquivo foi feito à mão em outra conversa, com `versao: 7` e um bloco `suspensao` que o app não conhece; o app recusa formato mais novo. Fiz uma cópia com formato 1 e sem `suspensao`.
+- Erro "Gaveta 1: caixa com 0 mm": o método padrao-nathan põe rodapé de 100 mm. Na mesa ficou `metodoAjustes: { apoio:'pes', pes:0, rodapeEncaixe:null }`, como no aéreo. A mesa passou a abrir sem erro.
+- Expliquei onde trocar o puxador da gaveta: painel do vão → "Modelo do puxador neste vão".
+- Conferi a corrediça da mesa: 13 mm por lado (as fichas de mercado pedem 12,7–12,8), corrediça de 400 com 26 mm de sobra atrás, caixa de 100 mm com 22 mm livres em cima. Recomendei medir o vão real e cortar a gaveta com a menor medida − 25,4. Trocar 13 por 12,7 no app ficou como possível item novo, sem decisão.
+- **Item 79**, pedido do Nathan ("vamos começar a nossa biblioteca de texturas"):
+  - `dados/texturas.json` (novo): imagem da chapa inteira do Guararapes Cipres (1278 × 1920 px = 1850 × 2750 mm), embutida no HTML.
+  - `dados/materiais.json`: `mdf-guararapes-cipres` com fabricante, linha, acabamento, chapa e espessuras.
+  - Construção ganhou "Material da caixa" (laterais, base, topo, enchimento). A caixa da gaveta continua branca.
+  - Ficha da peça: "Material desta peça" e "Veio desta peça" (automático / comprimento / largura), guardados em `pecasAjuste[id].mat` e `.veio` e listados em Peças ajustadas. O plano de corte segue o veio escolhido.
+  - 3D: peça com material que tem textura mostra a imagem na escala da chapa, com o veio na direção da peça. Cada peça começa num ponto diferente da chapa (sorteio fixo pelo id).
+  - Teste novo: `testes/casos/materiais.js` (área `materiais`). Teste completo igual à referência; nenhuma referência mudou.
+- Arquivos enviados ao Nathan: `mesa-suspensa-cipres.json` (laterais e frente em Cipres, topo branco) e `configurador-offline.html` da v74.
 
 ## Decisões tomadas
-- Fecho toque como modelo genérico [Suposição], sem marca/código — sugestão do Claude (Nathan não opinou).
-- Dobradiça do kit não é trocada sozinha quando há fecho toque; só aviso — sugestão do Claude: falta uma dobradiça sem amortecedor real na biblioteca (Blum combina TIP-ON com CLIP top sem mola).
-- Porta de correr ignora o fecho toque e fica com concha, com aviso — sugestão do Claude.
-- Gavetas internas (atrás da porta) não seguem o puxador do vão — mantido como já era.
+- Padrão da porta da foto: **Guararapes Cipres**. O Nathan abriu esse produto no navegador depois de eu sugerir Carvalho Nórdico; comparei e bate (bege-acinzentado, veio longo). Decisão do Nathan.
+- Textura escolhida "por móvel" (caixa e frentes), com exceção por peça. Decisão do Nathan.
+- Na mesa, o tampo fica branco e o Cipres vai nas laterais e na frente da gaveta. Decisão do Nathan.
+- Usar a imagem da chapa inteira para não repetir textura. Pedido do Nathan ("cuidado com repetição de textura"). Ele mandou a pasta oficial do Drive da Guararapes.
+- Caixa da gaveta fora do "Material da caixa": sugestão do Claude, para não gastar chapa amadeirada por dentro.
+- Item 80: tampo **rente** (decisão do Nathan). Ele perguntou se dá para ter as duas opções de frente; respondi que para gaveta é trabalho médio e para porta é grande (fica no item de recobrimento). Ele ainda não escolheu se a escolha sobreposta/embutida entra.
 
 ## Tentado e descartado
-- Conferência visual com o `configurador.html` normal na nuvem: não abre (bibliotecas da internet bloqueadas). Usar o `configurador-offline.html`.
-- Playwright avulso procura um Chromium que não existe; usar `/opt/pw-browsers/chromium-1243/chrome-linux*/chrome` (o `npm run testar` já acha sozinho).
+- Baixar a imagem pelo shell (images.prismic.io): recusado pela rede da nuvem. O print pelo navegador da nuvem deu só 855 px de um recorte, que repetia a cada 600 mm (escala suposta). Foi substituído pela imagem da chapa inteira do Drive.
+- O cadastro do site da Guararapes não foi preenchido: precisa dos dados do Nathan.
+- A pasta oficial de imagens dos padrões está no Drive (id 1HBLx7Zo3JCH74IeqqxV3cU2gzdZkDAge) e é lida pelo conector Google Drive. **Próximas texturas da Guararapes saem dali.**
 
 ## Sem testar / riscos
-- v64 no celular e no PC do Nathan — abrir o link, tocar num vão com porta, trocar a altura (o puxador sobe/desce), escolher fecho toque (puxador some, aviso aparece), "Usar em todos".
-- Aparência do fecho no 3D (cilindro pequeno atrás da frente).
-- Posição do fecho na gaveta (atrás da traseira, 10 mm) e na porta (no lado do puxador) é simplificada [Suposição].
+- O Nathan ainda não viu a textura no celular. Para testar: abrir `mesa-suspensa-cipres.json`, ver o 3D, tocar numa lateral, trocar "Veio desta peça".
+- A ficha da peça no celular com os dois campos novos só foi conferida em print da nuvem.
+- A imagem da chapa tem 0,7 px/mm: de muito perto fica menos nítida que o recorte antigo.
+- A travessa de fixação (escondida atrás) também fica em Cipres. O Nathan pode trocá-la para branco pela ficha.
+- A suspensão (travessa na parede, M8, tijolo) do arquivo original não existe no app.
 
 ## Pendências
-- 1c-i: aprovação do Nathan.
-- 0.9: confirmar skill salva e cabeçalhos dos arquivos.
-- Fecho toque real (marca/código) e dobradiça sem amortecedor na biblioteca.
-- Do Nathan: dados da empresa para o carimbo; perguntas às lojas; peça de teste; catálogos de gola e cava; texturas Guararapes / arquivos 3D Blum e Hettich.
-- Arquivo offline: sugestão de parar de enviar a cada versão continua sem resposta.
+- Item 80: o Nathan confirmar se entra a escolha frente sobreposta/embutida (só gaveta) e fazer.
+- Possível item: folga da corrediça 12,7 em vez de 13 (muda todas as gavetas). O Nathan não decidiu.
+- Mais padrões (Duratex, Berneck, Arauco), preço por chapa e fita que combina (resto do item "Acabamentos reais").
+- 1c-i e conferências antigas (v65–v73) seguem sem resposta do Nathan.
+- Do Nathan: dados da empresa, perguntas às lojas, peça de teste, catálogos de gola e cava, arquivos 3D Blum/Hettich.
 
 ## Arquivos tocados
-- `fonte/js/nucleo/ferragens/fecho-toque.js` — novo (fecho e avisos).
-- `fonte/js/nucleo/arvore.js` — aplica o puxador e a altura do vão.
-- `fonte/js/nucleo/frentes/giro.js`, `gaveta.js`, `basculante.js` — sem furo e fecho quando é toque; altura cima/meio/baixo na porta.
-- `fonte/js/editor-modulo.js` — `ED.puxadorEmTodos`.
-- `fonte/js/tela/paineis/modulo.js`, `fonte/telas/editor.html` — opção, campo de altura e botão.
-- `dados/biblioteca.json` — item `fecho-toque`.
-- `testes/casos/interface.js` — casos novos.
-- `docs/plano-mestre.md`, `docs/plano-execucao.md` — item 29 ✅; `docs/PASSAGEM_CONVERSA.md`, `docs/HISTORICO.md` (novo).
-
-## Atualização 16/11/2026 (mesma conversa)
-- Item 19 feito (v65, a762f4f). Defeito de abertura com peça ajustada corrigido (v66, 89a25e0): EIXOS_TELA passou para tela/ajuste-nomes.js; teste novo em reabrir.
-- **Próximo passo: item 70 (cubo de navegação no 3D), antecipado pelo Nathan para antes do item 13.** Depois: 13, 25, 30, 14 (ordem do plano mestre).
-- Pendente com o Nathan: conferir v66 no celular, aprovar a 1c-i, conferir itens 29 e 19.
-
-## Atualização 17/11/2026 (conversa nova)
-- Item 70 (cubo) já estava feito (v67, 16f1396) quando esta conversa começou.
-- Item 13 feito (v68): conteúdos novos `nucleo/conteudos/cabideiro.js`, `maleiro.js`, `calceiro.js`; escolhas Cabideiro, Maleiro, Maleiro + cabideiro, Calceiro.
-  - Cabideiro: tubo oval 30 × 15 a 55 mm do teto do vão (campo para mudar), 2 suportes laterais, 1 central acima de 1 m; avisos de altura livre (camisa ~1000, longo ~1500) e profundidade (~500).
-  - Maleiro: prateleira que fecha o maleiro (altura livre padrão 500, campo); baixa o "teto" (est.yTeto) para o cabideiro ou calceiro abaixo.
-  - Calceiro: peça comprada pronta, vai nas compras com a medida do vão; avisos de largura (400–900), profundidade (450) e livre embaixo (600).
-  - Biblioteca: tubo-oval-30x15 (metro), suporte-tubo-oval-lateral, suporte-tubo-oval-central, calceiro-deslizante — todos genéricos [Suposição/Provável], sem marca.
-  - 3D: tubo oval (cil eixo x). Teste novo em `testes/casos/editor.js`. Nenhuma referência mudou.
-- Cabide basculante: passou para o item 20 (bloco 3), decisão do Nathan.
-- Nathan ainda não conferiu v65–v68 nem aprovou a 1c-i.
-- Próximo: item 25, depois 30, 14.
-- Item 74 (pedido novo do Nathan, fora da ordem) feito na v69: esquema dos Espaços preso no alto (`.ed-fixo`, sticky; no celular `.lado` usa overflow:clip para o sticky funcionar), categorias em `fonte/telas/editor.html` (`section.ed-cat[data-cat]`), lógica em `tela/paineis/categorias.js` (localStorage `configurador.categoriasEditor`). O `<details class="ed-mais">` saiu; "Peças ajustadas" abre sozinha quando há peça ajustada. Teste novo em `testes/casos/editor.js`.
-- Sem conferir em aparelho de verdade: arrastar com o dedo no celular.
-- Item 75 (v70): barra do 3D enxuta — saíram `#selVista` e `#bOrto` (o cubo cuida da vista e do Orto); `#grupoEsquema` (Esquema/3D) virou `.troca-vista` no canto de cima à esquerda do palco; `#bMedir` foi para `#menu3d`, desligado ao abrir. Teste do cubo em `testes/casos/interface.js` ajustado.
-- Item 76 (v71): `#alertas` virou título que abre/fecha (`.alertas-topo` + `.alertas-corpo`), fechado por padrão, localStorage `configurador.alertasAbertos`. O selo de status no alto continua mostrando erros/avisos.
-- Item 77 (v72, pedido novo do Nathan): topo B. Quadro com as 3 versões: https://claude.ai/artifact/GjA6JpH4zUKc82oPc9t876 (A faixas, B etapas embaixo — escolhida, C cartão).
-  - `#etapas` saiu do topo-linha: fixo embaixo (≤900 px) ou coluna à esquerda (`--trilho` 84 px; o body ganhou padding-left). Rótulos longo/curto (`.et-longo`/`.et-curto`).
-  - Menu novo `#menuArquivo` (details, mesma lógica do Exportar em `tela/salvar/exportar.js`, MENUS_TOPO). `#btnPadrao` está dentro dele.
-  - Ícones por máscara CSS (`.ic .ic-<nome>`), então o JS pode trocar o texto dos botões sem apagar o ícone. Saiu o "☁ " do texto da nuvem (vira ícone).
-  - Situação no celular quebra linha (não rola) para o teste do topo continuar valendo.
-  - Sem conferir no aparelho: barra de baixo dentro do app do Claude (área segura do iPhone/Android), Salvar no Drive visível só no app.
-- Item 78 (v73): `.ed-passo` virou cápsula única (fundo afundado, − e + redondos de 34 px; 30 px no celular); "mm" via `.ed-campo:has(.ed-passo)::after`; `.ed-cat` com padding 6/14/14 e corpo com gap 12.
+- `dados/texturas.json` — novo (imagem do Cipres + escala).
+- `dados/materiais.json` — `mdf-guararapes-cipres`.
+- `fonte/js/regras.js` — `TEXTURAS`.
+- `fonte/js/nucleo/acabamento.js` — material e veio por peça; caixa da gaveta fora do material da caixa.
+- `fonte/js/nucleo/ajustes.js` — `mat` e `veio` em `pecasAjuste`.
+- `fonte/js/tela/3d/cena.js` — textura, coordenadas em mm, ponto de partida por peça, transparência com Fixações.
+- `fonte/js/tela/paineis/ajuste.js`, `fonte/telas/ajuste.html` — campos "Material desta peça" e "Veio desta peça".
+- `fonte/js/tela/paineis/modulo.js`, `fonte/telas/editor.html` — "Material da caixa".
+- `testes/casos/materiais.js`, `testes/apoio/selecao.js` — área de teste nova.
+- `docs/plano-mestre.md` — itens 79 (✅) e 80 (pendente); `docs/PASSAGEM_CONVERSA.md`, `docs/HISTORICO.md`.
