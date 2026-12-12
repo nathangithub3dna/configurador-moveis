@@ -46,8 +46,8 @@ async function copiaDriveDeHoraEmHora() {
   if (!mcpDrive || Date.now() - ultimaCopiaDrive < COPIA_DRIVE_MS) return;
   ultimaCopiaDrive = Date.now();
   try {
-    const d = new Date(), quando = `${d.getFullYear()}-${doisDig(d.getMonth()+1)}-${doisDig(d.getDate())} ${doisDig(d.getHours())}h${doisDig(d.getMinutes())}`;
-    await mcpDrive.callTool(DRIVE, 'create_file', { title:`${estado.projeto.nome || 'Projeto'} — ${quando}.json`, parentId:await pastaDrive(),
+    // item 81: as cópias automáticas ficam numa pasta própria, para não encher a lista dos projetos salvos à mão
+    await mcpDrive.callTool(DRIVE, 'create_file', { title:`${estado.projeto.nome || 'Projeto'} — ${carimboDrive()}.json`, parentId:await pastaCopiasDrive(),
       textContent:projetoJSON(), contentMimeType:'application/json', disableConversionToGoogleType:true });
   } catch (e) { /* a cópia no Drive é extra: a nuvem já guardou */ }
 }

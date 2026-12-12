@@ -33,6 +33,22 @@
 .dlg-cab{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
 .dlg-lista{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:8px;overflow:auto;max-height:60vh}
 .dlg-lista .btn{width:100%;justify-content:flex-start;white-space:normal;text-align:left}
+.dlg-drive[open]{display:flex;flex-direction:column}
+.drive-caminho{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-bottom:8px}
+.drive-caminho .btn{padding:4px 10px;font-size:.85em}
+.drive-caminho .btn+.btn::before{content:'›';margin-right:6px;opacity:.6}
+.drive-caminho .btn:disabled{opacity:1;font-weight:600}
+.drive-nome-campo input{flex:1;min-width:0}
+.drive-acoes{display:flex;gap:8px;justify-content:space-between;margin:8px 0 0}
+.drive-nova{display:flex;gap:8px;margin-top:8px}
+.drive-nova input{flex:1;min-width:0}
+.drive-grupo{display:flex;flex-direction:column;gap:4px}
+.dlg-lista .drive-arq{display:flex;justify-content:space-between;gap:10px}
+.drive-quando{opacity:.7;font-size:.85em;white-space:nowrap}
+.dlg-lista .drive-versoes{width:auto;align-self:flex-end;padding:3px 10px;font-size:.8em}
+.drive-antigas{margin:0 0 0 14px;max-height:none}
+.dlg-drive [hidden]{display:none!important}
+.drive-nova input{height:36px;border:0;border-radius:var(--raio-p);padding:0 10px;background:var(--surface);box-shadow:var(--sombra-dentro);font-size:13px}
 
 /* botão discreto: ação rara ou que apaga (ex.: Restaurar medidas padrão) */
 .btn.discreto{box-shadow:none;background:transparent;color:var(--muted);font-weight:600}

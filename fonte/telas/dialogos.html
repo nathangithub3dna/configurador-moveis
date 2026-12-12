@@ -1,6 +1,13 @@
 <!-- DIÁLOGOS (janelas por cima da tela, como Abrir do Drive): só a estrutura; o JS preenche -->
-<dialog id="dlgDrive" class="dlg-drive" aria-label="Abrir do Google Drive">
-  <div class="dlg-cab"><strong>Abrir do Drive</strong><button type="button" class="btn" data-acao="fechar-drive">Fechar</button></div>
+<dialog id="dlgDrive" class="dlg-drive" aria-label="Google Drive">
+  <div class="dlg-cab"><strong data-texto="titulo">Abrir do Drive</strong><button type="button" class="btn" data-acao="fechar-drive">Fechar</button></div>
+  <div class="drive-caminho" data-lista="caminho"></div>
+  <label class="ed-linha drive-nome-campo" data-se="salvar">Nome do projeto<input data-campo="nomeDrive" autocomplete="off"></label>
+  <div class="drive-acoes">
+    <button type="button" class="btn" data-acao="nova-pasta">Nova pasta</button>
+    <button type="button" class="btn prim" data-acao="salvar-aqui">Salvar nesta pasta</button>
+  </div>
+  <div class="drive-nova" data-se="novaPasta" hidden><input data-campo="novaPasta" placeholder="Nome da pasta nova" autocomplete="off"><button type="button" class="btn" data-acao="criar-pasta">Criar</button></div>
   <p class="ed-nota" data-texto="nota"></p>
   <ul class="dlg-lista" data-lista="arquivos"></ul>
 </dialog>

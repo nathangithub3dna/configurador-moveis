@@ -272,6 +272,22 @@ text.d-eixo,text.d-frente{fill:var(--muted);stroke:none;letter-spacing:.06em}
 .dlg-cab{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
 .dlg-lista{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:8px;overflow:auto;max-height:60vh}
 .dlg-lista .btn{width:100%;justify-content:flex-start;white-space:normal;text-align:left}
+.dlg-drive[open]{display:flex;flex-direction:column}
+.drive-caminho{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-bottom:8px}
+.drive-caminho .btn{padding:4px 10px;font-size:.85em}
+.drive-caminho .btn+.btn::before{content:'›';margin-right:6px;opacity:.6}
+.drive-caminho .btn:disabled{opacity:1;font-weight:600}
+.drive-nome-campo input{flex:1;min-width:0}
+.drive-acoes{display:flex;gap:8px;justify-content:space-between;margin:8px 0 0}
+.drive-nova{display:flex;gap:8px;margin-top:8px}
+.drive-nova input{flex:1;min-width:0}
+.drive-grupo{display:flex;flex-direction:column;gap:4px}
+.dlg-lista .drive-arq{display:flex;justify-content:space-between;gap:10px}
+.drive-quando{opacity:.7;font-size:.85em;white-space:nowrap}
+.dlg-lista .drive-versoes{width:auto;align-self:flex-end;padding:3px 10px;font-size:.8em}
+.drive-antigas{margin:0 0 0 14px;max-height:none}
+.dlg-drive [hidden]{display:none!important}
+.drive-nova input{height:36px;border:0;border-radius:var(--raio-p);padding:0 10px;background:var(--surface);box-shadow:var(--sombra-dentro);font-size:13px}
 
 /* botão discreto: ação rara ou que apaga (ex.: Restaurar medidas padrão) */
 .btn.discreto{box-shadow:none;background:transparent;color:var(--muted);font-weight:600}
@@ -1228,8 +1244,15 @@ body{padding-left:calc(var(--trilho) + 28px)}
 <template id="tplAjusteMedida"><label class="aj-linha"><span data-texto="rot"></span><input type="number" inputmode="decimal" data-aj-valor><select data-aj-fixo aria-label="O que fica no lugar"></select></label></template>
 <template id="tplAjusteItem"><li class="ed-ajuste"><span><strong data-texto="nome"></strong><span data-texto="desc"></span></span><button type="button" class="btn" data-acao="ajuste-voltar">Voltar à regra</button></li></template>
 <!-- DIÁLOGOS (janelas por cima da tela, como Abrir do Drive): só a estrutura; o JS preenche -->
-<dialog id="dlgDrive" class="dlg-drive" aria-label="Abrir do Google Drive">
-  <div class="dlg-cab"><strong>Abrir do Drive</strong><button type="button" class="btn" data-acao="fechar-drive">Fechar</button></div>
+<dialog id="dlgDrive" class="dlg-drive" aria-label="Google Drive">
+  <div class="dlg-cab"><strong data-texto="titulo">Abrir do Drive</strong><button type="button" class="btn" data-acao="fechar-drive">Fechar</button></div>
+  <div class="drive-caminho" data-lista="caminho"></div>
+  <label class="ed-linha drive-nome-campo" data-se="salvar">Nome do projeto<input data-campo="nomeDrive" autocomplete="off"></label>
+  <div class="drive-acoes">
+    <button type="button" class="btn" data-acao="nova-pasta">Nova pasta</button>
+    <button type="button" class="btn prim" data-acao="salvar-aqui">Salvar nesta pasta</button>
+  </div>
+  <div class="drive-nova" data-se="novaPasta" hidden><input data-campo="novaPasta" placeholder="Nome da pasta nova" autocomplete="off"><button type="button" class="btn" data-acao="criar-pasta">Criar</button></div>
   <p class="ed-nota" data-texto="nota"></p>
   <ul class="dlg-lista" data-lista="arquivos"></ul>
 </dialog>
@@ -14658,59 +14681,166 @@ function abrirProjetoTexto(texto) {
     carregarProjeto(); marcarSalvo(); toast(c.convertido ? AVISO_CONVERTIDO : 'Projeto aberto.'); return true;
   } catch(err) { toast('Esse arquivo não é um projeto do Configurador.'); return false; }
 }
-// TELA — Google Drive: salvar e abrir na pasta "Projetos de móveis" (parte do antigo tela.js, na mesma ordem: ver pagina.html)
+// TELA — Google Drive: salvar e abrir escolhendo a pasta (item 81; parte do antigo tela.js, na mesma ordem: ver pagina.html)
 /* ---------- Google Drive (só no programa publicado, pelo app do Claude) ----------
-   Salvar grava uma cópia nova na pasta "Projetos de móveis" (o Drive não deixa trocar o conteúdo pela ligação:
-   cada salvamento vira um arquivo com data e hora). Abrir lista os arquivos da pasta, do mais novo ao mais antigo. */
-const DRIVE = 'Google Drive', PASTA_DRIVE = 'Projetos de móveis';
-let mcpDrive = null, pastaDriveId = null;
+   Tudo fica dentro da pasta "Projetos de móveis" e das pastas que o Nathan criar nela (pelo Drive ou pelo botão "Nova pasta").
+   Salvar: o Nathan escolhe o nome e a pasta. A ligação do Drive não troca o conteúdo de um arquivo, então cada salvamento
+   vira um arquivo "Nome — aaaa-mm-dd hhhmm.json". Abrir junta os arquivos do mesmo nome numa linha só (abre o mais novo;
+   as versões anteriores ficam num botão). As cópias de hora em hora vão para a pasta "Cópias automáticas". */
+const DRIVE = 'Google Drive', PASTA_DRIVE = 'Projetos de móveis', PASTA_COPIAS = 'Cópias automáticas', PASTA_MIME = 'application/vnd.google-apps.folder';
+const CHAVE_PASTA_DRIVE = 'configurador-pasta-drive';
+let mcpDrive = null, pastaDriveId = null, pastaCopiasId = null;
 (async () => { try { mcpDrive = window.claude?.use ? await window.claude.use('mcp') : null; } catch(e) { mcpDrive = null; }
   $('btnDriveSalvar').hidden = $('btnDriveAbrir').hidden = !mcpDrive; })();
 const erroDrive = e => e?.code === 'not_granted' || e?.code === 'denied' ? 'Permissão do Google Drive recusada.' : e?.code === 'server_not_connected' ? 'O Google Drive não está ligado à sua conta do Claude.' : `Não deu para usar o Drive (${e?.code || e?.message || 'erro'}).`;
-async function pastaDrive() {
-  if (pastaDriveId) return pastaDriveId;
-  const q = `title = '${PASTA_DRIVE}' and mimeType = 'application/vnd.google-apps.folder' and trashed = false`;
+const aspas = s => String(s).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+async function pastaFilha(nome, paiId) {
+  const q = `title = '${aspas(nome)}' and mimeType = '${PASTA_MIME}' and trashed = false` + (paiId ? ` and '${paiId}' in parents` : '');
   const r = await mcpDrive.callTool(DRIVE, 'search_files', { query:q, excludeContentSnippets:true, pageSize:1 }, { cache:false });
-  pastaDriveId = r.payload?.files?.[0]?.id;
-  if (!pastaDriveId) pastaDriveId = (await mcpDrive.callTool(DRIVE, 'create_file', { title:PASTA_DRIVE, contentMimeType:'application/vnd.google-apps.folder' })).payload?.id;
+  return r.payload?.files?.[0]?.id || (await mcpDrive.callTool(DRIVE, 'create_file', { title:nome, contentMimeType:PASTA_MIME, ...(paiId ? { parentId:paiId } : {}) })).payload?.id;
+}
+async function pastaDrive() {
+  if (!pastaDriveId) pastaDriveId = await pastaFilha(PASTA_DRIVE);
   if (!pastaDriveId) throw { message:'pasta não encontrada' };
   return pastaDriveId;
 }
+async function pastaCopiasDrive() { if (!pastaCopiasId) pastaCopiasId = await pastaFilha(PASTA_COPIAS, await pastaDrive()); return pastaCopiasId; }
 const doisDig = n => String(n).padStart(2, '0');
-$('btnDriveSalvar').addEventListener('click', async () => {
-  if (!mcpDrive || !estado.res) return;
-  const b = $('btnDriveSalvar'); b.disabled = true; b.textContent = 'Salvando…';
-  try {
-    const d = new Date(), quando = `${d.getFullYear()}-${doisDig(d.getMonth()+1)}-${doisDig(d.getDate())} ${doisDig(d.getHours())}h${doisDig(d.getMinutes())}`;
-    await mcpDrive.callTool(DRIVE, 'create_file', { title:`${estado.projeto.nome || 'Projeto'} — ${quando}.json`, parentId:await pastaDrive(),
-      textContent:projetoJSON(), contentMimeType:'application/json', disableConversionToGoogleType:true });
-    toast(`Salvo no Drive, na pasta "${PASTA_DRIVE}".`); marcarSalvo();
-  } catch(e) { toast(erroDrive(e)); }
-  b.disabled = false; b.textContent = 'Salvar no Drive';
-});
+const carimboDrive = () => { const d = new Date(); return `${d.getFullYear()}-${doisDig(d.getMonth()+1)}-${doisDig(d.getDate())} ${doisDig(d.getHours())}h${doisDig(d.getMinutes())}`; };
+// "Nome — 2026-12-12 10h11.json" → nome e data; arquivo sem data (feito à mão) usa a data do Drive
+function lerTituloDrive(f) {
+  const m = /^(.*?)\s+—\s+(\d{4})-(\d{2})-(\d{2}) (\d{2})h(\d{2})\.json$/i.exec(f.title || '');
+  if (m) return { nome:m[1], quando:new Date(+m[2], +m[3]-1, +m[4], +m[5], +m[6]) };
+  return { nome:(f.title || '').replace(/\.json$/i, ''), quando:new Date(f.modifiedTime || f.createdTime || 0) };
+}
+function quandoCurto(d) {
+  const hoje = new Date(), ontem = new Date(Date.now() - 864e5), dia = x => x.toDateString(), h = `${doisDig(d.getHours())}h${doisDig(d.getMinutes())}`;
+  return dia(d) === dia(hoje) ? `hoje ${h}` : dia(d) === dia(ontem) ? `ontem ${h}` : `${doisDig(d.getDate())}/${doisDig(d.getMonth()+1)}/${d.getFullYear()} ${h}`;
+}
 // conteúdo baixado vem em base64 (às vezes no formato de URL); decodifica como UTF-8
 function textoDeBase64(b64) { const bin = atob(String(b64).replace(/-/g, '+').replace(/_/g, '/')); return new TextDecoder().decode(Uint8Array.from(bin, c => c.charCodeAt(0))); }
-$('btnDriveAbrir').addEventListener('click', async () => {
+
+/* ---------- janela do Drive: mesma janela para salvar e abrir, navegando nas pastas ---------- */
+const driveJ = { modo:'abrir', caminho:[], grupos:[], abertos:new Set() };   // caminho = [{ id, title }] da pasta raiz até a atual
+const dj = sel => $('dlgDrive').querySelector(sel);
+const notaDrive = txt => { dj('[data-texto="nota"]').textContent = txt; };
+function lembrarPastaDrive() { try { localStorage.setItem(CHAVE_PASTA_DRIVE, JSON.stringify(driveJ.caminho)); } catch(e) {} }
+function pastaLembrada() { try { const c = JSON.parse(localStorage.getItem(CHAVE_PASTA_DRIVE) || 'null'); return Array.isArray(c) && c.length && c.every(p => p?.id && p?.title) ? c : null; } catch(e) { return null; } }
+async function abrirJanelaDrive(modo) {
   if (!mcpDrive) return;
-  const dlg = $('dlgDrive'), lista = dlg.querySelector('[data-lista="arquivos"]'), nota = dlg.querySelector('[data-texto="nota"]');
-  lista.replaceChildren(); nota.textContent = 'Buscando no Drive…'; dlg.showModal();
+  driveJ.modo = modo; driveJ.abertos.clear();
+  const dlg = $('dlgDrive'), salvar = modo === 'salvar';
+  dj('[data-texto="titulo"]').textContent = salvar ? 'Salvar no Drive' : 'Abrir do Drive';
+  dj('[data-se="salvar"]').hidden = !salvar; dj('[data-acao="salvar-aqui"]').hidden = !salvar;
+  dj('[data-se="novaPasta"]').hidden = true;
+  if (salvar) dj('[data-campo="nomeDrive"]').value = estado.projeto.nome || 'Projeto';
+  dj('[data-lista="arquivos"]').replaceChildren(); dj('[data-lista="caminho"]').replaceChildren();
+  notaDrive('Buscando no Drive…'); if (!dlg.open) dlg.showModal();
   try {
-    const r = await mcpDrive.callTool(DRIVE, 'search_files', { query:`'${await pastaDrive()}' in parents and trashed = false`, orderBy:'modifiedTime desc', pageSize:40, excludeContentSnippets:true }, { cache:false });
-    const arqs = (r.payload?.files || []).filter(f => /\.json$/i.test(f.title || ''));
-    nota.textContent = arqs.length ? `${arqs.length} projeto(s) na pasta "${PASTA_DRIVE}", do mais novo ao mais antigo.` : `Nenhum projeto na pasta "${PASTA_DRIVE}" ainda.`;
-    lista.replaceChildren(...arqs.map(f => { const bt = el('button', { type:'button', class:'btn drive-arq' }, f.title.replace(/\.json$/i, '')); bt.dataset.id = f.id; return el('li', {}, bt); }));
-  } catch(e) { nota.textContent = erroDrive(e); }
+    const raiz = { id:await pastaDrive(), title:PASTA_DRIVE }, lembrada = pastaLembrada();
+    driveJ.caminho = lembrada && lembrada[0].id === raiz.id ? lembrada : [raiz];
+    await listarPastaDrive();
+  } catch(e) { notaDrive(erroDrive(e)); }
+}
+async function listarPastaDrive() {
+  const atual = driveJ.caminho[driveJ.caminho.length - 1], salvar = driveJ.modo === 'salvar';
+  dj('[data-lista="caminho"]').replaceChildren(...driveJ.caminho.map((p, i) => {
+    const bt = el('button', { type:'button', class:'btn drive-pasta-cam' }, p.title); bt.dataset.nivel = i; bt.disabled = i === driveJ.caminho.length - 1; return bt; }));
+  dj('[data-lista="arquivos"]').replaceChildren(); notaDrive('Buscando no Drive…');
+  let itens;
+  try {
+    const r = await mcpDrive.callTool(DRIVE, 'search_files', { query:`'${atual.id}' in parents and trashed = false`, orderBy:'modifiedTime desc', pageSize:100, excludeContentSnippets:true }, { cache:false });
+    itens = r.payload?.files || [];
+  } catch(e) {
+    // pasta lembrada que sumiu (apagada ou movida): volta para a pasta principal
+    if (driveJ.caminho.length > 1) { driveJ.caminho = driveJ.caminho.slice(0, 1); lembrarPastaDrive(); return listarPastaDrive(); }
+    notaDrive(erroDrive(e)); return;
+  }
+  const pastas = itens.filter(f => f.mimeType === PASTA_MIME).sort((a, b) => (a.title === PASTA_COPIAS) - (b.title === PASTA_COPIAS) || a.title.localeCompare(b.title, 'pt'));
+  // arquivos do mesmo nome viram uma linha só, com o mais novo primeiro
+  const grupos = new Map();
+  for (const f of itens.filter(f => /\.json$/i.test(f.title || ''))) {
+    const { nome, quando } = lerTituloDrive(f), g = grupos.get(nome) || { nome, versoes:[] };
+    g.versoes.push({ id:f.id, quando }); grupos.set(nome, g);
+  }
+  driveJ.grupos = [...grupos.values()].map(g => ({ ...g, versoes:g.versoes.sort((a, b) => b.quando - a.quando) })).sort((a, b) => b.versoes[0].quando - a.versoes[0].quando);
+  const linhas = pastas.map(p => { const bt = el('button', { type:'button', class:'btn drive-pasta' }, `📁 ${p.title}`); bt.dataset.id = p.id; bt.dataset.titulo = p.title; return el('li', {}, bt); });
+  driveJ.grupos.forEach((g, gi) => {
+    const [nova, ...antigas] = g.versoes;
+    const bt = el('button', { type:'button', class:'btn drive-arq' }, el('span', { class:'drive-nome' }, g.nome), el('span', { class:'drive-quando' }, quandoCurto(nova.quando)));
+    bt.dataset.id = nova.id; bt.dataset.nome = g.nome;
+    if (salvar) bt.title = 'Usar este nome';
+    const li = el('li', { class:'drive-grupo' }, bt);
+    if (antigas.length) {
+      const ver = el('button', { type:'button', class:'btn drive-versoes' }, driveJ.abertos.has(gi) ? 'Ocultar versões' : `${antigas.length} versão(ões) anterior(es)`); ver.dataset.grupo = gi;
+      li.append(ver);
+      if (driveJ.abertos.has(gi)) li.append(el('ul', { class:'dlg-lista drive-antigas' }, ...antigas.map(v => {
+        const b2 = el('button', { type:'button', class:'btn drive-arq drive-antiga' }, el('span', { class:'drive-nome' }, g.nome), el('span', { class:'drive-quando' }, quandoCurto(v.quando)));
+        b2.dataset.id = v.id; b2.dataset.nome = g.nome; return el('li', {}, b2); })));
+    }
+    linhas.push(li);
+  });
+  dj('[data-lista="arquivos"]').replaceChildren(...linhas);
+  const qtd = driveJ.grupos.length;
+  notaDrive(salvar ? `Vai salvar em "${atual.title}". Toque numa pasta para entrar nela; toque num projeto para usar o mesmo nome.`
+    : qtd ? `${qtd} projeto(s) em "${atual.title}", do mais novo ao mais antigo.` : pastas.length ? `Nenhum projeto solto em "${atual.title}"; veja as pastas.` : `Nenhum projeto em "${atual.title}" ainda.`);
+}
+async function abrirArquivoDrive(id, nome) {
+  notaDrive('Abrindo…');
+  try {
+    const r = await mcpDrive.callTool(DRIVE, 'download_file_content', { fileId:id }, { cache:false });
+    if (!abrirProjetoTexto(textoDeBase64(r.payload?.content ?? r.payload?.base64Content ?? ''))) { notaDrive('Esse arquivo não é um projeto do Configurador.'); return; }
+    // o nome do projeto passa a ser o nome do arquivo: ao salvar de novo, cai na mesma linha da lista
+    if (nome && estado.projeto.nome !== nome) { estado.projeto.nome = nome; $('nomeProjeto').value = nome; salvarLocal(); }
+    lembrarPastaDrive(); $('dlgDrive').close();
+  } catch(err) { notaDrive(erroDrive(err)); }
+}
+async function salvarAquiDrive() {
+  const nome = dj('[data-campo="nomeDrive"]').value.trim().replace(/[\\/:*?"<>|]+/g, '-');
+  if (!nome) { notaDrive('Escreva o nome do projeto.'); dj('[data-campo="nomeDrive"]').focus(); return; }
+  const b = dj('[data-acao="salvar-aqui"]'), atual = driveJ.caminho[driveJ.caminho.length - 1];
+  b.disabled = true; notaDrive('Salvando…');
+  try {
+    if (estado.projeto.nome !== nome) { estado.projeto.nome = nome; $('nomeProjeto').value = nome; salvarLocal(); }
+    await mcpDrive.callTool(DRIVE, 'create_file', { title:`${nome} — ${carimboDrive()}.json`, parentId:atual.id,
+      textContent:projetoJSON(), contentMimeType:'application/json', disableConversionToGoogleType:true });
+    lembrarPastaDrive(); $('dlgDrive').close();
+    toast(`Salvo no Drive: "${nome}", na pasta "${atual.title}".`); marcarSalvo();
+  } catch(e) { notaDrive(erroDrive(e)); }
+  b.disabled = false;
+}
+async function criarPastaDrive() {
+  const campo = dj('[data-campo="novaPasta"]'), nome = campo.value.trim().replace(/[\\/:*?"<>|]+/g, '-');
+  if (!nome) { campo.focus(); return; }
+  const atual = driveJ.caminho[driveJ.caminho.length - 1];
+  notaDrive('Criando a pasta…');
+  try {
+    const id = (await mcpDrive.callTool(DRIVE, 'create_file', { title:nome, contentMimeType:PASTA_MIME, parentId:atual.id })).payload?.id;
+    if (!id) throw { message:'pasta não criada' };
+    campo.value = ''; dj('[data-se="novaPasta"]').hidden = true;
+    driveJ.caminho.push({ id, title:nome }); driveJ.abertos.clear(); await listarPastaDrive();
+  } catch(e) { notaDrive(erroDrive(e)); }
+}
+$('btnDriveSalvar').addEventListener('click', () => { if (estado.res) abrirJanelaDrive('salvar'); });
+$('btnDriveAbrir').addEventListener('click', () => abrirJanelaDrive('abrir'));
+$('dlgDrive').addEventListener('click', e => {
+  const dlg = $('dlgDrive'), alvo = e.target.closest('button'); if (!alvo) return;
+  if (alvo.matches('[data-acao="fechar-drive"]')) { dlg.close(); return; }
+  if (alvo.matches('[data-acao="salvar-aqui"]')) { salvarAquiDrive(); return; }
+  if (alvo.matches('[data-acao="nova-pasta"]')) { const c = dj('[data-se="novaPasta"]'); c.hidden = !c.hidden; if (!c.hidden) dj('[data-campo="novaPasta"]').focus(); return; }
+  if (alvo.matches('[data-acao="criar-pasta"]')) { criarPastaDrive(); return; }
+  if (alvo.classList.contains('drive-pasta-cam')) { driveJ.caminho = driveJ.caminho.slice(0, Number(alvo.dataset.nivel) + 1); driveJ.abertos.clear(); listarPastaDrive(); return; }
+  if (alvo.classList.contains('drive-pasta')) { driveJ.caminho.push({ id:alvo.dataset.id, title:alvo.dataset.titulo }); driveJ.abertos.clear(); listarPastaDrive(); return; }
+  if (alvo.classList.contains('drive-versoes')) { const g = Number(alvo.dataset.grupo); driveJ.abertos.has(g) ? driveJ.abertos.delete(g) : driveJ.abertos.add(g); listarPastaDrive(); return; }
+  if (alvo.classList.contains('drive-arq')) {
+    if (driveJ.modo === 'salvar') { dj('[data-campo="nomeDrive"]').value = alvo.dataset.nome; notaDrive(`Vai salvar como uma versão nova de "${alvo.dataset.nome}". Toque em "Salvar nesta pasta".`); return; }
+    abrirArquivoDrive(alvo.dataset.id, alvo.dataset.nome);
+  }
 });
-$('dlgDrive').addEventListener('click', async e => {
-  const dlg = $('dlgDrive');
-  if (e.target.closest('[data-acao="fechar-drive"]')) { dlg.close(); return; }
-  const bt = e.target.closest('.drive-arq'); if (!bt) return;
-  dlg.querySelector('[data-texto="nota"]').textContent = 'Abrindo…';
-  try {
-    const r = await mcpDrive.callTool(DRIVE, 'download_file_content', { fileId:bt.dataset.id }, { cache:false });
-    if (abrirProjetoTexto(textoDeBase64(r.payload?.content ?? r.payload?.base64Content ?? ''))) dlg.close();
-    else dlg.querySelector('[data-texto="nota"]').textContent = 'Esse arquivo não é um projeto do Configurador.';
-  } catch(err) { dlg.querySelector('[data-texto="nota"]').textContent = erroDrive(err); }
+$('dlgDrive').addEventListener('keydown', e => {
+  if (e.key !== 'Enter') return;
+  if (e.target.matches('[data-campo="nomeDrive"]')) { e.preventDefault(); salvarAquiDrive(); }
+  if (e.target.matches('[data-campo="novaPasta"]')) { e.preventDefault(); criarPastaDrive(); }
 });
 // TELA — nuvem do próprio programa: salvar sozinho, Meus projetos, cópia no Drive (parte do antigo tela.js, na mesma ordem: ver pagina.html)
 /* ---------- Projetos guardados no próprio programa (capability db do artifact) ----------
@@ -14760,8 +14890,8 @@ async function copiaDriveDeHoraEmHora() {
   if (!mcpDrive || Date.now() - ultimaCopiaDrive < COPIA_DRIVE_MS) return;
   ultimaCopiaDrive = Date.now();
   try {
-    const d = new Date(), quando = `${d.getFullYear()}-${doisDig(d.getMonth()+1)}-${doisDig(d.getDate())} ${doisDig(d.getHours())}h${doisDig(d.getMinutes())}`;
-    await mcpDrive.callTool(DRIVE, 'create_file', { title:`${estado.projeto.nome || 'Projeto'} — ${quando}.json`, parentId:await pastaDrive(),
+    // item 81: as cópias automáticas ficam numa pasta própria, para não encher a lista dos projetos salvos à mão
+    await mcpDrive.callTool(DRIVE, 'create_file', { title:`${estado.projeto.nome || 'Projeto'} — ${carimboDrive()}.json`, parentId:await pastaCopiasDrive(),
       textContent:projetoJSON(), contentMimeType:'application/json', disableConversionToGoogleType:true });
   } catch (e) { /* a cópia no Drive é extra: a nuvem já guardou */ }
 }
