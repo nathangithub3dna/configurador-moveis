@@ -9,6 +9,7 @@ function acabamentoPecas(pecas, mats, loja = R.lojaPadrao) {
     // veio: frentes de porta na vertical (altura da peça); demais peças no comprimento
     const alt = q.box ? q.box[3] - q.box[2] : null, vertical = q.cat === 'frente' && q.mov?.tipo !== 'gaveta' && alt !== null;
     q.veio = !temVeio ? null : (vertical ? (Math.abs(alt - q.comp) < 0.6 ? 'comp' : 'larg') : 'comp');
+    if (temVeio && ['comp', 'larg'].includes(q.veioPeca)) q.veio = q.veioPeca;   // escolhido na ficha da peça (item 79)
     const [nC, nL] = q.fita || [0, 0], e = R.fitaEsp;
     q.fitaLados = { C1: nC >= 1 ? e : 0, C2: nC >= 2 ? e : 0, L1: nL >= 1 ? e : 0, L2: nL >= 2 ? e : 0 };
     q.corte = { comp: q.comp - e*nL, larg: q.larg - e*nC };

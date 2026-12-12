@@ -26,7 +26,8 @@ function aplicarAjustesPecas(pecas, ajustes, E, A) {
       for (let k = pecas.length - 1; k >= 0; k--) if (fora.has(pecas[k].id)) pecas.splice(k, 1);
       continue;
     }
-    if (aj.mat) pc.matPeca = aj.mat;   // material só desta peça (item 79): vale junto com a medida
+    if (aj.mat) pc.matPeca = aj.mat;
+    if (aj.veio) pc.veioPeca = aj.veio;   // sentido do veio só desta peça: 'comp' | 'larg'   // material só desta peça (item 79): vale junto com a medida
     const meds = Object.entries(aj.medidas || {}).filter(([, v]) => v && v.valor !== undefined && v.valor !== '');
     if (!meds.length) continue;
     const rot = pc.nome;

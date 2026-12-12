@@ -53,12 +53,16 @@ function mapearTextura(g, pc, T) {
   const esp = [0,1,2].reduce((a, i) => Math.abs(ext[i] - pc.esp) < Math.abs(ext[a] - pc.esp) ? i : a, 0);
   const planos2 = [0,1,2].filter(i => i !== esp), alvo = pc.veio === 'larg' ? pc.larg : pc.comp;
   const veio = planos2.find(i => Math.abs(ext[i] - alvo) < 0.6) ?? planos2.reduce((a, i) => ext[i] > ext[a] ? i : a, planos2[0]);
+  // cada peça sai de um ponto diferente da chapa (sorteio fixo pelo nome da peça), sem passar da borda da imagem
+  let hs = 0; for (const ch of String(pc.id)) hs = (hs * 31 + ch.charCodeAt(0)) >>> 0;
+  const sorte = k => ((hs >>> (k * 8)) & 255) / 255, tam = [T.largMm, T.altMm];
   const pos = g.attributes.position, nor = g.attributes.normal, uv = new Float32Array(pos.count * 2);
   for (let k = 0; k < pos.count; k++) {
     const p = [pos.getX(k), pos.getY(k), pos.getZ(k)], n = [nor.getX(k), nor.getY(k), nor.getZ(k)].map(Math.abs);
     const face = n[0] >= n[1] && n[0] >= n[2] ? 0 : n[1] >= n[2] ? 1 : 2;
     const outros = [0,1,2].filter(i => i !== face), v = outros.includes(veio) ? veio : outros[1], u = outros.find(i => i !== v);
-    uv[2*k] = p[u] / T.largMm; uv[2*k+1] = p[v] / T.altMm;
+    const uu = (p[u] - b[2*u]) / tam[0], vv = (p[v] - b[2*v]) / tam[1];
+    uv[2*k] = uu + sorte(0) * Math.max(0, 1 - ext[u] / tam[0]); uv[2*k+1] = vv + sorte(1) * Math.max(0, 1 - ext[v] / tam[1]);
   }
   g.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
 }

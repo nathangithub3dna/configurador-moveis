@@ -31,8 +31,8 @@ function preencherAjustePeca(pc) {
   const eixos = podeMudarMedida(pc) ? Object.keys(EIXOS_TELA).filter(k => Math.abs(med[k] - pc.esp) > 0.01) : [];
   if (eixos.length === 3) eixos.splice(eixos.findIndex(k => med[k] === Math.min(...eixos.map(q => med[q]))), 1);   // a menor é a espessura
   const t = modeloDe('tplAjustePeca');
-  const temMat = CATS_COM_MATERIAL.includes(pc.cat);
-  preencherModelo(t, { mede: eixos.length > 0, temMat, ajustada: !!aj, situacao: [aj?.medidas ? '· medida mudada' : '', aj?.mat ? '· material próprio' : ''].join(' ').trim(),
+  const temMat = CATS_COM_MATERIAL.includes(pc.cat), temVeio = temMat && !!MATERIAIS[pc.mat]?.veio;
+  preencherModelo(t, { mede: eixos.length > 0, temMat, temVeio, ajustada: !!aj, situacao: [aj?.medidas ? '· medida mudada' : '', aj?.mat ? '· material próprio' : ''].join(' ').trim(),
     nota: eixos.length ? 'Escolha o que fica no lugar quando a medida mudar. O resto do móvel continua seguindo a regra.'
       : pc.cat === 'ferragem' ? 'Ferragem: só dá para desligar.' : 'Esta peça não muda de medida por aqui (porta, gaveta ou peça com furos próprios): mude o vão ou o módulo.' });
   t.querySelector('.aj-medidas').replaceChildren(...eixos.map(k => {
@@ -48,20 +48,26 @@ function preencherAjustePeca(pc) {
     sm.replaceChildren(el('option', { value: '' }, 'Igual ao resto do grupo'), ...Object.entries(MATERIAIS).filter(([k]) => k.startsWith('mdf')).map(([k, v]) => el('option', { value: k }, v.nome)));
     sm.value = aj?.mat || '';
   }
+  if (temVeio) {
+    const sv = t.querySelector('[data-aj-veio]');
+    sv.replaceChildren(el('option', { value: '' }, 'Automático (porta em pé, o resto no comprimento)'), el('option', { value: 'comp' }, `No comprimento (${fmt(pc.comp)} mm)`), el('option', { value: 'larg' }, `Na largura (${fmt(pc.larg)} mm)`));
+    sv.value = aj?.veio || '';
+  }
   caixa.replaceChildren(t);
 }
 // peças de chapa que podem ter material próprio (item 79)
 const CATS_COM_MATERIAL = ['caixa', 'frente', 'enchimento', 'gaveta'];
 $('fAjuste').addEventListener('change', e => {
-  if (!e.target.matches('[data-aj-mat]')) return;
+  const campo = e.target.matches('[data-aj-mat]') ? 'mat' : e.target.matches('[data-aj-veio]') ? 'veio' : null; if (!campo) return;
   const pc = nos.get(estado.sel)?.pc, dono = donoDaPeca(pc); if (!dono) return;
   const { m, idLocal } = dono, v = e.target.value;
   mudarAjustes(m, aj => {
     const a = { ...(aj[idLocal] || {}), nome: nomeSemModulo(pc) };
-    if (v) a.mat = v; else delete a.mat;
-    if (a.mat || a.medidas || a.desligar) aj[idLocal] = a; else delete aj[idLocal];
+    if (v) a[campo] = v; else delete a[campo];
+    if (a.mat || a.veio || a.medidas || a.desligar) aj[idLocal] = a; else delete aj[idLocal];
   });
-  toast(v ? `Material desta peça: ${MATERIAIS[v].nome}.` : 'A peça voltou ao material do grupo.');
+  if (campo === 'mat') toast(v ? `Material desta peça: ${MATERIAIS[v].nome}.` : 'A peça voltou ao material do grupo.');
+  else toast(v ? `Veio ${v === 'comp' ? 'no comprimento' : 'na largura'}. O plano de corte segue o mesmo sentido.` : 'Veio no automático.');
 });
 
 function mudarAjustes(m, fn) { m.pecasAjuste = { ...(m.pecasAjuste || {}) }; fn(m.pecasAjuste); if (!Object.keys(m.pecasAjuste).length) delete m.pecasAjuste; montarFormulario(); atualizar(); }
@@ -90,7 +96,7 @@ $('fAjuste').addEventListener('click', e => {
 // lista no editor do módulo: tudo o que foi ajustado, com "voltar à regra"
 function preencherAjustesEditor(ed, m) {
   const lista = Object.entries(m.pecasAjuste || {});
-  const desc = aj => aj.desligar ? 'desligada' : [...Object.entries(aj.medidas || {}).map(([k, v]) => `${EIXOS_TELA[k]?.rot.toLowerCase() || k} ${fmt(v.valor)} mm (${EIXOS_TELA[k]?.fixos.find(f => f[0] === v.fixo)?.[1] || ''})`), ...(aj.mat ? [`material ${MATERIAIS[aj.mat]?.nome || aj.mat}`] : [])].join(', ');
+  const desc = aj => aj.desligar ? 'desligada' : [...Object.entries(aj.medidas || {}).map(([k, v]) => `${EIXOS_TELA[k]?.rot.toLowerCase() || k} ${fmt(v.valor)} mm (${EIXOS_TELA[k]?.fixos.find(f => f[0] === v.fixo)?.[1] || ''})`), ...(aj.mat ? [`material ${MATERIAIS[aj.mat]?.nome || aj.mat}`] : []), ...(aj.veio ? [`veio ${aj.veio === 'comp' ? 'no comprimento' : 'na largura'}`] : [])].join(', ');
   ed.querySelector('[data-lista="ajustes"]').replaceChildren(...lista.map(([id, aj]) => {
     const li = modeloDe('tplAjusteItem'); preencherModelo(li, { nome: aj.nome || id, desc: desc(aj) });
     li.querySelector('button').dataset.id = id; return li;
