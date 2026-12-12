@@ -29,7 +29,7 @@ function montarEditorModulo() {
   // medidas e construção do módulo
   const valor = { largura:m.largura, altura:m.altura, profundidade:m.profundidade, beiral:m.construcao?.beiral ?? 0,
     metodo:m.metodo, entrega:m.entrega || 'desmontado', puxador:Object.keys(PUXADORES).find(k => PUXADORES[k].ref === m.puxadorPorta?.ref) || '1',
-    materialFrentes:m.materiais?.frentes || 'mdf-ru-branco', materialCaixa:m.materiais?.caixa || '' };
+    materialFrentes:m.materiais?.frentes || 'mdf-ru-branco', materialCaixa:m.materiais?.caixa || '', topoPassante:m.construcao?.topoPassante ? 'passante' : '', frenteGaveta:m.construcao?.frenteGaveta === 'embutida' ? 'embutida' : '' };
   const opcoes = {
     metodo: Object.entries(METODOS_CONSTRUCAO.metodos).map(([k, v]) => [k, v.nome]),
     puxador: Object.entries(PUXADORES).map(([k, v]) => [k, v.rot]),
@@ -198,6 +198,9 @@ $('form').addEventListener('change', e => {
     if (k === 'entrega') m.entrega = v;
     if (k === 'puxador') { m.puxadorPorta = { ...PUXADORES[v], altura: m.puxadorPorta?.altura ?? 1050 }; m.puxadorGaveta = { ...PUXADORES[v] }; }   // o mesmo modelo nas portas e nas gavetas (o perfil de borda corre nas duas)
     if (k === 'materialFrentes') m.materiais = { ...m.materiais, frentes: v };
+    // item 80: tampo passante e frente da gaveta embutida ficam na construção do módulo (não somem ao trocar o método)
+    if (k === 'topoPassante') { m.construcao = { ...m.construcao, topoPassante: true }; if (!v) delete m.construcao.topoPassante; }
+    if (k === 'frenteGaveta') { m.construcao = { ...m.construcao, frenteGaveta: 'embutida' }; if (!v) delete m.construcao.frenteGaveta; }
     if (k === 'materialCaixa') { m.materiais = { ...m.materiais, caixa: v }; if (!v) delete m.materiais.caixa; }
   });
   if (kv) mudarModulo(m => {

@@ -21,10 +21,14 @@ function gerarModuloV3(m, contrato = {}) {
   const xa = eE, xb = L - eD, W = xb - xa, Wi = W - 2*t;
   const rod = c.apoio === 'rodape', RD = rod ? c.rodape.altura : 0;
   const yBase = rod ? RD : c.pes, yApoio = rod ? 0 : c.pes;
-  const yLat0 = entre ? yBase + t : yApoio, yLat1 = entre ? H - t : H;
+  // TAMPO PASSANTE (item 80): só o topo passa por cima das laterais e vai rente até a frente; a base fica como está
+  const topoRente = !!c.topoPassante && c.topo !== 'travessas', topoSobre = entre || topoRente;
+  // FRENTE DA GAVETA EMBUTIDA (item 80): a caixa vai até a frente e a frente da gaveta fica entre as laterais
+  const embutida = c.frenteGaveta === 'embutida';
+  const yLat0 = entre ? yBase + t : yApoio, yLat1 = topoSobre ? H - t : H;
   // fundo sobreposto: caixa começa atrás do fundo; fundo em rasgo: caixa vai até a parede e o fundo entra recuado
   const rasgo = c.fundo.tipo === 'rasgo', zFundo = rasgo ? c.fundo.recuo : 0;
-  const zfC = rasgo ? 0 : tf, zFr = P - t, DcC = zFr - zfC;           // peças da caixa
+  const zfC = rasgo ? 0 : tf, zFr = embutida ? P : P - t, DcC = zFr - zfC;           // peças da caixa
   const zf = rasgo ? zFundo + tf : tf, Dc = zFr - zf;                  // espaço útil (na frente do fundo)
   const add = o => {
     const pc = Object.assign({ lista:true, mov:null, obs:'', esp:t, mat:'mdf-ru-branco', fita:[0,0] }, o);
@@ -37,7 +41,7 @@ function gerarModuloV3(m, contrato = {}) {
   const cont = { porta:0, gaveta:0, vao:0, divV:0, divH:0, trav:0 };
   // o que as partes do módulo (caixa, árvore, frentes, conteúdos, fundo, furação…) enxergam; o resto entra depois da árvore
   const ctx = { contrato, m, c, amb, entre, t, tf, L, H0, P, HB, H, montado, limT, Tpeca, eE, eD, xa, xb, W, Wi, rod, RD, yBase, yApoio,
-    yLat0, yLat1, rasgo, zFundo, zfC, zFr, DcC, zf, Dc, E, A, pecas, add, ferr, cont };
+    yLat0, yLat1, topoRente, topoSobre, embutida, rasgo, zFundo, zfC, zFr, DcC, zf, Dc, E, A, pecas, add, ferr, cont };
 
   // CAIXA — nucleo/caixa.js
   ctx.fundoPendente = fazerCaixa(ctx);
@@ -45,7 +49,7 @@ function gerarModuloV3(m, contrato = {}) {
   // ÁRVORE DE VÃOS
   const colunas = [], juntasFundo = [];                                            // vãos de 1º nível na horizontal (travessas de fixação)
   const ventilacao = [];
-  const regiao0 = { ix0:xa+t, ix1:xb-t, iy0:yBase+t, iy1:H-t, fx0:xa, fx1:xb, fy0:yBase, fy1:H, b:{ esq:'externa', dir:'externa', baixo:'externa', cima:'externa' } };
+  const regiao0 = { ix0:xa+t, ix1:xb-t, iy0:yBase+t, iy1:H-t, fx0:xa, fx1:xb, fy0:yBase, fy1:topoRente ? H - t : H, b:{ esq:'externa', dir:'externa', baixo:'externa', cima:'externa' } };
   const folga = tipo => tipo === 'externa' ? R.borda : R.entre/2;
   const dp = Dc - R.recuoPrat - R.folgaFundoPrat;
 
@@ -67,6 +71,9 @@ function gerarModuloV3(m, contrato = {}) {
   Object.assign(ctx, { folga, eixos, mesmoEixo, regiao0, ventilacao, colunas, juntasFundo, regioes, dp, percorrer, vao,
     porta, prateleira, portasCorrer, basculante, gavetaExterna, gavetasInternas });
   percorrer(m.raiz, regiao0, 0);
+  if (embutida && pecas.some(q => q.cat === 'frente' && !/^gaveta-\d+-frente$/.test(q.id)))
+    E.push('Frente embutida por enquanto vale só para gaveta: portas e basculantes ficariam 18 mm para fora. Use "Frente da gaveta: sobreposta" neste móvel.');
+  if (c.topoPassante && c.topo === 'travessas') A.push('Tampo passante não vale com topo em travessas: o topo ficou como estava.');
 
   fazerFundoSobreposto(ctx);        // nucleo/fundo.js
 

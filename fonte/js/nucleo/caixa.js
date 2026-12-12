@@ -2,7 +2,7 @@
    Devolve true quando o fundo é sobreposto (ele sai depois da árvore, em fundo.js, dividido conforme a chapa). */
 
 function fazerCaixa(ctx) {
-  const { DcC, H, H0, HB, RD, W, add, c, entre, rasgo, rod, t, tf, xa, xb, yBase, yLat0, yLat1, zFr, zFundo, zfC } = ctx;
+  const { DcC, H, H0, HB, P, RD, W, add, c, entre, rasgo, rod, t, tf, topoRente, topoSobre, xa, xb, yBase, yLat0, yLat1, zFr, zFundo, zfC } = ctx;
   let fundoPendente = false;
   // CAIXA
   const Hl = yLat1 - yLat0, xC0 = entre ? xa : xa + t, xC1 = entre ? xb : xb - t, WC = xC1 - xC0;
@@ -12,7 +12,11 @@ function fazerCaixa(ctx) {
   if (c.topo === 'travessas') {
     add({ id:'travessa-frontal', nome:'Travessa superior frontal', nomeLista:'Travessa superior frontal', cat:'caixa', a:WC, b:R.travessa, fita:[1,0], box:[xC0,xC1,H-t,H,zFr-R.travessa,zFr], des:{ w:WC, h:R.travessa, fita:['b'], frente:'b', vista:'Vista de cima' } });
     add({ id:'travessa-traseira', nome:'Travessa superior traseira', nomeLista:'Travessa superior traseira', cat:'caixa', a:WC, b:R.travessa, box:[xC0,xC1,H-t,H,zfC,zfC+R.travessa], des:{ w:WC, h:R.travessa, vista:'Vista de cima' } });
-  } else add({ id:'topo', nome:'Topo', nomeLista:'Topo', cat:'caixa', a:WC, b:DcC, fita:entre ? [1,2] : [1,0], box:[xC0,xC1,H-t,H,zfC,zFr], des:{ w:WC, h:DcC, fita:['b'], frente:'b', vista:'Vista de cima' } });
+  } else {
+    // topo passante (item 80): cobre as laterais e vai rente até a face das frentes
+    const xT0 = topoSobre ? xa : xC0, xT1 = topoSobre ? xb : xC1, zT1 = topoRente ? P : zFr, WT = xT1 - xT0, DT = zT1 - zfC;
+    add({ id:'topo', nome:'Topo', nomeLista:'Topo', cat:'caixa', a:WT, b:DT, fita:topoSobre ? [1,2] : [1,0], box:[xT0,xT1,H-t,H,zfC,zT1], des:{ w:WT, h:DT, fita:['b'], frente:'b', vista:'Vista de cima' } });
+  }
   if (rod && RD > 0) {
     const rec = c.rodape.recuo;
     add({ id:'rodape-frontal', nome:'Rodapé frontal', nomeLista:'Rodapé', cat:'caixa', a:WC, b:RD, box:[xC0,xC1,0,RD,zFr-rec-t,zFr-rec], des:{ w:WC, h:RD, vista:'Vista de frente' } });
