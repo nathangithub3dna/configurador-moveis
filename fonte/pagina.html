@@ -74,7 +74,9 @@
 </header>
 
 <main class="app" data-secao="montar">
-  <aside class="lado">
+  <aside class="lado" id="lado">
+    <!-- celular (item 102): o painel do móvel vira uma barra embaixo do 3D; tocar abre e fecha. js/tela/paineis/folha-movel.js -->
+    <button type="button" class="lado-puxar" id="ladoPuxar" aria-expanded="false" aria-controls="lado"><span class="lado-alca" aria-hidden="true"></span><b data-texto="titulo">Editar o móvel</b><span data-texto="resumo"></span></button>
     <div class="abas" role="tablist">
       <button role="tab" id="abaParam" aria-selected="true" aria-controls="painelParam">Parâmetros</button>
       <button role="tab" id="abaPecas" aria-selected="false" aria-controls="painelPecas">Peças</button>
@@ -430,6 +432,7 @@
 /*@inclui:js/tela/3d/clique.js*/
 /*@inclui:js/tela/paineis/barra-abas.js*/
 /*@inclui:js/tela/paineis/trilho-3d.js*/
+/*@inclui:js/tela/paineis/folha-movel.js*/
 /*@inclui:js/tela/paineis/arvore-pecas.js*/
 /*@inclui:js/tela/paineis/listas.js*/
 /*@inclui:js/tela/paineis/materiais.js*/

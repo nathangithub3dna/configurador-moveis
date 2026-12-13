@@ -20,6 +20,11 @@ module.exports = { id:'celular', descricao:'Tela do celular: etapas, trilho do 3
   await page.click('#b3D'); await page.waitForTimeout(300);
   const etapas = await page.evaluate(() => [...document.querySelectorAll('#etapas [data-etapa]')].map(b => b.dataset.etapa + ':' + (b.querySelector('.et-curto') || b).textContent.trim()));
   const topo = await page.evaluate(() => { const r = id => document.getElementById(id).getBoundingClientRect(); return { nome:r('nomeProjeto').top, desfazer:r('btnDesfazer').top, largura:document.documentElement.scrollWidth }; });
+  // item 102: Montar ocupa a tela toda; a barra "Editar o móvel" fica acima das etapas e abre o painel
+  const cheia = await page.evaluate(() => { const v = document.querySelector('.vista').getBoundingClientRect(), b = document.getElementById('ladoPuxar').getBoundingClientRect(), e = document.getElementById('etapas').getBoundingClientRect();
+    return { altura3d:Math.round(v.height), barraAcimaEtapas: b.bottom <= e.top + 1, barraVisivel: b.height > 40 }; });
+  await page.click('#ladoPuxar'); const painelAbriu = await page.evaluate(() => !document.getElementById('form').closest('.painel').hidden && getComputedStyle(document.getElementById('form')).display !== 'none' && document.getElementById('lado').classList.contains('aberto'));
+  await page.click('#ladoPuxar');
   // trilho: Fixações liga o mesmo botão da barra; Cortar › Largura muda o corte; Explodir move o mesmo controle
   await page.click('#trilho3d [data-ferramenta="fix"]');
   await page.click('#trilho3d [data-faixa-abre="cortar"]'); await page.click('#faixa3d [data-corte="x"]');
@@ -35,12 +40,12 @@ module.exports = { id:'celular', descricao:'Tela do celular: etapas, trilho do 3
     return { abas:[...document.querySelectorAll('[data-mat-aba]')].map(b => b.textContent.trim()), visiveis:[...document.querySelectorAll('[data-secao="materiais"][data-mat]')].filter(s => !s.hidden).map(s => s.dataset.mat),
       linha: l && { nome:l.nome, compra:l.compra, total:l.total }, salvo:(window.__configurador.estado.projeto.particulares || []).length,
       mdf:document.querySelector('[data-mat="mdf"]').hidden }; });
-  const ok = JSON.stringify(etapas) === JSON.stringify(['montar:Montar', 'corte:Conferência', 'materiais:Materiais', 'compras:Compras'])
+  const ok = cheia.altura3d >= 840 && cheia.barraAcimaEtapas && cheia.barraVisivel && painelAbriu && JSON.stringify(etapas) === JSON.stringify(['montar:Montar', 'corte:Conferência', 'materiais:Materiais', 'compras:Compras'])
     && Math.abs(topo.nome - topo.desfazer) < 20 && topo.largura <= 390
     && t3.barra === 'none' && t3.fix === 'true' && t3.corte === 'x' && t3.exp === '40' && t3.faixa
     && mat.abas.length === 6 && mat.abas[5] === 'Particular' && JSON.stringify(mat.visiveis) === '["particular"]' && mat.mdf
     && mat.linha?.compra === 2 && mat.linha?.total === 300 && mat.salvo === 1 && !erros.length;
-  if (!ok) { falhas++; console.log('TELA DO CELULAR (94/95) ERRADO  ' + JSON.stringify({ etapas, topo, t3, mat, paginaErros: erros })); }
+  if (!ok) { falhas++; console.log('TELA DO CELULAR (94/95) ERRADO  ' + JSON.stringify({ cheia, painelAbriu, etapas, topo, t3, mat, paginaErros: erros })); }
   else console.log('TELA DO CELULAR (94/95) OK  ' + JSON.stringify({ topo, t3, mat:mat.linha }));
   await page.close();
   // 13/12: num celular o endereço principal do 3D (jsdelivr) falhou e o programa não abriu. Com ele bloqueado,

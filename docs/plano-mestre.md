@@ -11,14 +11,11 @@ Aprovado pelo Nathan em 10/11/2026; reorganizado em 13/12/2026 (pedido dele: "re
 - Todo bloco fecha com um caso real saindo completo em todas as saídas, não só com o teste.
 
 ## Onde estamos (13/12/2026)
-Link do Claude na versão 85. Último trabalho: item 85 (furos = parafusos), 94–97 (celular, Materiais, topo de app, limpeza) e o 3D com endereço reserva. **Próximo: Bloco 0, começando pelo 86.**
+Link do Claude na versão 88. Último trabalho (13/12): 85 (furos = parafusos), 94–102 (celular, Materiais, topo de app, limpeza, mesa na altura com mão-francesa, acabamentos, renderizado, ferragens reais, tela cheia) e o 3D com endereço reserva. **Próximo: Bloco 0, começando pelo 86.**
 
 ## Fila
 
 Custo: P pequeno · M médio · G grande · GG muito grande. ★ = destrava trabalho real (guarda-roupa ou cozinha).
-
-### Agora (pedido do Nathan 13/12)
-- **102** No celular, o 3D ocupa a tela toda; as informações ficam dentro dele, em barras, botões ou títulos (topo, avisos, painel do móvel). M
 
 ### Bloco 0 — Base técnica (novo, 13/12; vem antes por segurança da fabricação) [sugestão do Claude: confirmar com o Nathan]
 - **86** Ligação como coisa própria: tabela de junções por par de funções (quem passa por cima de quem, junção, ferragem, posições, furo de face e de topo) no lugar do contato geométrico. Absorve o antigo **32** (ligação editável e meia-esquadria 45°) e o achado **85l** (parafusos com a entrada coberta por outra peça: base × divisória sob o rodapé, travessas de fixação vizinhas, tampo passante × beiral, lateral × sarrafo no gabinete). Resolve também os parafusos que entram por divisórias sem furo (aba Furos: 88 furos × 220 parafusos no móvel padrão). G
@@ -161,6 +158,7 @@ Custo: P pequeno · M médio · G grande · GG muito grande. ★ = destrava trab
 | 98 | Móvel suspenso na altura de instalação (mesa: 750 em cima) e 2 mãos-francesas metálicas a 50° até o meio (`nucleo/ferragens/mao-francesa.js`); teste `suspenso` | 13/12 · v86 |
 | 99 | Só os acabamentos branco e Guararapes nos menus (`acabamento` em `dados/materiais.json`; projeto antigo mostra o dele "fora da lista") | 13/12 · v86 |
 | 101 | Ferragens do 3D próximas da peça real: perfil G, corrediça telescópica e trilho de correr pela seção real extrudada; parafusos com cabeça escareada e rosca, cavilha estriada, pino com colar, bucha de náilon; cores de material (bicromatizado, zincado, niquelado, madeira, náilon) e brilho de metal (`tela/3d/pecas-reais.js`) | 13/12 · v87 |
+| 102 | Celular, etapa Montar: o 3D ocupa a tela toda; topo por cima numa barra; painel do móvel numa barra "Editar o móvel" (medidas e avisos) que abre puxando (`tela/paineis/folha-movel.js`, `estilos/topo.css`) | 13/12 · v88 |
 | 100 | Modo renderizado, primeira versão: sombras, tom de foto, sem linhas e sem grade (botão Renderizado / Render) | 13/12 · v86 |
 
 ## Fontes (reler antes de cada bloco)

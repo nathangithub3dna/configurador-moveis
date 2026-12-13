@@ -661,6 +661,36 @@ body{padding-left:calc(var(--trilho) + 28px)}
   .situacao{gap:6px}
   .situacao .btn{height:34px;font-size:12px;padding:0 10px}
 }
+
+/* ---------- celular, etapa Montar: o 3D ocupa a tela toda (item 102, pedido do Nathan 13/12) ----------
+   O topo fica por cima do 3D numa barra translúcida; o painel do móvel vira uma barra embaixo, acima das etapas,
+   que abre puxando (folha-movel.js). --topo-h e --etapas-h vêm das alturas reais (folha-movel.js). */
+.lado-puxar{display:none}
+@media (max-width:900px){
+  body[data-etapa="montar"]{padding:0;overflow:hidden}
+  body[data-etapa="montar"] .topo{position:fixed;z-index:14;top:0;left:0;right:0;margin:0;padding:8px 12px 10px;
+    border-radius:0 0 var(--raio) var(--raio);background:color-mix(in srgb,var(--surface) 92%,transparent);box-shadow:var(--sombra-fora-p)}   /* sem backdrop-filter: ele prenderia a barra das etapas (fixa) dentro do topo */
+  body[data-etapa="montar"] .app{position:fixed;inset:0;z-index:1;display:block;margin:0}
+  body[data-etapa="montar"] .vista{position:absolute;inset:0;height:auto;min-height:0;margin:0;border-radius:0;box-shadow:none;display:flex;flex-direction:column}
+  body[data-etapa="montar"] .palco{flex:1}
+  body[data-etapa="montar"] .troca-vista{top:calc(var(--topo-h,150px) + 8px);left:10px}
+  body[data-etapa="montar"] .cubo{top:calc(var(--topo-h,150px) + 8px);right:10px}
+  body[data-etapa="montar"] .trilho3d{top:calc(var(--topo-h,150px) + 44px)}
+  body[data-etapa="montar"] .esquema{top:var(--topo-h,150px);bottom:calc(var(--etapas-h,72px) + 72px)}
+  body[data-etapa="montar"] .faixa3d:not([hidden]),body[data-etapa="montar"] .leg-fix{bottom:calc(var(--etapas-h,72px) + 76px)}
+  /* painel do móvel: barra embaixo; aberto sobe por cima do 3D */
+  body[data-etapa="montar"] .lado{position:fixed;z-index:13;left:8px;right:8px;bottom:calc(var(--etapas-h,72px) + 14px);
+    max-height:calc(100dvh - var(--topo-h,150px) - var(--etapas-h,72px) - 30px);display:flex;flex-direction:column;
+    border-radius:var(--raio);background:var(--surface);box-shadow:var(--sombra-fora);overflow:hidden}
+  body[data-etapa="montar"] .lado:not(.aberto)>:not(.lado-puxar){display:none}
+  body[data-etapa="montar"] .lado.aberto .painel{overflow:auto;flex:1 1 auto;min-height:0}
+  body[data-etapa="montar"] .lado-puxar{display:flex;flex-direction:column;align-items:center;gap:2px;flex:none;width:100%;min-height:54px;padding:6px 12px 8px;
+    border:0;background:transparent;color:var(--fg);font:inherit;cursor:pointer}
+  .lado-alca{width:40px;height:4px;border-radius:2px;background:var(--line);margin-bottom:4px}
+  .lado-puxar b{font-size:14px}
+  .lado-puxar [data-texto="resumo"]{font-size:12px;color:var(--muted)}
+  .lado-puxar.com-erro [data-texto="resumo"]{color:var(--danger);font-weight:700}
+}
 </style>
 <script>/* =====================================================================
    DIAGNÓSTICO DE CARREGAMENTO — script comum (não é módulo), roda antes de tudo.
@@ -761,7 +791,9 @@ body{padding-left:calc(var(--trilho) + 28px)}
 </header>
 
 <main class="app" data-secao="montar">
-  <aside class="lado">
+  <aside class="lado" id="lado">
+    <!-- celular (item 102): o painel do móvel vira uma barra embaixo do 3D; tocar abre e fecha. js/tela/paineis/folha-movel.js -->
+    <button type="button" class="lado-puxar" id="ladoPuxar" aria-expanded="false" aria-controls="lado"><span class="lado-alca" aria-hidden="true"></span><b data-texto="titulo">Editar o móvel</b><span data-texto="resumo"></span></button>
     <div class="abas" role="tablist">
       <button role="tab" id="abaParam" aria-selected="true" aria-controls="painelParam">Parâmetros</button>
       <button role="tab" id="abaPecas" aria-selected="false" aria-controls="painelPecas">Peças</button>
@@ -12230,6 +12262,27 @@ refletirFerramentas();
   $('faixa3dFechar').addEventListener('click', () => { aberta = ''; mostrarFaixa(); });
   mostrarFaixa();
 })();
+// TELA — celular, etapa Montar (item 102, pedido do Nathan 13/12: "ocupe toda a tela… a informação fica dentro dela, em barras, botões ou títulos").
+// O 3D ocupa a tela; o topo fica por cima numa barra; o painel do móvel vira uma barra embaixo que abre e fecha.
+// Aqui: abrir/fechar a barra, o resumo escrito nela e as alturas do topo e da barra de baixo (o 3D usa para não esconder nada).
+document.body.dataset.etapa = 'montar';
+function mostrarFolhaMovel(res) {
+  const p = estado.projeto, m = p.parametros || {}, nE = res.erros.length, nA = res.avisos.length;
+  const medidas = m.largura && m.altura && m.profundidade ? `${fmt(m.largura)} × ${fmt(m.altura)} × ${fmt(m.profundidade)} mm` : '';
+  const alerta = nE ? `${nE} erro${nE > 1 ? 's' : ''}` : nA ? `${nA} aviso${nA > 1 ? 's' : ''}` : 'sem avisos';
+  preencherModelo($('ladoPuxar'), { titulo: 'Editar o móvel', resumo: [medidas, alerta].filter(Boolean).join(' · ') });
+  $('ladoPuxar').classList.toggle('com-erro', nE > 0);
+}
+$('ladoPuxar').addEventListener('click', () => {
+  const aberto = $('lado').classList.toggle('aberto');
+  $('ladoPuxar').setAttribute('aria-expanded', String(aberto));
+});
+// alturas reais do topo e da barra das etapas (mudam com o texto e o tamanho da tela)
+new ResizeObserver(() => {
+  const raiz = document.documentElement.style;
+  raiz.setProperty('--topo-h', document.querySelector('header.topo').getBoundingClientRect().height + 'px');
+  raiz.setProperty('--etapas-h', $('etapas').getBoundingClientRect().height + 'px');
+}).observe(document.querySelector('header.topo'));
 // TELA — árvore de peças (parte do antigo tela.js, na mesma ordem: ver pagina.html)
 /* ---------- Árvore de peças ---------- */
 // miniatura 2D da peça (tela/paineis/miniatura.js) e a prévia maior: ao passar o mouse; no celular, ao tocar na miniatura
@@ -12928,7 +12981,7 @@ function atualizar(primeira = false) {
     estado.valido = res; construirCena(res); aplicarCorte(); montarArvore(res.pecas);
     if (primeira || mudouTam) aplicarVista(estado.vista);
   }
-  mostrarAlertas(res); mostrarListas(res); mostrarMateriais(res); mostrarDesenhos(res); destacar(); salvarLocal(); atualizarEsquema(); mostrarLoja(); mostrarFolha(); mostrarSituacao();
+  mostrarAlertas(res); mostrarFolhaMovel(res); mostrarListas(res); mostrarMateriais(res); mostrarDesenhos(res); destacar(); salvarLocal(); atualizarEsquema(); mostrarLoja(); mostrarFolha(); mostrarSituacao();
 }
 function carregarProjeto() { $('nomeProjeto').value = estado.projeto.nome; montarFormulario(); estado.valido = null; atualizar(true); }
 // TELA — tamanho da tela, animação e início (parte do antigo tela.js, na mesma ordem: ver pagina.html)
@@ -13245,6 +13298,7 @@ new ResizeObserver(() => atualizarEsquema()).observe($('palco'));
 $('etapas').addEventListener('click', e => {
   const b = e.target.closest('[data-etapa]'); if (!b) return;
   document.querySelectorAll('#etapas [data-etapa]').forEach(x => x.toggleAttribute('aria-current', x === b));
+  document.body.dataset.etapa = b.dataset.etapa;   // no celular, Montar ocupa a tela toda (item 102, estilos/topo.css)
   document.querySelectorAll('[data-secao]').forEach(s => { s.hidden = s.dataset.secao !== b.dataset.etapa; });
   if (b.dataset.etapa === 'montar') { redimensionar(); atualizarEsquema(); }
   if (b.dataset.etapa === 'materiais') aplicarAbaMateriais();

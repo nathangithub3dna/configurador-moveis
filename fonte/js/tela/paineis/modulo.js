@@ -282,6 +282,7 @@ new ResizeObserver(() => atualizarEsquema()).observe($('palco'));
 $('etapas').addEventListener('click', e => {
   const b = e.target.closest('[data-etapa]'); if (!b) return;
   document.querySelectorAll('#etapas [data-etapa]').forEach(x => x.toggleAttribute('aria-current', x === b));
+  document.body.dataset.etapa = b.dataset.etapa;   // no celular, Montar ocupa a tela toda (item 102, estilos/topo.css)
   document.querySelectorAll('[data-secao]').forEach(s => { s.hidden = s.dataset.secao !== b.dataset.etapa; });
   if (b.dataset.etapa === 'montar') { redimensionar(); atualizarEsquema(); }
   if (b.dataset.etapa === 'materiais') aplicarAbaMateriais();
