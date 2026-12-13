@@ -80,6 +80,6 @@
 .mat-abas button{background:var(--surface);color:var(--fg);border-radius:var(--raio-p);box-shadow:var(--sombra-fora-p)}
 .mat-abas button[aria-selected="true"]{color:var(--accent);box-shadow:var(--sombra-dentro)}
 /* Trilho do 3D (item 94): relevo como os outros botões; aceso = afundado na cor de destaque */
-.trilho3d button{background:var(--surface);color:var(--fg);border-radius:14px;box-shadow:var(--sombra-fora-p)}
+.trilho3d button{background:var(--surface);color:var(--fg);border-radius:11.2px;box-shadow:var(--sombra-fora-p)}
 .trilho3d button[aria-pressed="true"],.faixa3d .btn[aria-pressed="true"]{color:var(--accent);box-shadow:var(--sombra-dentro)}
 .faixa3d{background:var(--surface);border-radius:var(--raio);box-shadow:var(--sombra-fora)}
