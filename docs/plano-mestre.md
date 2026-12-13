@@ -112,7 +112,7 @@ Custo: P pequeno · M médio · G grande · GG muito grande. ★ = destrava trab
 - Junção padrão (item 89), com a loja.
 
 ## Defeitos conhecidos
-- Perfil G com desconto suposto de 20 mm (conferir na peça).
+- Perfil G com desconto suposto de 20 mm (encaixe 10 mm): nenhum fabricante (DMA, Rometal, DMT) publica a profundidade do encaixe; conferir na barra comprada antes de cortar frentes.
 - O que a auditoria de 13/12 achou e ainda não foi corrigido está no 86 (entrada coberta, divisórias sem furo).
 
 ## Pendências fora do app (do Nathan)
@@ -136,6 +136,7 @@ Custo: P pequeno · M médio · G grande · GG muito grande. ★ = destrava trab
 ## Feito (desde a aprovação do plano)
 | Item | O quê | Quando |
 |---|---|---|
+| 104b | Perfil G abraça a borda da porta por fora (encaixe em U, nada entra no MDF); largura externa 20,5 pelo Rometal RM-086. Encaixe de 10 mm e desconto de 20 mm continuam [Suposição]: nenhum fabricante publica | 13/12 |
 | 104 | Perfil G com a cava para a frente, como a peça real (o dedo entra de frente e puxa pela aba de cima; funciona com tampo logo acima). Seção [Suposição] sem ficha | 13/12 |
 | 0.1–0.9 | Fase 0: código separado em arquivos pequenos, sem mudar resultado | 10–16/11 |
 | 29 | Puxador por vão, sem puxador/fecho toque | 15/11 · v64 |
