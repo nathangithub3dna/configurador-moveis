@@ -23,17 +23,8 @@ const luz2 = new THREE.DirectionalLight(0xffffff, 0.5); luz2.position.set(-1600,
 const planos = [];
 const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 const matCat = {}; Object.keys(CATS).forEach(c => matCat[c] = new THREE.MeshLambertMaterial({ clippingPlanes:planos, side:THREE.DoubleSide, polygonOffset:true, polygonOffsetFactor:1, polygonOffsetUnits:1 }));
-const matFix = {
-  'paraf-40x50': new THREE.MeshLambertMaterial({ color:0xe8772e, clippingPlanes:planos }),
-  'paraf-40x30': new THREE.MeshLambertMaterial({ color:0xd9a21b, clippingPlanes:planos }),
-  'paraf-35x14': new THREE.MeshLambertMaterial({ color:0xc94f8a, clippingPlanes:planos }),
-  'paraf-35x25': new THREE.MeshLambertMaterial({ color:0x8e5bd0, clippingPlanes:planos }),
-  'paraf-50x60-bucha': new THREE.MeshLambertMaterial({ color:0xd8322b, clippingPlanes:planos }),
-  'cavilha-8x30': new THREE.MeshLambertMaterial({ color:0x2f9e6b, clippingPlanes:planos }),
-  'pino-5': new THREE.MeshLambertMaterial({ color:0x3b82c4, clippingPlanes:planos }),
-  'suporte-vidro-5': new THREE.MeshLambertMaterial({ color:0x6cc3d5, clippingPlanes:planos }),
-  'pino-oculto': new THREE.MeshLambertMaterial({ color:0x1f4f80, clippingPlanes:planos }),
-};
+// ferragens sem cor própria (corrediça, trilho, dobradiça…): aço zincado com brilho
+matCat.ferragem = new THREE.MeshPhongMaterial({ specular:0xffffff, shininess:80, clippingPlanes:planos, side:THREE.DoubleSide });
 const matCor = {};
 // TEXTURA REAL (item 79): peça de material com "textura" (dados/texturas.json) mostra a imagem do padrão, na escala da chapa e com o veio na direção da peça
 const matTex = {};
@@ -66,9 +57,8 @@ function mapearTextura(g, pc, T) {
   }
   g.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
 }
-const matDe = pc => pc.cor !== undefined ? (matCor[pc.cor] ||= new THREE.MeshLambertMaterial({ color:pc.cor, clippingPlanes:planos }))
+const matDe = pc => pc.cor !== undefined ? (matCor[pc.cor] ||= pc.cat === 'ferragem' ? new THREE.MeshPhongMaterial({ color:pc.cor, specular:0xffffff, shininess:70, clippingPlanes:planos }) : new THREE.MeshLambertMaterial({ color:pc.cor, clippingPlanes:planos }))
   : (texturaDoMaterial(pc.mat)?.mat || matCat[pc.cat]);
-const geoFix = {}, geoCabeca = new THREE.CylinderGeometry(4, 4, 2, 12);
 let fixObjs = [];
 function aplicarFix() {
   const on = estado.fix;
@@ -95,6 +85,8 @@ function geometriaDe(pc) {
   const [x0,x1,y0,y1,z0,z1] = pc.box, w=x1-x0, h=y1-y0, d=z1-z0;
   const c = [(x0+x1)/2, (y0+y1)/2, (z0+z1)/2];
   let g;
+  if (pc.papel === 'corredica') return geoCorredica(pc);      // tela/3d/pecas-reais.js
+  if (pc.papel === 'trilho-correr') return geoTrilho(pc);
   if (pc.forma?.tipo === 'livre') {
     // peça livre: contorno do desenho (recortes na borda de cima, vazados) extrudado para dentro da face A, nos eixos da peça
     const f = pc.forma, pts = [[0,0],[f.W,0],[f.W,f.H]];
@@ -121,19 +113,11 @@ function geometriaDe(pc) {
     g = new THREE.CylinderGeometry(1, 1, w, 28); g.rotateZ(Math.PI/2); g.scale(1, h/2, d/2); g.translate(...c);
   } else if (pc.forma?.tipo === 'cil') {
     g = new THREE.CylinderGeometry(w/2, w/2, d, 28); g.rotateX(Math.PI/2); g.translate(...c);
+  } else if (pc.forma?.tipo === 'puxador' && pc.forma.modelo === 'perfil') {
+    g = geoPerfilG(pc);   // seção real do perfil G (tela/3d/pecas-reais.js)
   } else if (pc.forma?.tipo === 'puxador') {
     const v = pc.forma.dir === 'v', comp = v ? h : w, larg = v ? w : h, mod = pc.forma.modelo || 'barra';
-    if (mod === 'perfil') {
-      // perfil G de borda (cava): tampa em cima na profundidade toda + aba na frente cobrindo a parte de cima; a cava fica atrás da aba
-      // a tampa fica do lado de fora (a borda onde o perfil está): em cima, embaixo, à esquerda ou à direita
-      const sd = pc.forma.saida || (pc.forma.embaixo ? 'baixo' : 'cima'), deLado = sd === 'esq' || sd === 'dir', s = sd === 'baixo' || sd === 'esq' ? -1 : 1;
-      const tampa = deLado ? new THREE.BoxGeometry(3, h, d) : new THREE.BoxGeometry(w, 3, d);
-      if (deLado) tampa.translate(s*(w/2 - 1.5), 0, 0); else tampa.translate(0, s*(h/2 - 1.5), 0);
-      const aba = deLado ? new THREE.BoxGeometry(w*0.55, h, 2) : new THREE.BoxGeometry(w, h*0.55, 2);
-      if (deLado) aba.translate(s*(w/2 - w*0.275), 0, d/2 - 1); else aba.translate(0, s*(h/2 - h*0.275), d/2 - 1);
-      const fundo = new THREE.BoxGeometry(w, h, 2); fundo.translate(0, 0, -d/2 + 1);
-      g = mergeGeometries([tampa, aba, fundo].map(q => q.toNonIndexed())); g.translate(...c);
-    } else if (mod === 'bloco') {
+    if (mod === 'bloco') {
       g = new THREE.BoxGeometry(v?larg:comp, v?comp:larg, d); g.translate(c[0], c[1], z0 + d/2);
     } else if (mod === 'concha') {
       // concha: base fina na frente + casca saliente (o dedo entra por baixo)
@@ -185,17 +169,12 @@ function construirCena(res) {
   const fixs = res.fixacoes || calcularFixacoes(res.pecas), eixoY = new THREE.Vector3(0,1,0);
   for (const f of fixs) {
     const no = nos.get(f.dono); if (!no) continue;
-    const chave = f.d + 'x' + f.comp;
-    if (!geoFix[chave]) geoFix[chave] = new THREE.CylinderGeometry(f.d/2, f.d/2, f.comp, 10);
-    const m = new THREE.Mesh(geoFix[chave], matFix[f.tipo] || (/^fischer-sx/.test(f.tipo) ? matFix['paraf-50x60-bucha'] : matFix['paraf-40x50']));
-    const d = new THREE.Vector3(...f.dir);
-    m.quaternion.setFromUnitVectors(eixoY, d);
-    m.position.set(...f.p).addScaledVector(d, f.comp/2).add(no.mesh.position);
-    m.userData.fix = f; no.mover.add(m); fixObjs.push(m);
-    if (f.tipo === 'paraf-40x50' || f.tipo === 'paraf-50x60-bucha' || /^fischer-sx/.test(f.tipo)) {          // cabeça
-      const c = new THREE.Mesh(geoCabeca, m.material); c.quaternion.copy(m.quaternion);
-      c.position.set(...f.p).addScaledVector(d, 1).add(no.mesh.position); no.mover.add(c); fixObjs.push(c);
-    }
+    // fixador desenhado como a peça real: cabeça, rosca, material (tela/3d/pecas-reais.js)
+    const d = new THREE.Vector3(...f.dir), g = geometriaFixador(f);
+    const poe = (geo, mat) => { const m = new THREE.Mesh(geo, mat); m.quaternion.setFromUnitVectors(eixoY, d);
+      m.position.set(...f.p).addScaledVector(d, f.comp/2).add(no.mesh.position); m.userData.fix = f; no.mover.add(m); fixObjs.push(m); };
+    poe(g, g.userData.bucha ? MAT_FIX.nailon : materialFixador(f));
+    if (g.userData.bucha) poe(geometriaParafusoParede(f), MAT_FIX.zincado);   // parede: o parafuso atravessa a travessa e entra na bucha
   }
   aplicarFix();
   document.querySelectorAll('[data-ferramenta="tampo"]').forEach(b => { b.hidden = !res.pecas.some(p => p.cat === 'tampo'); });

@@ -9,7 +9,7 @@
   --raio:18px; --raio-p:9.6px;
   /* o móvel (esquema e 3D) fica nas cores reais do material, sem neomorfismo */ --danger:#a8261d; --danger-bg:#fbeceb; --warn:#7a5200; --warn-bg:#fdf3dd; --ok:#22693f; --ok-bg:#e5f3ea;
   --v-bg:#e9edf2; --v-linha:#28323a; --v-caixa:#e6e9ec; --v-frente:#fbfbf9; --v-gaveta:#cfd7de; --v-fundo:#b7c0c7;
-  --v-enchimento:#d6dccf; --v-ferragem:#6f7a82; --v-tampo:#f2f3f4; --v-vidro:#bfe0e6; --v-parede:#c9cfd3; --v-grade:#b8c0c5; --v-esgoto:#d0503a; --v-referencia:#9fb3c8; --v-livre:#dccbb2;
+  --v-enchimento:#d6dccf; --v-ferragem:#aab2ba; --v-tampo:#f2f3f4; --v-vidro:#bfe0e6; --v-parede:#c9cfd3; --v-grade:#b8c0c5; --v-esgoto:#d0503a; --v-referencia:#9fb3c8; --v-livre:#dccbb2;
   --fita:#c4650f; --cubo-face:rgb(243 246 250 / .9); --cubo-borda:#aeb7c3;
   --f-sans:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
   --f-mono:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
