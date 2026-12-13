@@ -68,7 +68,7 @@ function montarLivres(ed, a, ps) {
   const livres = a.livres || [], res = estado.res;
   const selF = ed.querySelector('[data-amb="funcaoAdd"]');
   selF.replaceChildren(...Object.entries(FUNCOES_LIVRE).map(([k, v]) => el('option', { value:k }, v))); selF.value = estado.funcaoAdd || 'painel';
-  const opMat = () => Object.entries(MATERIAIS).filter(([k]) => /^(mdf|hdf)/.test(k)).map(([k, v]) => el('option', { value:k }, v.nome));
+  const opMat = atual => acabamentosOferecidos(atual).map(([k, nome]) => el('option', { value:k }, nome));
   const opFer = () => Object.entries(BIBLIOTECA).filter(([k, b]) => b.unid !== 'chapa' && !b.metro && !/^fita-/.test(k)).map(([k, b]) => el('option', { value:k }, b.nome));
   const grupos = gruposDe(a);
   ed.append(el('datalist', { id:'listaGrupos' }, ...grupos.map(g => el('option', { value:g }))));
@@ -81,7 +81,7 @@ function montarLivres(ed, a, ps) {
       ajudaPos: solta ? 'X ao longo da parede A, Z saindo dela, a partir do canto das paredes; vale o canto da peça mais perto do canto, antes do giro.' : 'Canto da peça do lado do canto, embaixo e junto à parede, antes do giro.' });
     const item = t.querySelector('.amb-item'); if (aberta) item.setAttribute('aria-current', 'true');
     t.querySelector('[data-livre="funcao"]').replaceChildren(...Object.entries(FUNCOES_LIVRE).map(([k, v]) => el('option', { value:k }, v)));
-    t.querySelector('[data-livre="mat"]').replaceChildren(...opMat());
+    t.querySelector('[data-livre="mat"]').replaceChildren(...opMat(lv.mat));
     t.querySelector('[data-livre="onde"]').replaceChildren(...ps.map((p, k) => el('option', { value:String(k) }, 'Parede ' + p.nome)), el('option', { value:'solta' }, 'Solta no ambiente'));
     const val = { nome:lv.nome || '', funcao:lv.funcao, grupo:lv.grupo || '', comp:lv.comp, larg:lv.larg, esp:lv.esp, mat:lv.mat, veio:lv.veio === 'larg' ? 'larg' : 'comp', apoio:lv.apoio || 'deitada',
       onde: solta ? 'solta' : String(pos.parede || 0), x:pos.x ?? 0, y:pos.y ?? 0, afast:pos.afast ?? 0, sx:pos.x ?? 0, sy:pos.y ?? 0, sz:pos.z ?? 0,

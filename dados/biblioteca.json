@@ -730,5 +730,14 @@
     "codigo": "",
     "unid": "un",
     "emb": 1
+  },
+  "mao-francesa-metalica": {
+    "grupo": "Ferragens",
+    "nome": "Mão-francesa metálica (suporte em L com reforço)",
+    "marca": "",
+    "codigo": "",
+    "unid": "un",
+    "emb": 1,
+    "obs": "[Suposição] modelo, carga e parafusos de parede a confirmar na loja"
   }
 }

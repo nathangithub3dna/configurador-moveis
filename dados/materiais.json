@@ -2,7 +2,8 @@
   "mdf-ru-branco": {
     "nome": "MDF RU branco fosco",
     "cor": "#f3f2ee",
-    "veio": false
+    "veio": false,
+    "acabamento": true
   },
   "mdf-branco": {
     "nome": "MDF branco",
@@ -42,7 +43,6 @@
     "textura": "guararapes-cipres",
     "fabricante": "Guararapes",
     "linha": "Naturale",
-    "acabamento": "Textura Naturale, marcante de madeira",
     "chapa": [
       2750,
       1850
@@ -55,7 +55,8 @@
       18,
       25
     ],
-    "obs": "Padrão escolhido pelo Nathan pela foto de uma porta (12/12/2026). Conferir a amostra física antes de fechar o pedido."
+    "obs": "Padrão escolhido pelo Nathan pela foto de uma porta (12/12/2026). Conferir a amostra física antes de fechar o pedido.",
+    "acabamento": true
   },
   "vidro-temperado": {
     "nome": "Vidro temperado incolor",

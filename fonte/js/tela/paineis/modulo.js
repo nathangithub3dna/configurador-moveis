@@ -30,14 +30,14 @@ function montarEditorModulo() {
   const fx0 = m.construcao?.fixacaoParede || {};   // item 82: fixação na parede do móvel suspenso
   const valor = { largura:m.largura, altura:m.altura, profundidade:m.profundidade, beiral:m.construcao?.beiral ?? 0,
     metodo:m.metodo, entrega:m.entrega || 'desmontado', puxador:Object.keys(PUXADORES).find(k => PUXADORES[k].ref === m.puxadorPorta?.ref) || '1',
-    materialFrentes:m.materiais?.frentes || 'mdf-ru-branco', materialCaixa:m.materiais?.caixa || '', topoPassante:m.construcao?.topoPassante ? 'passante' : '', frenteGaveta:m.construcao?.frenteGaveta === 'embutida' ? 'embutida' : '', fixModo:fx0.modo === 'manual' ? 'manual' : '', fixParede:fx0.parede || 'tijolo-macico', fixUso:fx0.uso || 'armario', fixCarga:fx0.cargaKg ?? '', fixParafusos:fx0.parafusos ? String(fx0.parafusos) : '' };
+    materialFrentes:m.materiais?.frentes || 'mdf-ru-branco', materialCaixa:m.materiais?.caixa || '', topoPassante:m.construcao?.topoPassante ? 'passante' : '', frenteGaveta:m.construcao?.frenteGaveta === 'embutida' ? 'embutida' : '', fixModo:fx0.modo === 'manual' ? 'manual' : '', fixAlturaTopo:m.construcao?.alturaTopo ?? '', fixMao:fx0.maoFrancesa || '', fixParede:fx0.parede || 'tijolo-macico', fixUso:fx0.uso || 'armario', fixCarga:fx0.cargaKg ?? '', fixParafusos:fx0.parafusos ? String(fx0.parafusos) : '' };
   const opcoes = {
     metodo: Object.entries(METODOS_CONSTRUCAO.metodos).map(([k, v]) => [k, v.nome]),
     puxador: Object.entries(PUXADORES).map(([k, v]) => [k, v.rot]),
-    materialFrentes: Object.entries(MATERIAIS).filter(([k]) => k.startsWith('mdf')).map(([k, v]) => [k, v.nome]),
+    materialFrentes: acabamentosOferecidos(m.materiais?.frentes),
     fixParede: Object.entries(FIXACAO_PAREDE.paredes).map(([k, v]) => [k, v.nome]),
     fixUso: Object.entries(FIXACAO_PAREDE.cargasUso).map(([k, v]) => [k, v.nome]),
-    materialCaixa: [['', 'Padrão do método (MDF RU branco)'], ...Object.entries(MATERIAIS).filter(([k]) => k.startsWith('mdf') && k !== 'mdf-ru-branco').map(([k, v]) => [k, v.nome])],
+    materialCaixa: [['', 'Padrão do método (MDF RU branco)'], ...acabamentosOferecidos(m.materiais?.caixa).filter(([k]) => k !== 'mdf-ru-branco')],
   };
   ed.querySelectorAll('[data-modulo]').forEach(e => {
     const k = e.dataset.modulo;
@@ -60,7 +60,7 @@ function montarEditorModulo() {
     ed.querySelector('[data-modulo="fixCarga"]').placeholder = `${kgPadrao} (padrão)`; }
   const suspenso = (() => { try { return moduloSuspenso(resolverMetodo(m)); } catch (e) { return false; } })(), fxr = rLocal?.fixacaoParede;
   preencherModelo(ed, {
-    fixCalc: fx0.modo !== 'manual', fixManual: fx0.modo === 'manual',
+    fixCalc: fx0.modo !== 'manual', fixManual: fx0.modo === 'manual', suspenso,
     notaFixacao: !suspenso ? 'Móvel apoiado no chão: a fixação na parede não entra na conta.' : fx0.modo === 'manual' ? 'Sem cálculo: a quantidade não é conferida com a carga.'
       : fxr?.escolha ? `${fxr.escolha.n} × ${fxr.escolha.nome}. ${fxr.resumo}.` : fxr ? `Não passa na conta: ${fxr.resumo}. Veja o erro.` : '',
     titulo: 'Vão ' + sel.num,
@@ -211,7 +211,8 @@ $('form').addEventListener('change', e => {
     // item 80: tampo passante e frente da gaveta embutida ficam na construção do módulo (não somem ao trocar o método)
     if (k === 'topoPassante') { m.construcao = { ...m.construcao, topoPassante: true }; if (!v) delete m.construcao.topoPassante; }
     if (k.startsWith('fix')) {   // item 82: fixação na parede (fica na construção do módulo)
-      const f = { ...(m.construcao?.fixacaoParede || {}) }, campo = { fixModo:'modo', fixParede:'parede', fixUso:'uso', fixCarga:'cargaKg', fixParafusos:'parafusos' }[k];
+      if (k === 'fixAlturaTopo') { m.construcao = { ...m.construcao }; if (Number(v) > 0) m.construcao.alturaTopo = Number(v); else delete m.construcao.alturaTopo; return; }
+      const f = { ...(m.construcao?.fixacaoParede || {}) }, campo = { fixModo:'modo', fixParede:'parede', fixUso:'uso', fixCarga:'cargaKg', fixParafusos:'parafusos', fixMao:'maoFrancesa' }[k];
       if (v === '') delete f[campo]; else f[campo] = ['cargaKg', 'parafusos'].includes(campo) ? Number(v) : v;
       m.construcao = { ...m.construcao, fixacaoParede: f };
     }

@@ -35,30 +35,30 @@ module.exports = { id:'livres-tela', descricao:"Peças livres pela tela", async 
     const linha = async (tipo, j, o) => { await page.click(`${aberta} [data-acao="add-${tipo}"]`); await page.waitForTimeout(80); for (const [k, v] of Object.entries(o)) await digita(`[data-${tipo === 'rec' ? 'rec' : 'furo'}="${k}"][data-j="${j}"]`, v); };
     const todos = ['C1', 'C2', 'L1', 'L2'];
     // L1 painel do pórtico
-    await add('painel'); await campos({ nome: 'Painel do pórtico', grupo: 'pórtico', larg: 2382, mat: 'mdf-amadeirado', veio: 'larg', x: 2000 }); await fita(todos); await ferragem('paraf-50x60-bucha', 6);
+    await add('painel'); await campos({ nome: 'Painel do pórtico', grupo: 'pórtico', larg: 2382, mat: 'mdf-guararapes-cipres', veio: 'larg', x: 2000 }); await fita(todos); await ferragem('paraf-50x60-bucha', 6);
     // L2 forro
-    await add('forro'); await campos({ nome: 'Forro do pórtico', grupo: 'pórtico', mat: 'mdf-amadeirado', x: 2000, y: 2382 }); await fita(['C2', 'L1', 'L2']); await ferragem('paraf-50x60-bucha', 4);
+    await add('forro'); await campos({ nome: 'Forro do pórtico', grupo: 'pórtico', mat: 'mdf-guararapes-cipres', x: 2000, y: 2382 }); await fita(['C2', 'L1', 'L2']); await ferragem('paraf-50x60-bucha', 4);
     // L3 cortineiro com 2 furos passantes
     await add('cortineiro'); await campos({ x: 300 }); await linha('furo', 0, { u: 30, v: 75, d: 8, prof: 0 }); await linha('furo', 1, { u: 1170, v: 75, d: 8, prof: 0 });
     // L4 tampo da mesa: recorte de canto, vazado e 4 furos
-    await add('tampo-mesa'); await campos({ nome: 'Tampo da mesa', grupo: 'mesa', mat: 'mdf-amadeirado', sx: 1000, sy: 732, sz: 1200 }); await fita(todos);
+    await add('tampo-mesa'); await campos({ nome: 'Tampo da mesa', grupo: 'mesa', mat: 'mdf-guararapes-cipres', sx: 1000, sy: 732, sz: 1200 }); await fita(todos);
     await linha('rec', 0, { u: 0, v: 0, w: 100, h: 100 }); await linha('rec', 1, { u: 550, v: 300, w: 100, h: 60 });
     for (const [j, [u, v]] of [[200, 150], [1000, 150], [200, 550], [1000, 550]].entries()) await linha('furo', j, { u, v, d: 5, prof: 10 });
     await ferragem('kit-minifix-15', 4);
     // L5 pé da mesa (sem ferragem)
-    await add('pe-painel'); await campos({ nome: 'Pé da mesa', grupo: 'mesa', larg: 732, mat: 'mdf-amadeirado', sx: 1150, sz: 1200 }); await ferragem(null);
+    await add('pe-painel'); await campos({ nome: 'Pé da mesa', grupo: 'mesa', larg: 732, mat: 'mdf-guararapes-cipres', sx: 1150, sz: 1200 }); await ferragem(null);
     // L6 girada 30°, L7 girada 90°, L8 na parede B tombada 10°
     await add('peca-generica'); await campos({ nome: 'Girada 30°', sx: 200, sz: 1500, gy: 30 }); await ferragem(null);
     await add('tamponamento'); await campos({ nome: 'Girada 90°', comp: 600, larg: 400, apoio: 'frente', onde: 'solta' }); await campos({ sx: 2600, sy: 0, sz: 1500, gy: 90 }); await fita([]); await ferragem(null);
     await add('lateral-acabamento'); await campos({ nome: 'Na parede B', onde: '1' }); await campos({ x: 1500, y: 50, afast: 80, gx: 10 }); await fita([]); await ferragem(null);
     await page.waitForTimeout(500);
     const LIVRES_1A = (() => { const f1 = { C1:1, C2:1, L1:1, L2:1 }; return [
-      { funcao:'painel', nome:'Painel do pórtico', grupo:'pórtico', comp:900, larg:2382, esp:18, mat:'mdf-amadeirado', veio:'larg', fita:f1, apoio:'frente', pos:{ parede:0, x:2000, y:0, afast:0 }, ferragens:[{ ref:'paraf-50x60-bucha', qtd:6 }] },
-      { funcao:'forro', nome:'Forro do pórtico', grupo:'pórtico', comp:900, larg:600, esp:18, mat:'mdf-amadeirado', fita:{ C2:1, L1:1, L2:1 }, apoio:'deitada', pos:{ parede:0, x:2000, y:2382, afast:0 }, ferragens:[{ ref:'paraf-50x60-bucha', qtd:4 }] },
+      { funcao:'painel', nome:'Painel do pórtico', grupo:'pórtico', comp:900, larg:2382, esp:18, mat:'mdf-guararapes-cipres', veio:'larg', fita:f1, apoio:'frente', pos:{ parede:0, x:2000, y:0, afast:0 }, ferragens:[{ ref:'paraf-50x60-bucha', qtd:6 }] },
+      { funcao:'forro', nome:'Forro do pórtico', grupo:'pórtico', comp:900, larg:600, esp:18, mat:'mdf-guararapes-cipres', fita:{ C2:1, L1:1, L2:1 }, apoio:'deitada', pos:{ parede:0, x:2000, y:2382, afast:0 }, ferragens:[{ ref:'paraf-50x60-bucha', qtd:4 }] },
       { funcao:'cortineiro', comp:1200, larg:150, esp:18, mat:'mdf-branco', fita:{ C1:1 }, apoio:'frente', pos:{ parede:0, x:300, y:2300, afast:150 }, furos:[{ u:30, v:75, d:8, prof:0 }, { u:1170, v:75, d:8, prof:0 }], ferragens:[{ ref:'paraf-50x60-bucha', qtd:2 }] },
-      { funcao:'tampo-mesa', nome:'Tampo da mesa', grupo:'mesa', comp:1200, larg:700, esp:25, mat:'mdf-amadeirado', fita:f1, apoio:'deitada', pos:{ solta:true, x:1000, y:732, z:1200 },
+      { funcao:'tampo-mesa', nome:'Tampo da mesa', grupo:'mesa', comp:1200, larg:700, esp:25, mat:'mdf-guararapes-cipres', fita:f1, apoio:'deitada', pos:{ solta:true, x:1000, y:732, z:1200 },
         recortes:[{ u:0, v:0, w:100, h:100 }, { u:550, v:300, w:100, h:60 }], furos:[{ u:200, v:150, d:5, prof:10 }, { u:1000, v:150, d:5, prof:10 }, { u:200, v:550, d:5, prof:10 }, { u:1000, v:550, d:5, prof:10 }], ferragens:[{ ref:'kit-minifix-15', qtd:4 }] },
-      { funcao:'pe-painel', nome:'Pé da mesa', grupo:'mesa', comp:700, larg:732, esp:25, mat:'mdf-amadeirado', fita:{ C2:1, L1:1, L2:1 }, apoio:'lado', pos:{ solta:true, x:1150, y:0, z:1200 } },
+      { funcao:'pe-painel', nome:'Pé da mesa', grupo:'mesa', comp:700, larg:732, esp:25, mat:'mdf-guararapes-cipres', fita:{ C2:1, L1:1, L2:1 }, apoio:'lado', pos:{ solta:true, x:1150, y:0, z:1200 } },
       { funcao:'peca-generica', nome:'Girada 30°', comp:600, larg:400, esp:18, mat:'mdf-branco', apoio:'frente', giro:[0, 30, 0], pos:{ solta:true, x:200, y:0, z:1500 } },
       { funcao:'tamponamento', nome:'Girada 90°', comp:600, larg:400, esp:18, mat:'mdf-branco', apoio:'frente', giro:[0, 90, 0], pos:{ solta:true, x:2600, y:0, z:1500 } },
       { funcao:'lateral-acabamento', nome:'Na parede B', comp:580, larg:850, esp:18, mat:'mdf-branco', apoio:'lado', giro:[10, 0, 0], pos:{ parede:1, x:1500, y:50, afast:80 } },

@@ -7,7 +7,7 @@ const projetoPadrao = (tipo = 'armario') => ({ tipo, nome:TIPOS[tipo].nomePadrao
 const estado = {
   projeto: projetoPadrao('modulo'), res:null, valido:null, sel:null, ocultas:new Set(),
   portas:false, gavetas:false, explode:0, cotas:true, medir:false, corte:'nenhum', cortePos:50,
-  tampo:true, fundo:true, paredes:true, esgoto:false, fix:false, orto:false, vista:'perspectiva',
+  tampo:true, fundo:true, paredes:true, esgoto:false, fix:false, render:false, orto:false, vista:'perspectiva',
 };
 let temProjetoLocal = false;   // havia projeto salvo neste aparelho ao abrir (sem ele, a nuvem abre o mais recente)
 let localMaisNovo = false;     // a cópia do aparelho é de uma versão mais nova do programa: não abre e não é sobrescrita

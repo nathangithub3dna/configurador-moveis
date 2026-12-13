@@ -15,6 +15,7 @@ function construirCotas() {
   cota(V(0,0,P), V(L,0,P), V(0,0,140), `${fmt(L)}`);
   cota(V(L,0,P), V(L,H,P), V(140,0,0), `${fmt(H)}`);
   cota(V(L,0,0), V(L,0,P), V(140,0,0), `${fmt(P)}`);
+  if (dimsCena.elev) cota(V(L,-dimsCena.elev,P), V(L,0,P), V(140,0,0), `${fmt(dimsCena.elev)} do chão`);   // móvel suspenso: altura de instalação
   const no = estado.sel && nos.get(estado.sel);
   if (no && estado.explode < 0.01 && !(no.ang > 0.5 || no.slide > 0.5)) {
     const [x0,x1,y0,y1,z0,z1] = no.pc.box;

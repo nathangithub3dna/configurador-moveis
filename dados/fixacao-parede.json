@@ -8,21 +8,70 @@
     "cargasUso": "Carga de uso padrão por tipo de móvel, editável no projeto. [Suposição] valores de partida: mesa = uma pessoa apoiando na borda da frente; armário = kg por metro de largura, no meio da profundidade; nicho = kg por metro."
   },
   "paredes": {
-    "tijolo-macico": { "nome": "Tijolo maciço", "fator": 0.5 }
+    "tijolo-macico": {
+      "nome": "Tijolo maciço",
+      "fator": 0.5
+    }
   },
   "buchas": [
-    { "ref": "fischer-sx-8x40", "nome": "Bucha fischer SX 8 × 40 + parafuso p/ madeira 6 mm", "broca": 8, "parafuso": 6, "comprimentoBucha": 40, "carga": { "tijolo-macico": 0.60 } },
-    { "ref": "fischer-sx-10x50", "nome": "Bucha fischer SX 10 × 50 + parafuso p/ madeira 8 mm", "broca": 10, "parafuso": 8, "comprimentoBucha": 50, "carga": { "tijolo-macico": 0.65 } },
-    { "ref": "fischer-sx-12x60", "nome": "Bucha fischer SX 12 × 60 + parafuso p/ madeira 10 mm", "broca": 12, "parafuso": 10, "comprimentoBucha": 60, "carga": { "tijolo-macico": 0.70 } }
+    {
+      "ref": "fischer-sx-8x40",
+      "nome": "Bucha fischer SX 8 × 40 + parafuso p/ madeira 6 mm",
+      "broca": 8,
+      "parafuso": 6,
+      "comprimentoBucha": 40,
+      "carga": {
+        "tijolo-macico": 0.6
+      }
+    },
+    {
+      "ref": "fischer-sx-10x50",
+      "nome": "Bucha fischer SX 10 × 50 + parafuso p/ madeira 8 mm",
+      "broca": 10,
+      "parafuso": 8,
+      "comprimentoBucha": 50,
+      "carga": {
+        "tijolo-macico": 0.65
+      }
+    },
+    {
+      "ref": "fischer-sx-12x60",
+      "nome": "Bucha fischer SX 12 × 60 + parafuso p/ madeira 10 mm",
+      "broca": 12,
+      "parafuso": 10,
+      "comprimentoBucha": 60,
+      "carga": {
+        "tijolo-macico": 0.7
+      }
+    }
   ],
   "espacamentoMin": 100,
   "cargasUso": {
-    "mesa":    { "nome": "Mesa / bancada suspensa (pessoa apoiando na borda)", "kg": 100, "braco": "frente" },
-    "armario": { "nome": "Armário / aéreo (kg por metro de largura)", "kgPorMetro": 60, "braco": "meio" },
-    "nicho":   { "nome": "Nicho / prateleira (kg por metro de largura)", "kgPorMetro": 30, "braco": "meio" }
+    "mesa": {
+      "nome": "Mesa / bancada suspensa (pessoa apoiando na borda)",
+      "kg": 100,
+      "braco": "frente",
+      "alturaTopo": 750
+    },
+    "armario": {
+      "nome": "Armário / aéreo (kg por metro de largura)",
+      "kgPorMetro": 60,
+      "braco": "meio"
+    },
+    "nicho": {
+      "nome": "Nicho / prateleira (kg por metro de largura)",
+      "kgPorMetro": 30,
+      "braco": "meio"
+    }
   },
   "fontes": [
     "https://www.webareal.sk/fotky28222/fotov/_ps_2741LT_01_SX_SEN_AIP_V1.pdf",
     "https://fliphtml5.com/xckwxw/gjey/Cat%C3%A1logo_%7C_Sistemas_de_Fixa%C3%A7%C3%A3o_%7C_fischer_Brasil_2024/"
-  ]
+  ],
+  "maoFrancesa": {
+    "_fonte": "Pedido do Nathan 13/12: mão-francesa metálica, 2 (uma em cada ponta), 50° indo até o meio do móvel. [Suposição] ângulo medido da horizontal; barra 25 mm; 50 mm da ponta.",
+    "angulo": 50,
+    "barra": 25,
+    "recuoPonta": 50
+  }
 }

@@ -8,7 +8,7 @@ function ajustarOrto() {
 const VISTAS_DIR = { perspectiva:[0.85,0.6,1.2], frente:[0,0,1], lateral:[1,0,0], topo:[0,1,0.0001] };
 // centro do móvel e distância da câmera para ele caber na tela (usado também pela casa do cubo de navegação)
 function enquadramento() {
-  const { L, H, P } = dimsCena, m = Math.max(L, H, P), asp = camP.aspect || 1;
+  const { L, P } = dimsCena, H = dimsCena.H + (dimsCena.elev || 0), m = Math.max(L, H, P), asp = camP.aspect || 1;   // móvel suspenso: enquadra do chão até em cima
   return { c: new THREE.Vector3(L/2, H/2, P/2), dist: m * 2.9 * (asp < 1.25 ? 1.25/asp : 1) };
 }
 function aplicarVista(nome) {

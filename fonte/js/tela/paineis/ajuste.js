@@ -45,7 +45,7 @@ function preencherAjustePeca(pc) {
   }));
   if (temMat) {
     const sm = t.querySelector('[data-aj-mat]');
-    sm.replaceChildren(el('option', { value: '' }, 'Igual ao resto do grupo'), ...Object.entries(MATERIAIS).filter(([k]) => k.startsWith('mdf')).map(([k, v]) => el('option', { value: k }, v.nome)));
+    sm.replaceChildren(el('option', { value: '' }, 'Igual ao resto do grupo'), ...acabamentosOferecidos(aj?.mat).map(([k, nome]) => el('option', { value: k }, nome)));
     sm.value = aj?.mat || '';
   }
   if (temVeio) {

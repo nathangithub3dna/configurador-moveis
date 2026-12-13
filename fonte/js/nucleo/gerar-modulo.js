@@ -84,6 +84,8 @@ function gerarModuloV3(m, contrato = {}) {
 
   fazerFixacaoParede(ctx);          // nucleo/ferragens/fixacao-parede.js (item 82): móvel suspenso, buchas pela carga
 
+  fazerMaoFrancesa(ctx);            // nucleo/ferragens/mao-francesa.js (13/12): mão-francesa metálica embaixo do móvel suspenso
+
   fazerFuracao(ctx);                // nucleo/ferragens/furacao-laterais.js
 
   conferirFurosParafusos(ctx);      // nucleo/ferragens/conferencia-furos.js (item 85j): furo sem parafuso / parafuso sem furo vira erro
@@ -96,5 +98,5 @@ function gerarModuloV3(m, contrato = {}) {
   // portas que se atravessariam ao abrir (ex.: dobradiça na mesma divisória, uma de cada lado): o lado fica como escolhido
   // e as duas abrem só até o ângulo em que ainda não se tocam (o "Abrir portas" do 3D abre todas juntas)
   limitarPortasQueBatem(pecas, A);
-  return { pecas, erros:E, avisos:A, volumes, compras: comprasV3(pecas), vaos: regioes, ...(ctx.fixacaoParede ? { fixacaoParede: ctx.fixacaoParede } : {}) };
+  return { pecas, erros:E, avisos:A, volumes, compras: comprasV3(pecas), vaos: regioes, ...(ctx.fixacaoParede ? { fixacaoParede: ctx.fixacaoParede } : {}), ...(ctx.maoFrancesa ? { maoFrancesa: ctx.maoFrancesa } : {}) };
 }

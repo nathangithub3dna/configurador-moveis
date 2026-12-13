@@ -4,7 +4,7 @@
    (data-ferramenta = liga/desliga; data-ajuste = régua; data-corte = eixo do corte). As funções abaixo mudam o estado
    e refletirFerramentas() acerta todos os controles iguais, onde quer que estejam. */
 const DEPOIS_FERRAMENTA = { portas:construirCotas, gavetas:construirCotas, cotas:construirCotas, tampo:aplicarVisibilidade,
-  fix:aplicarFix, fundo:aplicarVisibilidade, paredes:aplicarVisibilidade, esgoto:aplicarVisibilidade,
+  fix:aplicarFix, render:aplicarRender, fundo:aplicarVisibilidade, paredes:aplicarVisibilidade, esgoto:aplicarVisibilidade,
   medir:() => { limparMedida(); $('dica').textContent = estado.medir ? 'Medir: toque em dois pontos. Perto de um canto, o ponto gruda no canto.' : 'Arraste para girar · botão direito ou dois dedos para mover · roda ou pinça para zoom · toque numa peça · clique direito parado (ou toque longo): abrir portas e gavetas, medir'; } };
 function refletirFerramentas() {
   document.querySelectorAll('[data-ferramenta]').forEach(b => b.setAttribute('aria-pressed', String(!!estado[b.dataset.ferramenta])));

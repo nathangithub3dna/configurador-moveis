@@ -18,6 +18,16 @@ function resultadoModulo(r, m) {
   r.fixacoes = fx;
   r.dims = { L:m.largura, H:m.altura, P:m.profundidade, t:c.espMDF, top:m.altura, faixaEsgoto:null, paredeEsq:!!c.paredeEsq, paredeDir:!!c.paredeDir, alturaTampo:m.altura };
   if (m.altura > 1800) r.avisos.push('Móvel alto: fixe na parede antes de colocar peso (risco de tombar).');
+  // ALTURA DO CHÃO (13/12): móvel suspenso fica pendurado na altura de instalação; o padrão vem do uso (mesa: 750 em cima)
+  if (moduloSuspenso(c)) {
+    const uso = FIXACAO_PAREDE.cargasUso[c.fixacaoParede?.uso], topo = Number(m.construcao?.alturaTopo) || uso?.alturaTopo || 0;
+    if (!topo) r.avisos.push('Móvel suspenso sem altura de instalação: no 3D ele aparece no chão. Informe em Construção › Altura do chão até em cima.');
+    else if (topo < m.altura) r.erros.push(`Altura do chão até em cima (${fmt(topo)} mm) é menor que a altura do móvel (${fmt(m.altura)} mm).`);
+    else {
+      r.dims.elev = topo - m.altura;
+      if (r.maoFrancesa && r.maoFrancesa.queda > r.dims.elev) r.erros.push(`A mão-francesa desce ${fmt(r.maoFrancesa.queda)} mm e o móvel está a ${fmt(r.dims.elev)} mm do chão: não cabe.`);
+    }
+  }
   return r;
 }
 TIPOS.modulo = {

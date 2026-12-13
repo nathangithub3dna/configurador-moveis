@@ -147,6 +147,13 @@ function geometriaDe(pc) {
       [-1,1].forEach(sn => { const hs = new THREE.BoxGeometry(Math.min(8,larg), Math.min(8,larg), haste); hs.translate(v?0:sn*fur/2, v?sn*fur/2:0, haste/2); parts.push(hs); });
       g = mergeGeometries(parts.map(q => q.toNonIndexed())); g.translate(c[0], c[1], z0);
     }
+  } else if (pc.forma?.tipo === 'mao-francesa') {
+    // mão-francesa (13/12): braço de cima embaixo do móvel, braço na parede e o reforço em diagonal entre as pontas
+    const b = pc.forma.barra, diag = Math.hypot(h, d), ang = Math.atan2(h, d);
+    const cima = new THREE.BoxGeometry(w, b, d); cima.translate(0, h/2 - b/2, 0);
+    const parede = new THREE.BoxGeometry(w, h, b); parede.translate(0, 0, -d/2 + b/2);
+    const reforco = new THREE.BoxGeometry(w, b, diag); reforco.rotateX(-ang);
+    g = mergeGeometries([cima, parede, reforco].map(q => q.toNonIndexed())); g.translate(...c);
   } else {
     g = new THREE.BoxGeometry(w, h, d); g.translate(...c);
   }
@@ -156,6 +163,7 @@ function geometriaDe(pc) {
 function construirCena(res) {
   raiz.clear(); nos = new Map();
   const d = res.dims; dimsCena = d;
+  raiz.position.y = grupoCotas.position.y = d.elev || 0;   // móvel suspenso: sobe até a altura de instalação (as peças ficam nas medidas do móvel)
   const mid = new THREE.Vector3(d.L/2, d.H/2, d.P/2);
   const centro = pc => new THREE.Vector3((pc.box[0]+pc.box[1])/2, (pc.box[2]+pc.box[3])/2, (pc.box[4]+pc.box[5])/2);
   const porId = new Map(res.pecas.map(pc => [pc.id, pc]));
@@ -198,6 +206,7 @@ function construirCena(res) {
   destacar();
   construirCotas();
   limparMedida();
+  aplicarRender();
 }
 
 function construirAmbiente(d) {
@@ -205,8 +214,8 @@ function construirAmbiente(d) {
   const ext = Math.max(d.L, d.P) + 1400;
   grade = new THREE.GridHelper(ext, Math.round(ext/100), css('--v-grade'), css('--v-grade'));
   grade.position.set(d.L/2, 0, d.P/2 + 300); grade.material.transparent = true; grade.material.opacity = 0.6;
-  ambiente.add(grade);
-  const pw = d.L + 900, ph = d.alturaTampo + 700;
+  ambiente.add(grade); grade.visible = !estado.render;
+  const pw = d.L + 900, ph = d.alturaTampo + (d.elev || 0) + 700;
   const fundo = new THREE.Mesh(new THREE.PlaneGeometry(pw, ph), matParede); fundo.position.set(d.L/2, ph/2, -1); fundo.userData.parede = true; ambiente.add(fundo);
   const lat = (x) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(d.P + 700, ph), matParede); m.rotation.y = Math.PI/2; m.position.set(x, ph/2, (d.P+700)/2); m.userData.parede = true; ambiente.add(m); };
   if (d.paredeEsq) lat(-1); if (d.paredeDir) lat(d.L + 1);
@@ -219,6 +228,28 @@ function construirAmbiente(d) {
   const rot = new CSS2DObject(div); rot.position.set(d.L + 150, (f0+f1)/2, 8); esgotoObj.add(rot);
   ambiente.add(esgotoObj);
   aplicarVisibilidade();
+}
+
+// MODO RENDERIZADO (13/12, primeira versão simples): sombras suaves, cores com tom de foto, sem as linhas das arestas e sem a grade.
+// Liga e desliga pelo botão "Renderizado" (data-ferramenta="render", barra-abas.js). Depois: materiais com brilho, ambiente, luz de janela.
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+luz1.shadow.mapSize.set(2048, 2048); luz1.shadow.bias = -0.0005; cena.add(luz1.target);
+const chaoRender = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.ShadowMaterial({ opacity:0.22 }));
+chaoRender.rotation.x = -Math.PI / 2; chaoRender.receiveShadow = true; chaoRender.visible = false; cena.add(chaoRender);
+function aplicarRender() {
+  const on = !!estado.render;
+  renderer.shadowMap.enabled = on; luz1.castShadow = on;
+  renderer.toneMapping = on ? THREE.ACESFilmicToneMapping : THREE.NoToneMapping;
+  matLinha.visible = !on; chaoRender.visible = on; if (grade) grade.visible = !on;
+  raiz.traverse(o => { if (o.isMesh) { o.castShadow = on; o.receiveShadow = on; } });
+  ambiente.traverse(o => { if (o.isMesh) o.receiveShadow = on; });
+  if (dimsCena) {
+    const { L, P } = dimsCena, H = dimsCena.H + (dimsCena.elev || 0), m = Math.max(L, H, P) + 1500, sc = luz1.shadow.camera;
+    luz1.target.position.set(L / 2, H / 2, P / 2);
+    Object.assign(sc, { left:-m, right:m, top:m, bottom:-m, near:10, far:m * 6 }); sc.updateProjectionMatrix();
+    chaoRender.scale.set(m * 2, m * 2, 1); chaoRender.position.set(L / 2, 0.5, P / 2 + 300);
+  }
+  cena.traverse(o => { if (o.material) [].concat(o.material).forEach(mt => { mt.needsUpdate = true; }); });
 }
 
 function aplicarVisibilidade() {

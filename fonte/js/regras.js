@@ -25,7 +25,14 @@ const TEXTURAS = /*@dados:texturas*/null;
    ===================================================================== */
 const BIBLIOTECA = /*@dados:biblioteca*/null;
 const METODOS_CONSTRUCAO = /*@dados:metodos-construcao*/null;
-const FIXACAO_PAREDE = /*@dados:fixacao-parede*/null;   // item 82: fixação de móvel suspenso calculada pela carga
+const FIXACAO_PAREDE = /*@dados:fixacao-parede*/null;
+// acabamentos que aparecem nos menus (pedido do Nathan 13/12: só o branco e o Guararapes) — marcados com "acabamento" em dados/materiais.json.
+// Um projeto antigo com outro material continua mostrando o dele, marcado "fora da lista".
+function acabamentosOferecidos(atual) {
+  const l = Object.entries(MATERIAIS).filter(([, v]) => v.acabamento).map(([k, v]) => [k, v.nome]);
+  if (atual && MATERIAIS[atual] && !l.some(([k]) => k === atual)) l.push([atual, MATERIAIS[atual].nome + ' (fora da lista)']);
+  return l;
+}   // item 82: fixação de móvel suspenso calculada pela carga
 
 /* =====================================================================
    1c. FUNÇÃO (PAPEL) DE CADA PEÇA — definida num lugar só.
@@ -49,7 +56,7 @@ const PAPEIS = [   // [expressão do id, papel] — o lado (esq/dir) vem do pró
   [/^gaveta-\d+-frente-interna$/, 'frente-interna-gaveta'], [/^gaveta-\d+-traseira$/, 'traseira-gaveta'],
   [/^gaveta-\d+-lateral-(esq|dir)$/, 'lateral-gaveta'], [/^gaveta-\d+-fundo$/, 'fundo-gaveta'],
   [/-dobradica-\d+$/, 'dobradica'], [/-puxador$/, 'puxador'], [/-corredica-(esq|dir)$/, 'corredica'],
-  [/-suporte-\d+$/, 'suporte-vassoura'], [/-tubo-cabideiro$/, 'tubo-cabideiro'], [/-suporte-cabideiro-(esq|dir|central)$/, 'suporte-cabideiro'], [/-calceiro$/, 'calceiro'], [/^minifix-/, 'minifix'], [/^cavilha-/, 'cavilha'], [/-gancho$/, 'gancho'], [/^botijao-/, 'botijao'], [/^tampo$/, 'tampo'],
+  [/-suporte-\d+$/, 'suporte-vassoura'], [/-tubo-cabideiro$/, 'tubo-cabideiro'], [/-suporte-cabideiro-(esq|dir|central)$/, 'suporte-cabideiro'], [/-calceiro$/, 'calceiro'], [/^minifix-/, 'minifix'], [/^cavilha-/, 'cavilha'], [/-gancho$/, 'gancho'], [/^botijao-/, 'botijao'], [/^tampo$/, 'tampo'], [/^mao-francesa-\d+$/, 'mao-francesa'],
 ];
 function papelDe(id) {
   for (const [re, papel] of PAPEIS) if (re.test(id)) { const m = id.match(/(?:^|-)(esq|dir)(?:-|$)/); return { papel, lado: m && papel !== 'porta' && papel !== 'dobradica' && papel !== 'puxador' ? m[1] : null }; }

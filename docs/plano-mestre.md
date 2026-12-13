@@ -5,7 +5,7 @@ Aprovado pelo Nathan em 10/11/2026; reorganizado em 13/12/2026 (pedido dele: "re
 ## Como usar
 - Começo de cada conversa: ler este plano e a passagem (`docs/PASSAGEM_CONVERSA.md`).
 - O trabalho sai da **Fila**, um bloco por vez; o Nathan aprova antes do próximo.
-- Pedido novo: se já está na fila, citar o número; se não, ganha número novo (o próximo livre é **98**) e entra no bloco certo. Defeito ou perda de dados passa na frente.
+- Pedido novo: se já está na fila, citar o número; se não, ganha número novo (o próximo livre é **101**) e entra no bloco certo. Defeito ou perda de dados passa na frente.
 - Item feito: sai da Fila e ganha uma linha em **Feito** (data, commit, versão do link). O detalhe fica no GitHub e no `docs/HISTORICO.md`.
 - Conversa saindo do plano com muitos pedidos soltos: o Claude avisa e mostra onde a Fila parou.
 - Todo bloco fecha com um caso real saindo completo em todas as saídas, não só com o teste.
@@ -108,6 +108,7 @@ Custo: P pequeno · M médio · G grande · GG muito grande. ★ = destrava trab
 - Bloco 0 antes do Bloco 1? (sugestão do Claude, 13/12)
 - Cor das sombras (13/12: "em vez do branco como luz, usar a cor de fundo mais clara"): o Claude mostrou 4 tons da luz do relevo e o Nathan disse que não era isso. Perguntar de novo, com exemplo grande, antes de mexer.
 - Mesa suspensa: carga de uso 7 kg (3 buchas) ou 30 kg (6 buchas).
+- Ângulo da mão-francesa: 50° medido da horizontal [Suposição]; confirmar.
 - Junção padrão (item 89), com a loja.
 
 ## Defeitos conhecidos
@@ -154,6 +155,9 @@ Custo: P pequeno · M médio · G grande · GG muito grande. ★ = destrava trab
 | 96 | Topo com cara de app no celular | 13/12 · v83 |
 | 97 | Raios e sombras menores; limpeza de gambiarras | 13/12 · v84 |
 | — | 3D com endereço reserva; conferência automática da página (HTML/CSS) | 13/12 · v85 |
+| 98 | Móvel suspenso na altura de instalação (mesa: 750 em cima) e 2 mãos-francesas metálicas a 50° até o meio (`nucleo/ferragens/mao-francesa.js`); teste `suspenso` | 13/12 · v86 |
+| 99 | Só os acabamentos branco e Guararapes nos menus (`acabamento` em `dados/materiais.json`; projeto antigo mostra o dele "fora da lista") | 13/12 · v86 |
+| 100 | Modo renderizado, primeira versão: sombras, tom de foto, sem linhas e sem grade (botão Renderizado / Render) | 13/12 · v86 |
 
 ## Fontes (reler antes de cada bloco)
 Pesquisa de 06/11 (`claude/pesquisa-base-parametrica.md`); Mozaik (recursos por versão, visão geral); DinaBox (manual geral, planos e módulos); Promob (central de ajuda, Promob Maker); Cabinet Vision; Gabster; comparativo de 12 programas (2026). Fora do escopo: render (vai no Blender), realidade virtual, ERP financeiro, G-code próprio.
