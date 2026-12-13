@@ -105,7 +105,6 @@ Custo: P pequeno · M médio · G grande · GG muito grande. ★ = destrava trab
 - **18** Módulo chanfrado, curvo ou inclinado. GG
 
 ## Decisões que esperam o Nathan
-- **104** Perfil G "ao contrário" (13/12, foto da mesa): a seção foi desenhada sem ficha do fabricante [Suposição]; a aba de cima volta para trás e a cava abre para trás e para baixo. Com tampo passante em cima da gaveta o dedo não entra. Confirmar com o Nathan o lado da cava e corrigir em `tela/3d/pecas-reais.js` (geoPerfilG).
 - Bloco 0 antes do Bloco 1? (sugestão do Claude, 13/12)
 - Cor das sombras (13/12: "em vez do branco como luz, usar a cor de fundo mais clara"): o Claude mostrou 4 tons da luz do relevo e o Nathan disse que não era isso. Perguntar de novo, com exemplo grande, antes de mexer.
 - Mesa suspensa: carga de uso 7 kg (3 buchas) ou 30 kg (6 buchas).
@@ -137,6 +136,7 @@ Custo: P pequeno · M médio · G grande · GG muito grande. ★ = destrava trab
 ## Feito (desde a aprovação do plano)
 | Item | O quê | Quando |
 |---|---|---|
+| 104 | Perfil G com a cava para a frente, como a peça real (o dedo entra de frente e puxa pela aba de cima; funciona com tampo logo acima). Seção [Suposição] sem ficha | 13/12 |
 | 0.1–0.9 | Fase 0: código separado em arquivos pequenos, sem mudar resultado | 10–16/11 |
 | 29 | Puxador por vão, sem puxador/fecho toque | 15/11 · v64 |
 | 19 | Prateleira de vidro, pino escondido, divisória dupla | 16/11 · v65 |

@@ -223,5 +223,5 @@ funciona; arquitetura.md e CLAUDE.md descrevem a estrutura nova.
 | 100 renderizado | tela/3d/cena.js (aplicarRender) |
 | 101 ferragens reais | tela/3d/pecas-reais.js |
 | 103 cor do material | tela/3d/cena.js (matDoMaterial) |
-| 104 lado da cava do perfil G | tela/3d/pecas-reais.js (geoPerfilG) — esperando o Nathan |
+| 104 lado da cava do perfil G | tela/3d/pecas-reais.js (geoPerfilG) — feito: cava para a frente |
 

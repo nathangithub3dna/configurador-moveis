@@ -16,9 +16,12 @@ const arco = (cu, cv, r, a0, a1, n = 5) => Array.from({ length:n + 1 }, (_, i) =
 function geoPerfilG(pc) {
   const [x0, x1, y0, y1, z0, z1] = pc.box, sd = pc.forma.saida || (pc.forma.embaixo ? 'baixo' : 'cima');
   const ref = Object.values(PUXADORES).find(p => p.ref === pc.ref), enc = ref ? ref.larg - ref.reducao : 10;   // quanto a porta entra no perfil
-  const d = z1 - z0, alt = (sd === 'esq' || sd === 'dir' ? x1 - x0 : y1 - y0) + enc, e = 1.5, r = 3;   // e = parede do perfil [Suposição]
-  const pts = [[0, 0], [e, 0], [e, enc], [d - e, enc], [d - e, 0], [d, 0], [d, alt - r], ...arco(d - r, alt - r, r, 0, Math.PI / 2),
-    [d - 6, alt], [d - 6, alt - 4], [d - 6 + e, alt - 4], [d - 6 + e, alt - e], [d - e, alt - e], [d - e, enc + e], [0, enc + e]];
+  // Seção como a peça real: encaixe na borda da porta; a cava fica na FRENTE (o dedo entra de frente, por baixo da aba de cima, e puxa).
+  // Funciona com tampo logo acima da gaveta. Medidas da seção [Suposição: sem ficha do fabricante].
+  const d = z1 - z0, alt = (sd === 'esq' || sd === 'dir' ? x1 - x0 : y1 - y0) + enc, e = 1.5, r = 2;
+  const cava = Math.min(12, d - 5), soleira = enc + 3, aba = 4;   // fundo da cava, altura da soleira, aba de cima que o dedo puxa
+  const pts = [[0, 0], [e, 0], [e, enc], [d - e, enc], [d - e, 0], [d, 0], [d, soleira], [d - cava, soleira],
+    [d - cava, alt - e], [d - 3, alt - e], [d - 3, alt - e - aba], [d, alt - e - aba], [d, alt - r], ...arco(d - r, alt - r, r, 0, Math.PI / 2), [0, alt]];
   const U = new THREE.Vector3(0, 0, 1);
   if (sd === 'cima')  return extrudarSecao(pts, x1 - x0, U, new THREE.Vector3(0, 1, 0), [x1, y0 - enc, z0]);
   if (sd === 'baixo') return extrudarSecao(pts, x1 - x0, U, new THREE.Vector3(0, -1, 0), [x0, y1 + enc, z0]);
