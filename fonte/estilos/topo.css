@@ -75,7 +75,7 @@ body{padding-left:calc(var(--trilho) + 28px)}
   #nomeProjeto:focus{box-shadow:var(--sombra-dentro);padding:0 10px}
   .topo .acoes{grid-column:2;grid-row:1;width:auto;gap:4px;flex-wrap:nowrap}
   .topo .acoes .btn,.topo .acoes summary.btn,#btnDriveSalvar,#menuArquivo>summary,#menuExportar>summary{width:42px;height:42px;min-width:0;padding:0;justify-content:center;flex:none}
-  #btnDriveSalvar{font-size:0;gap:0}
+  #btnDriveSalvar{gap:0}
   #btnDriveSalvar::before,#menuArquivo>summary::before{--ic-tam:21px}
   #btnDriveSalvar[hidden]+#menuArquivo{flex:none}
   #btnDriveSalvar[hidden]+#menuArquivo>summary{width:42px}

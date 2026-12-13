@@ -247,7 +247,7 @@ text.d-eixo,text.d-frente{fill:var(--muted);stroke:none;letter-spacing:.06em}
   .trilho3d{display:flex;flex-direction:column;gap:8px;position:absolute;z-index:4;left:8px;top:52px}
   .trilho3d button{width:64px;min-height:58px;padding:6px 2px;border:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font:inherit;font-size:11px;font-weight:700;line-height:1.1;cursor:pointer}
   .trilho3d svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-  .palco.com-esquema .trilho3d,.palco.com-esquema .faixa3d{display:none!important}
+  .palco.com-esquema .trilho3d,.palco.com-esquema .faixa3d:not([hidden]){display:none}
   .faixa3d:not([hidden]){display:flex;flex-direction:column;gap:8px;position:absolute;z-index:5;left:8px;right:8px;bottom:8px;padding:10px 12px}
   .faixa3d-cab{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px}
   .faixa3d-cab .btn{min-height:40px}
@@ -256,9 +256,8 @@ text.d-eixo,text.d-frente{fill:var(--muted);stroke:none;letter-spacing:.06em}
   .faixa3d-opcoes .btn{min-height:44px;width:auto;padding:4px;justify-content:center;font-size:13px}
   .faixa3d-reg{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted)}
   .faixa3d-reg input{width:100%;height:36px}
-  .faixa3d [hidden]{display:none!important}
-  .leg-fix{top:auto!important;left:80px!important;right:8px!important;bottom:8px!important;font-size:11px}
-  .faixa3d:not([hidden])~.leg-fix{display:none!important}
+  .leg-fix{top:auto;left:80px;right:8px;bottom:8px;max-width:none;font-size:11px}
+  .faixa3d:not([hidden])~.leg-fix{display:none}
 }
 /* Materiais › Particular: formulário em grade que quebra no celular */
 .part-form{display:grid;grid-template-columns:2fr .6fr .6fr 1fr 2fr auto;gap:8px;align-items:end;margin:8px 0 12px}
@@ -648,7 +647,7 @@ body{padding-left:calc(var(--trilho) + 28px)}
   #nomeProjeto:focus{box-shadow:var(--sombra-dentro);padding:0 10px}
   .topo .acoes{grid-column:2;grid-row:1;width:auto;gap:4px;flex-wrap:nowrap}
   .topo .acoes .btn,.topo .acoes summary.btn,#btnDriveSalvar,#menuArquivo>summary,#menuExportar>summary{width:42px;height:42px;min-width:0;padding:0;justify-content:center;flex:none}
-  #btnDriveSalvar{font-size:0;gap:0}
+  #btnDriveSalvar{gap:0}
   #btnDriveSalvar::before,#menuArquivo>summary::before{--ic-tam:21px}
   #btnDriveSalvar[hidden]+#menuArquivo{flex:none}
   #btnDriveSalvar[hidden]+#menuArquivo>summary{width:42px}
@@ -730,7 +729,7 @@ body{padding-left:calc(var(--trilho) + 28px)}
     </div>
     <div class="acoes" role="group" aria-label="Arquivo">
       <button class="btn ic ic-desfazer so-icone" id="btnDesfazer" type="button" disabled title="Nada para desfazer" aria-label="Desfazer"></button>
-      <button class="btn prim ic ic-drive-salvar" id="btnDriveSalvar" type="button" hidden aria-label="Salvar no Drive" title="Salvar no Drive">Salvar no Drive</button>
+      <button class="btn prim ic ic-drive-salvar" id="btnDriveSalvar" type="button" hidden aria-label="Salvar no Drive" title="Salvar no Drive"><span class="so-pc">Salvar no Drive</span></button>
       <details class="menu-exportar menu-topo" id="menuArquivo">
         <summary class="btn ic ic-projetos" aria-label="Arquivo" title="Arquivo"><span class="so-pc">Arquivo</span> <span class="seta so-pc" aria-hidden="true">▾</span></summary>
         <div class="menu-painel menu-lista" role="group" aria-label="Arquivo">
@@ -779,11 +778,11 @@ body{padding-left:calc(var(--trilho) + 28px)}
   <section class="vista" aria-label="Visualização 3D">
     <div class="barra" role="toolbar" aria-label="Ferramentas do 3D">
       <div class="grupo">
-        <button class="btn" id="bFix" aria-pressed="false" type="button" title="Deixa o MDF transparente e mostra parafusos, cavilhas e pinos">Fixações</button>
+        <button class="btn" id="bFix" data-ferramenta="fix" aria-pressed="false" type="button" title="Deixa o MDF transparente e mostra parafusos, cavilhas e pinos">Fixações</button>
       </div>
       <span class="sep"></span>
       <div class="grupo">
-        <button class="btn" id="bCotas" aria-pressed="true" type="button">Cotas</button>
+        <button class="btn" id="bCotas" data-ferramenta="cotas" aria-pressed="true" type="button">Cotas</button>
       </div>
       <span class="sep"></span>
       <div class="grupo">
@@ -793,16 +792,16 @@ body{padding-left:calc(var(--trilho) + 28px)}
           <option value="z">Corte na profundidade</option>
           <option value="y">Corte na altura</option>
         </select>
-        <input type="range" id="rCorte" min="0" max="100" value="50" aria-label="Posição do corte" disabled>
+        <input type="range" id="rCorte" data-ajuste="cortePos" min="0" max="100" value="50" aria-label="Posição do corte" disabled>
       </div>
       <span class="sep"></span>
-      <label class="desl" for="rExplodir">Explodir <input type="range" id="rExplodir" min="0" max="100" value="0"></label>
+      <label class="desl" for="rExplodir">Explodir <input type="range" id="rExplodir" data-ajuste="explode" min="0" max="100" value="0"></label>
       <span class="sep"></span>
       <div class="grupo">
-        <button class="btn" id="bTampo" aria-pressed="true" type="button">Tampo</button>
-        <button class="btn" id="bFundo" aria-pressed="true" type="button">Fundo</button>
-        <button class="btn" id="bParedes" aria-pressed="true" type="button">Paredes</button>
-        <button class="btn" id="bEsgoto" aria-pressed="false" type="button">Faixa do esgoto</button>
+        <button class="btn" id="bTampo" data-ferramenta="tampo" aria-pressed="true" type="button">Tampo</button>
+        <button class="btn" id="bFundo" data-ferramenta="fundo" aria-pressed="true" type="button">Fundo</button>
+        <button class="btn" id="bParedes" data-ferramenta="paredes" aria-pressed="true" type="button">Paredes</button>
+        <button class="btn" id="bEsgoto" data-ferramenta="esgoto" aria-pressed="false" type="button">Faixa do esgoto</button>
       </div>
     </div>
     <div class="palco" id="palco">
@@ -821,10 +820,10 @@ body{padding-left:calc(var(--trilho) + 28px)}
         </div>
       </div>
       <!-- TRILHO DO 3D NO CELULAR (item 94, opção B escolhida pelo Nathan 13/12): cinco botões com nome à esquerda do 3D;
-           Explodir, Cortar e Mostrar abrem a faixa embaixo. Os botões só acionam os controles da barra (que some no celular). js/tela/paineis/trilho-3d.js -->
+           Explodir, Cortar e Mostrar abrem a faixa embaixo. Os controles usam as mesmas funções da barra (data-ferramenta, data-ajuste, data-corte em barra-abas.js). js/tela/paineis/trilho-3d.js -->
       <nav class="trilho3d" id="trilho3d" aria-label="Ferramentas do 3D">
-        <button type="button" data-t3="bFix" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v13M8 7h8M9 16l3 5 3-5"/></svg>Fixações</button>
-        <button type="button" data-t3="bCotas" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M3 8v8M21 8v8M7 12l-3-2v4zM17 12l3-2v4z"/></svg>Cotas</button>
+        <button type="button" data-ferramenta="fix" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v13M8 7h8M9 16l3 5 3-5"/></svg>Fixações</button>
+        <button type="button" data-ferramenta="cotas" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M3 8v8M21 8v8M7 12l-3-2v4zM17 12l3-2v4z"/></svg>Cotas</button>
         <button type="button" data-faixa-abre="explodir" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="8" height="8" rx="1"/><path d="M4 4l3 3M20 4l-3 3M4 20l3-3M20 20l-3-3"/></svg>Explodir</button>
         <button type="button" data-faixa-abre="cortar" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="M12 2v20" stroke-dasharray="3 2"/></svg>Cortar</button>
         <button type="button" data-faixa-abre="mostrar" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Mostrar</button>
@@ -832,7 +831,7 @@ body{padding-left:calc(var(--trilho) + 28px)}
       <div class="faixa3d" id="faixa3d" hidden>
         <div class="faixa3d-cab"><b data-texto="titulo"></b><button type="button" class="btn" id="faixa3dFechar">Pronto</button></div>
         <div data-faixa="explodir" hidden>
-          <label class="faixa3d-reg">Afastar as peças<input type="range" id="t3Explodir" min="0" max="100" value="0"></label>
+          <label class="faixa3d-reg">Afastar as peças<input type="range" id="t3Explodir" data-ajuste="explode" min="0" max="100" value="0"></label>
         </div>
         <div data-faixa="cortar" hidden>
           <div class="faixa3d-opcoes">
@@ -841,14 +840,14 @@ body{padding-left:calc(var(--trilho) + 28px)}
             <button type="button" class="btn" data-corte="y">Altura</button>
             <button type="button" class="btn" data-corte="z">Fundo</button>
           </div>
-          <label class="faixa3d-reg">Posição do corte<input type="range" id="t3Corte" min="0" max="100" value="50"></label>
+          <label class="faixa3d-reg">Posição do corte<input type="range" id="t3Corte" data-ajuste="cortePos" min="0" max="100" value="50"></label>
         </div>
         <div data-faixa="mostrar" hidden>
           <div class="faixa3d-opcoes duas">
-            <button type="button" class="btn" data-t3="bTampo">Tampo</button>
-            <button type="button" class="btn" data-t3="bFundo">Fundo</button>
-            <button type="button" class="btn" data-t3="bParedes">Paredes</button>
-            <button type="button" class="btn" data-t3="bEsgoto">Faixa do esgoto</button>
+            <button type="button" class="btn" data-ferramenta="tampo">Tampo</button>
+            <button type="button" class="btn" data-ferramenta="fundo">Fundo</button>
+            <button type="button" class="btn" data-ferramenta="paredes">Paredes</button>
+            <button type="button" class="btn" data-ferramenta="esgoto">Faixa do esgoto</button>
           </div>
         </div>
       </div>
@@ -869,9 +868,9 @@ body{padding-left:calc(var(--trilho) + 28px)}
       </div>
       <!-- menu do clique direito no 3D (no celular: toque longo); js/tela/3d/clique.js mostra e posiciona -->
       <div class="menu-3d" id="menu3d" role="menu" aria-label="Opções do 3D" hidden>
-        <button class="btn" id="bPortas" role="menuitemcheckbox" aria-pressed="false" type="button">Abrir portas</button>
-        <button class="btn" id="bGavetas" role="menuitemcheckbox" aria-pressed="false" type="button">Abrir gavetas</button>
-        <button class="btn" id="bMedir" role="menuitemcheckbox" aria-pressed="false" type="button" title="Toque em dois pontos para medir (começa desligado)">Medir</button>
+        <button class="btn" id="bPortas" data-ferramenta="portas" role="menuitemcheckbox" aria-pressed="false" type="button">Abrir portas</button>
+        <button class="btn" id="bGavetas" data-ferramenta="gavetas" role="menuitemcheckbox" aria-pressed="false" type="button">Abrir gavetas</button>
+        <button class="btn" id="bMedir" data-ferramenta="medir" role="menuitemcheckbox" aria-pressed="false" type="button" title="Toque em dois pontos para medir (começa desligado)">Medir</button>
       </div>
       <span class="dica" id="dica">Arraste para girar · botão direito ou dois dedos para mover · roda ou pinça para zoom · toque numa peça · clique direito parado (ou toque longo): abrir portas e gavetas, medir</span>
     </div>
@@ -8907,10 +8906,10 @@ function fazerFuracao(ctx) {
   // FUROS DE MONTAGEM (item 85i): nascem das mesmas ligações que dão os parafusos do 3D e das compras (fixacoes.js),
   // uma regra só — antes eram duas e desencontravam (tampo passante, travessa de fixação, topo, móvel fundo)
   const montagem = c.furarLaterais ? calcularFixacoes(pecas).filter(f => f.tipo === 'paraf-40x50') : [];
-  const ordemPapel = id => ({ base:0, divisoria:0, topo:0, travessa:1, 'travessa-fixacao':2 })[pecas.find(q => q.id === id)?.papel] ?? 3;
+  const ordemPeca = id => pecas.findIndex(q => q.id === id);
   const entraPor = (pc, eixo, sentido) => montagem.filter(f => f.dir[eixo] === sentido && Math.abs(f.p[eixo] - (sentido > 0 ? pc.box[2*eixo] : pc.box[2*eixo+1])) < 0.6
     && [0,1,2].every(i => i === eixo || (f.p[i] > pc.box[2*i] - 0.6 && f.p[i] < pc.box[2*i+1] + 0.6)))
-    .map((f, i, l) => ({ f, g:l.findIndex(o => o.dono === f.dono), r:ordemPapel(f.dono) })).sort((a, b) => a.r - b.r || a.g - b.g || b.f.p[2] - a.f.p[2]).map(o => o.f);   // ordem de sempre: peça por peça, de trás para a frente da folha
+    .sort((a, b) => ordemPeca(a.dono) - ordemPeca(b.dono) || b.p[2] - a.p[2]);   // na folha: peça por peça (ordem da lista de peças), da frente para trás
   // FURAÇÃO DAS LATERAIS (montagem, pinos, calços, corrediças)
   if (c.furarLaterais) ['esq','dir'].forEach(lado => {
     const lat = pecas.find(q => q.papel === 'lateral' && q.lado === lado); if (!lat) return;
@@ -11736,8 +11735,8 @@ function construirCena(res) {
     }
   }
   aplicarFix();
-  $('bTampo').hidden = !res.pecas.some(p => p.cat === 'tampo');
-  $('bEsgoto').hidden = !d.faixaEsgoto;
+  document.querySelectorAll('[data-ferramenta="tampo"]').forEach(b => { b.hidden = !res.pecas.some(p => p.cat === 'tampo'); });
+  document.querySelectorAll('[data-ferramenta="esgoto"]').forEach(b => { b.hidden = !d.faixaEsgoto; });
   construirAmbiente(d);
   aplicarVisibilidade();
   if (estado.sel && !nos.has(estado.sel)) estado.sel = null;
@@ -12008,21 +12007,22 @@ renderer.domElement.addEventListener('pointerup', e => {
 });
 addEventListener('keydown', e => { if (e.key === 'Escape') { limparMedida(); selecionar(null); } });
 // TELA — barra de ferramentas e abas (parte do antigo tela.js, na mesma ordem: ver pagina.html)
-/* ---------- Barra de ferramentas ---------- */
-const alternar = (id, chave, depois) => $(id).addEventListener('click', () => {
-  estado[chave] = !estado[chave]; $(id).setAttribute('aria-pressed', estado[chave]); depois && depois();
-});
-alternar('bPortas', 'portas', construirCotas);
-alternar('bGavetas', 'gavetas', construirCotas);
-alternar('bCotas', 'cotas', construirCotas);
-alternar('bMedir', 'medir', () => { limparMedida(); $('dica').textContent = estado.medir ? 'Medir: toque em dois pontos. Perto de um canto, o ponto gruda no canto.' : 'Arraste para girar · botão direito ou dois dedos para mover · roda ou pinça para zoom · toque numa peça · clique direito parado (ou toque longo): abrir portas e gavetas, medir'; });
-alternar('bTampo', 'tampo', aplicarVisibilidade);
-alternar('bFix', 'fix', aplicarFix);
-alternar('bFundo', 'fundo', aplicarVisibilidade);
-alternar('bParedes', 'paredes', aplicarVisibilidade);
-alternar('bEsgoto', 'esgoto', aplicarVisibilidade);
-$('rExplodir').addEventListener('input', e => { estado.explode = Number(e.target.value)/100; });
-$('rExplodir').addEventListener('change', construirCotas);
+/* ---------- Ferramentas do 3D ----------
+   Uma regra só para a barra (computador) e o trilho (celular, item 94): cada controle diz no HTML qual ferramenta é
+   (data-ferramenta = liga/desliga; data-ajuste = régua; data-corte = eixo do corte). As funções abaixo mudam o estado
+   e refletirFerramentas() acerta todos os controles iguais, onde quer que estejam. */
+const DEPOIS_FERRAMENTA = { portas:construirCotas, gavetas:construirCotas, cotas:construirCotas, tampo:aplicarVisibilidade,
+  fix:aplicarFix, fundo:aplicarVisibilidade, paredes:aplicarVisibilidade, esgoto:aplicarVisibilidade,
+  medir:() => { limparMedida(); $('dica').textContent = estado.medir ? 'Medir: toque em dois pontos. Perto de um canto, o ponto gruda no canto.' : 'Arraste para girar · botão direito ou dois dedos para mover · roda ou pinça para zoom · toque numa peça · clique direito parado (ou toque longo): abrir portas e gavetas, medir'; } };
+function refletirFerramentas() {
+  document.querySelectorAll('[data-ferramenta]').forEach(b => b.setAttribute('aria-pressed', String(!!estado[b.dataset.ferramenta])));
+  document.querySelectorAll('[data-ajuste="explode"]').forEach(r => { r.value = Math.round(estado.explode * 100); });
+  document.querySelectorAll('[data-ajuste="cortePos"]').forEach(r => { r.value = estado.cortePos; r.disabled = estado.corte === 'nenhum'; });
+  document.querySelectorAll('[data-corte]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.corte === estado.corte)));
+  $('selCorte').value = estado.corte;
+}
+function alternarFerramenta(chave) { estado[chave] = !estado[chave]; DEPOIS_FERRAMENTA[chave]?.(); refletirFerramentas(); }
+function definirCorte(eixo) { estado.corte = eixo; aplicarCorte(); refletirFerramentas(); }
 function aplicarCorte() {
   planos.length = 0;
   if (estado.corte !== 'nenhum' && dimsCena) {
@@ -12032,45 +12032,41 @@ function aplicarCorte() {
     if (estado.corte === 'z') planos.push(new THREE.Plane(new THREE.Vector3(0,0,-1), P*f));
   }
   [...Object.values(matCat), matSel, matLinha].forEach(m => m.needsUpdate = true);
-  $('rCorte').disabled = estado.corte === 'nenhum';
+  document.querySelectorAll('[data-ajuste="cortePos"]').forEach(r => { r.disabled = estado.corte === 'nenhum'; });
 }
-$('selCorte').addEventListener('change', e => { estado.corte = e.target.value; aplicarCorte(); });
-$('rCorte').addEventListener('input', e => { estado.cortePos = Number(e.target.value); aplicarCorte(); });
+document.addEventListener('click', e => {
+  const f = e.target.closest('[data-ferramenta]'); if (f) return alternarFerramenta(f.dataset.ferramenta);
+  const c = e.target.closest('[data-corte]'); if (c) definirCorte(c.dataset.corte);
+});
+document.addEventListener('input', e => {
+  const a = e.target.dataset?.ajuste; if (!a) return;
+  if (a === 'explode') estado.explode = Number(e.target.value) / 100;
+  if (a === 'cortePos') { estado.cortePos = Number(e.target.value); aplicarCorte(); }
+  refletirFerramentas();
+});
+document.addEventListener('change', e => { if (e.target.dataset?.ajuste === 'explode') construirCotas(); });
+$('selCorte').addEventListener('change', e => definirCorte(e.target.value));
+refletirFerramentas();
 
 /* ---------- Abas ---------- */
 [['abaParam','painelParam'],['abaPecas','painelPecas']].forEach(([a,p], _, todos) => $(a).addEventListener('click', () => {
   todos.forEach(([a2,p2]) => { $(a2).setAttribute('aria-selected', a2===a); $(p2).hidden = a2!==a; });
 }));
-// TELA — trilho do 3D no celular (item 94, opção B, 13/12). Não tem lógica própria: cada botão aciona o controle
-// da barra de ferramentas (Fixações, Cotas, Tampo… = clique; Explodir e Cortar = mesmo valor + o mesmo evento),
-// e o estado aceso vem da própria barra. No computador o trilho fica escondido (estilos).
+// TELA — trilho do 3D no celular (item 94, opção B, 13/12). Aqui só fica o que é do trilho: qual faixa está aberta.
+// Ligar/desligar, cortar e explodir são as mesmas funções da barra (barra-abas.js), pelos atributos data-ferramenta/data-ajuste/data-corte.
 (() => {
-  const trilho = $('trilho3d'), faixa = $('faixa3d');
-  let aberta = '';
   const TITULOS = { explodir:'Explodir', cortar:'Cortar o móvel', mostrar:'Mostrar no 3D' };
-  function sincronizar() {
-    document.querySelectorAll('#trilho3d [data-t3], #faixa3d [data-t3]').forEach(b => b.setAttribute('aria-pressed', $(b.dataset.t3).getAttribute('aria-pressed') || 'false'));
-    trilho.querySelectorAll('[data-faixa-abre]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.faixaAbre === aberta)));
+  let aberta = '';
+  function mostrarFaixa() {
+    const faixa = $('faixa3d');
+    $('trilho3d').querySelectorAll('[data-faixa-abre]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.faixaAbre === aberta)));
     faixa.hidden = !aberta;
     faixa.querySelectorAll('[data-faixa]').forEach(d => { d.hidden = d.dataset.faixa !== aberta; });
     faixa.querySelector('[data-texto="titulo"]').textContent = TITULOS[aberta] || '';
-    faixa.querySelectorAll('[data-corte]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.corte === $('selCorte').value)));
-    $('t3Explodir').value = $('rExplodir').value; $('t3Corte').value = $('rCorte').value; $('t3Corte').disabled = $('selCorte').value === 'nenhum';
   }
-  const repassar = (origem, destino, ...eventos) => origem.addEventListener('input', () => { destino.value = origem.value; eventos.forEach(ev => destino.dispatchEvent(new Event(ev))); });
-  repassar($('t3Explodir'), $('rExplodir'), 'input');
-  $('t3Explodir').addEventListener('change', () => $('rExplodir').dispatchEvent(new Event('change')));
-  repassar($('t3Corte'), $('rCorte'), 'input');
-  document.addEventListener('click', e => {
-    const t3 = e.target.closest('#trilho3d [data-t3], #faixa3d [data-t3]');
-    if (t3) { $(t3.dataset.t3).click(); return sincronizar(); }
-    const ab = e.target.closest('#trilho3d [data-faixa-abre]');
-    if (ab) { aberta = aberta === ab.dataset.faixaAbre ? '' : ab.dataset.faixaAbre; return sincronizar(); }
-    const co = e.target.closest('#faixa3d [data-corte]');
-    if (co) { $('selCorte').value = co.dataset.corte; $('selCorte').dispatchEvent(new Event('change')); return sincronizar(); }
-    if (e.target.closest('#faixa3dFechar')) { aberta = ''; sincronizar(); }
-  });
-  sincronizar();
+  $('trilho3d').addEventListener('click', e => { const b = e.target.closest('[data-faixa-abre]'); if (!b) return; aberta = aberta === b.dataset.faixaAbre ? '' : b.dataset.faixaAbre; mostrarFaixa(); });
+  $('faixa3dFechar').addEventListener('click', () => { aberta = ''; mostrarFaixa(); });
+  mostrarFaixa();
 })();
 // TELA — árvore de peças (parte do antigo tela.js, na mesma ordem: ver pagina.html)
 /* ---------- Árvore de peças ---------- */

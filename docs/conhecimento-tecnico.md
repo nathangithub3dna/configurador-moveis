@@ -14,6 +14,7 @@ Por que existe: a auditoria do item 85 mostrou que os defeitos não vinham de de
    - toda carga tem caminho até o chão ou a parede, e cada elo do caminho foi conferido (não só a bucha).
 4. **Pergunta de marcenaria sem dado → [Suposição] no `dados/*.json`**, com a fonte ou o "confirmar com a loja/obra" ao lado do número, e aviso no projeto. Nunca número de cabeça sem marca.
 5. **Face visível antes de escolher a ferragem:** antes de pôr parafuso, perguntar "essa face aparece?". Cabeça de parafuso em face aparente é defeito para o cliente (ver item 88).
+6. **Sem gambiarra** (pedido do Nathan 13/12): nada de controle escondido que outro "aperta" (use a mesma função), texto escondido com fonte zero (use `so-pc`), `!important` para ganhar de outra regra (acerte a ordem ou a regra), lista fixa só para manter uma referência de teste igual (mude a referência explicando o motivo), número mágico sem nome. Se achar uma, corrija na hora e diga ao Nathan.
 
 ## 2. Conhecimento de marcenaria que o programa não modela
 

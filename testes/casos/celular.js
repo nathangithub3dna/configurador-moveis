@@ -18,10 +18,10 @@ module.exports = { id:'celular', descricao:'Tela do celular: etapas, trilho do 3
   await page.waitForFunction(() => window.__configurador?.estado?.res, null, { timeout: 20000 });
   await page.selectOption('#tipoMovel', 'modulo'); await page.waitForTimeout(400);
   await page.click('#b3D'); await page.waitForTimeout(300);
-  const etapas = await page.evaluate(() => [...document.querySelectorAll('#etapas [data-etapa]')].map(b => b.textContent.trim()));
+  const etapas = await page.evaluate(() => [...document.querySelectorAll('#etapas [data-etapa]')].map(b => b.dataset.etapa + ':' + (b.querySelector('.et-curto') || b).textContent.trim()));
   const topo = await page.evaluate(() => { const r = id => document.getElementById(id).getBoundingClientRect(); return { nome:r('nomeProjeto').top, desfazer:r('btnDesfazer').top, largura:document.documentElement.scrollWidth }; });
   // trilho: Fixações liga o mesmo botão da barra; Cortar › Largura muda o corte; Explodir move o mesmo controle
-  await page.click('#trilho3d [data-t3="bFix"]');
+  await page.click('#trilho3d [data-ferramenta="fix"]');
   await page.click('#trilho3d [data-faixa-abre="cortar"]'); await page.click('#faixa3d [data-corte="x"]');
   await page.click('#trilho3d [data-faixa-abre="explodir"]'); await page.fill('#t3Explodir', '40');
   const t3 = await page.evaluate(() => ({ barra:getComputedStyle(document.querySelector('.vista>.barra')).display, fix:document.getElementById('bFix').getAttribute('aria-pressed'),
@@ -35,7 +35,7 @@ module.exports = { id:'celular', descricao:'Tela do celular: etapas, trilho do 3
     return { abas:[...document.querySelectorAll('[data-mat-aba]')].map(b => b.textContent.trim()), visiveis:[...document.querySelectorAll('[data-secao="materiais"][data-mat]')].filter(s => !s.hidden).map(s => s.dataset.mat),
       linha: l && { nome:l.nome, compra:l.compra, total:l.total }, salvo:(window.__configurador.estado.projeto.particulares || []).length,
       mdf:document.querySelector('[data-mat="mdf"]').hidden }; });
-  const ok = JSON.stringify(etapas) === JSON.stringify(['Montar', 'Conferência', 'Materiais', 'Compras e orçamentoCompras'])
+  const ok = JSON.stringify(etapas) === JSON.stringify(['montar:Montar', 'corte:Conferência', 'materiais:Materiais', 'compras:Compras'])
     && Math.abs(topo.nome - topo.desfazer) < 20 && topo.largura <= 390
     && t3.barra === 'none' && t3.fix === 'true' && t3.corte === 'x' && t3.exp === '40' && t3.faixa
     && mat.abas.length === 6 && mat.abas[5] === 'Particular' && JSON.stringify(mat.visiveis) === '["particular"]' && mat.mdf

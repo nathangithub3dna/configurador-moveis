@@ -43,7 +43,7 @@
     </div>
     <div class="acoes" role="group" aria-label="Arquivo">
       <button class="btn ic ic-desfazer so-icone" id="btnDesfazer" type="button" disabled title="Nada para desfazer" aria-label="Desfazer"></button>
-      <button class="btn prim ic ic-drive-salvar" id="btnDriveSalvar" type="button" hidden aria-label="Salvar no Drive" title="Salvar no Drive">Salvar no Drive</button>
+      <button class="btn prim ic ic-drive-salvar" id="btnDriveSalvar" type="button" hidden aria-label="Salvar no Drive" title="Salvar no Drive"><span class="so-pc">Salvar no Drive</span></button>
       <details class="menu-exportar menu-topo" id="menuArquivo">
         <summary class="btn ic ic-projetos" aria-label="Arquivo" title="Arquivo"><span class="so-pc">Arquivo</span> <span class="seta so-pc" aria-hidden="true">▾</span></summary>
         <div class="menu-painel menu-lista" role="group" aria-label="Arquivo">
@@ -92,11 +92,11 @@
   <section class="vista" aria-label="Visualização 3D">
     <div class="barra" role="toolbar" aria-label="Ferramentas do 3D">
       <div class="grupo">
-        <button class="btn" id="bFix" aria-pressed="false" type="button" title="Deixa o MDF transparente e mostra parafusos, cavilhas e pinos">Fixações</button>
+        <button class="btn" id="bFix" data-ferramenta="fix" aria-pressed="false" type="button" title="Deixa o MDF transparente e mostra parafusos, cavilhas e pinos">Fixações</button>
       </div>
       <span class="sep"></span>
       <div class="grupo">
-        <button class="btn" id="bCotas" aria-pressed="true" type="button">Cotas</button>
+        <button class="btn" id="bCotas" data-ferramenta="cotas" aria-pressed="true" type="button">Cotas</button>
       </div>
       <span class="sep"></span>
       <div class="grupo">
@@ -106,16 +106,16 @@
           <option value="z">Corte na profundidade</option>
           <option value="y">Corte na altura</option>
         </select>
-        <input type="range" id="rCorte" min="0" max="100" value="50" aria-label="Posição do corte" disabled>
+        <input type="range" id="rCorte" data-ajuste="cortePos" min="0" max="100" value="50" aria-label="Posição do corte" disabled>
       </div>
       <span class="sep"></span>
-      <label class="desl" for="rExplodir">Explodir <input type="range" id="rExplodir" min="0" max="100" value="0"></label>
+      <label class="desl" for="rExplodir">Explodir <input type="range" id="rExplodir" data-ajuste="explode" min="0" max="100" value="0"></label>
       <span class="sep"></span>
       <div class="grupo">
-        <button class="btn" id="bTampo" aria-pressed="true" type="button">Tampo</button>
-        <button class="btn" id="bFundo" aria-pressed="true" type="button">Fundo</button>
-        <button class="btn" id="bParedes" aria-pressed="true" type="button">Paredes</button>
-        <button class="btn" id="bEsgoto" aria-pressed="false" type="button">Faixa do esgoto</button>
+        <button class="btn" id="bTampo" data-ferramenta="tampo" aria-pressed="true" type="button">Tampo</button>
+        <button class="btn" id="bFundo" data-ferramenta="fundo" aria-pressed="true" type="button">Fundo</button>
+        <button class="btn" id="bParedes" data-ferramenta="paredes" aria-pressed="true" type="button">Paredes</button>
+        <button class="btn" id="bEsgoto" data-ferramenta="esgoto" aria-pressed="false" type="button">Faixa do esgoto</button>
       </div>
     </div>
     <div class="palco" id="palco">
@@ -134,10 +134,10 @@
         </div>
       </div>
       <!-- TRILHO DO 3D NO CELULAR (item 94, opção B escolhida pelo Nathan 13/12): cinco botões com nome à esquerda do 3D;
-           Explodir, Cortar e Mostrar abrem a faixa embaixo. Os botões só acionam os controles da barra (que some no celular). js/tela/paineis/trilho-3d.js -->
+           Explodir, Cortar e Mostrar abrem a faixa embaixo. Os controles usam as mesmas funções da barra (data-ferramenta, data-ajuste, data-corte em barra-abas.js). js/tela/paineis/trilho-3d.js -->
       <nav class="trilho3d" id="trilho3d" aria-label="Ferramentas do 3D">
-        <button type="button" data-t3="bFix" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v13M8 7h8M9 16l3 5 3-5"/></svg>Fixações</button>
-        <button type="button" data-t3="bCotas" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M3 8v8M21 8v8M7 12l-3-2v4zM17 12l3-2v4z"/></svg>Cotas</button>
+        <button type="button" data-ferramenta="fix" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v13M8 7h8M9 16l3 5 3-5"/></svg>Fixações</button>
+        <button type="button" data-ferramenta="cotas" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M3 8v8M21 8v8M7 12l-3-2v4zM17 12l3-2v4z"/></svg>Cotas</button>
         <button type="button" data-faixa-abre="explodir" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="8" height="8" rx="1"/><path d="M4 4l3 3M20 4l-3 3M4 20l3-3M20 20l-3-3"/></svg>Explodir</button>
         <button type="button" data-faixa-abre="cortar" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="M12 2v20" stroke-dasharray="3 2"/></svg>Cortar</button>
         <button type="button" data-faixa-abre="mostrar" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Mostrar</button>
@@ -145,7 +145,7 @@
       <div class="faixa3d" id="faixa3d" hidden>
         <div class="faixa3d-cab"><b data-texto="titulo"></b><button type="button" class="btn" id="faixa3dFechar">Pronto</button></div>
         <div data-faixa="explodir" hidden>
-          <label class="faixa3d-reg">Afastar as peças<input type="range" id="t3Explodir" min="0" max="100" value="0"></label>
+          <label class="faixa3d-reg">Afastar as peças<input type="range" id="t3Explodir" data-ajuste="explode" min="0" max="100" value="0"></label>
         </div>
         <div data-faixa="cortar" hidden>
           <div class="faixa3d-opcoes">
@@ -154,14 +154,14 @@
             <button type="button" class="btn" data-corte="y">Altura</button>
             <button type="button" class="btn" data-corte="z">Fundo</button>
           </div>
-          <label class="faixa3d-reg">Posição do corte<input type="range" id="t3Corte" min="0" max="100" value="50"></label>
+          <label class="faixa3d-reg">Posição do corte<input type="range" id="t3Corte" data-ajuste="cortePos" min="0" max="100" value="50"></label>
         </div>
         <div data-faixa="mostrar" hidden>
           <div class="faixa3d-opcoes duas">
-            <button type="button" class="btn" data-t3="bTampo">Tampo</button>
-            <button type="button" class="btn" data-t3="bFundo">Fundo</button>
-            <button type="button" class="btn" data-t3="bParedes">Paredes</button>
-            <button type="button" class="btn" data-t3="bEsgoto">Faixa do esgoto</button>
+            <button type="button" class="btn" data-ferramenta="tampo">Tampo</button>
+            <button type="button" class="btn" data-ferramenta="fundo">Fundo</button>
+            <button type="button" class="btn" data-ferramenta="paredes">Paredes</button>
+            <button type="button" class="btn" data-ferramenta="esgoto">Faixa do esgoto</button>
           </div>
         </div>
       </div>
@@ -182,9 +182,9 @@
       </div>
       <!-- menu do clique direito no 3D (no celular: toque longo); js/tela/3d/clique.js mostra e posiciona -->
       <div class="menu-3d" id="menu3d" role="menu" aria-label="Opções do 3D" hidden>
-        <button class="btn" id="bPortas" role="menuitemcheckbox" aria-pressed="false" type="button">Abrir portas</button>
-        <button class="btn" id="bGavetas" role="menuitemcheckbox" aria-pressed="false" type="button">Abrir gavetas</button>
-        <button class="btn" id="bMedir" role="menuitemcheckbox" aria-pressed="false" type="button" title="Toque em dois pontos para medir (começa desligado)">Medir</button>
+        <button class="btn" id="bPortas" data-ferramenta="portas" role="menuitemcheckbox" aria-pressed="false" type="button">Abrir portas</button>
+        <button class="btn" id="bGavetas" data-ferramenta="gavetas" role="menuitemcheckbox" aria-pressed="false" type="button">Abrir gavetas</button>
+        <button class="btn" id="bMedir" data-ferramenta="medir" role="menuitemcheckbox" aria-pressed="false" type="button" title="Toque em dois pontos para medir (começa desligado)">Medir</button>
       </div>
       <span class="dica" id="dica">Arraste para girar · botão direito ou dois dedos para mover · roda ou pinça para zoom · toque numa peça · clique direito parado (ou toque longo): abrir portas e gavetas, medir</span>
     </div>

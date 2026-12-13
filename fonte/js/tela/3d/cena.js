@@ -190,8 +190,8 @@ function construirCena(res) {
     }
   }
   aplicarFix();
-  $('bTampo').hidden = !res.pecas.some(p => p.cat === 'tampo');
-  $('bEsgoto').hidden = !d.faixaEsgoto;
+  document.querySelectorAll('[data-ferramenta="tampo"]').forEach(b => { b.hidden = !res.pecas.some(p => p.cat === 'tampo'); });
+  document.querySelectorAll('[data-ferramenta="esgoto"]').forEach(b => { b.hidden = !d.faixaEsgoto; });
   construirAmbiente(d);
   aplicarVisibilidade();
   if (estado.sel && !nos.has(estado.sel)) estado.sel = null;

@@ -202,7 +202,7 @@ text.d-eixo,text.d-frente{fill:var(--muted);stroke:none;letter-spacing:.06em}
   .trilho3d{display:flex;flex-direction:column;gap:8px;position:absolute;z-index:4;left:8px;top:52px}
   .trilho3d button{width:64px;min-height:58px;padding:6px 2px;border:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font:inherit;font-size:11px;font-weight:700;line-height:1.1;cursor:pointer}
   .trilho3d svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-  .palco.com-esquema .trilho3d,.palco.com-esquema .faixa3d{display:none!important}
+  .palco.com-esquema .trilho3d,.palco.com-esquema .faixa3d:not([hidden]){display:none}
   .faixa3d:not([hidden]){display:flex;flex-direction:column;gap:8px;position:absolute;z-index:5;left:8px;right:8px;bottom:8px;padding:10px 12px}
   .faixa3d-cab{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px}
   .faixa3d-cab .btn{min-height:40px}
@@ -211,9 +211,8 @@ text.d-eixo,text.d-frente{fill:var(--muted);stroke:none;letter-spacing:.06em}
   .faixa3d-opcoes .btn{min-height:44px;width:auto;padding:4px;justify-content:center;font-size:13px}
   .faixa3d-reg{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted)}
   .faixa3d-reg input{width:100%;height:36px}
-  .faixa3d [hidden]{display:none!important}
-  .leg-fix{top:auto!important;left:80px!important;right:8px!important;bottom:8px!important;font-size:11px}
-  .faixa3d:not([hidden])~.leg-fix{display:none!important}
+  .leg-fix{top:auto;left:80px;right:8px;bottom:8px;max-width:none;font-size:11px}
+  .faixa3d:not([hidden])~.leg-fix{display:none}
 }
 /* Materiais › Particular: formulário em grade que quebra no celular */
 .part-form{display:grid;grid-template-columns:2fr .6fr .6fr 1fr 2fr auto;gap:8px;align-items:end;margin:8px 0 12px}

@@ -11,10 +11,10 @@ function fazerFuracao(ctx) {
   // FUROS DE MONTAGEM (item 85i): nascem das mesmas ligações que dão os parafusos do 3D e das compras (fixacoes.js),
   // uma regra só — antes eram duas e desencontravam (tampo passante, travessa de fixação, topo, móvel fundo)
   const montagem = c.furarLaterais ? calcularFixacoes(pecas).filter(f => f.tipo === 'paraf-40x50') : [];
-  const ordemPapel = id => ({ base:0, divisoria:0, topo:0, travessa:1, 'travessa-fixacao':2 })[pecas.find(q => q.id === id)?.papel] ?? 3;
+  const ordemPeca = id => pecas.findIndex(q => q.id === id);
   const entraPor = (pc, eixo, sentido) => montagem.filter(f => f.dir[eixo] === sentido && Math.abs(f.p[eixo] - (sentido > 0 ? pc.box[2*eixo] : pc.box[2*eixo+1])) < 0.6
     && [0,1,2].every(i => i === eixo || (f.p[i] > pc.box[2*i] - 0.6 && f.p[i] < pc.box[2*i+1] + 0.6)))
-    .map((f, i, l) => ({ f, g:l.findIndex(o => o.dono === f.dono), r:ordemPapel(f.dono) })).sort((a, b) => a.r - b.r || a.g - b.g || b.f.p[2] - a.f.p[2]).map(o => o.f);   // ordem de sempre: peça por peça, de trás para a frente da folha
+    .sort((a, b) => ordemPeca(a.dono) - ordemPeca(b.dono) || b.p[2] - a.p[2]);   // na folha: peça por peça (ordem da lista de peças), da frente para trás
   // FURAÇÃO DAS LATERAIS (montagem, pinos, calços, corrediças)
   if (c.furarLaterais) ['esq','dir'].forEach(lado => {
     const lat = pecas.find(q => q.papel === 'lateral' && q.lado === lado); if (!lat) return;
