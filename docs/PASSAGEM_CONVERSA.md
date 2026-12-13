@@ -4,6 +4,9 @@
 Itens 80 a 84 publicados; o link do Claude está na **versão 79** (artifact 1797102575-3f1c, último commit 0dd31c8). A conversa terminou com dois defeitos da fixação/furação apontados pelo Nathan e **ainda não corrigidos** (ele pediu "não corrija, só responda"): (1) quando a fixação na parede não passa na conta, o app ainda desenha 2 furos na travessa; (2) os parafusos do 3D/compras não batem com os furos das folhas, e não há conferência automática disso.
 
 ## Próximo passo
+**Atualizado 13/12 02:40:** seguir o item 85 do plano-mestre (auditoria de 13/12; inclui os 3 pontos do item 82 reaberto). Script da auditoria guardado em `ferramentas/auditoria-fixacoes.js` (ainda fora do `npm run testar`).
+
+Texto anterior:
 Perguntar ao Nathan, em múltipla escolha, se corrige agora os dois defeitos (item 82 reaberto). Proposta já explicada a ele:
 1. Fixação que não passa na conta: não desenhar furo nenhum na travessa (nota "fixação não resolvida") em vez dos 2 furos de marcador — `fonte/js/nucleo/ferragens/fixacao-parede.js`, trecho `if (!ok) {`.
 2. Fixações (parafusos do 3D e da lista de compras) nascerem dos furos, como já acontece na parede: hoje `nucleo/ferragens/fixacoes.js` (contato entre peças, 50 mm da ponta, a cada ≤ 250 mm) e `nucleo/ferragens/furacao-laterais.js` (furos de montagem) são duas regras separadas. Com o tampo passante a ligação topo-lateral diverge.
