@@ -65,9 +65,12 @@ function fazerFuracao(ctx) {
     pecas.filter(q => q.papel === 'corredica' && q.lado === lado && Math.abs((lado === 'esq' ? q.box[0] : q.box[1]) - xIn) < 0.6).forEach(cr => { const yc = (cr.box[2]+cr.box[3])/2; linhas.push({ x1:X(zCor), y1:Y(yc), x2:X(cr.box[4]), y2:Y(yc), txt:'eixo da corrediça' }); [zCor-37, cr.box[4]+37].forEach(z => furo(z, yc, 3, 10, 'corredica')); });
     lat.des.furos = furos; lat.des.linhas = linhas;
   });
-  if (c.furarLaterais && topoSobre) (entre ? ['base','topo'] : ['topo']).forEach(pp => { const pc = pecas.find(q => q.papel === pp); if (!pc) return;
-    // topo/base passantes: um furo passante em cada parafuso que entra por eles, de cima ou de baixo (laterais, divisórias, beirais, rodapé…)
-    pc.des.furos = [...entraPor(pc, 1, -1), ...entraPor(pc, 1, 1)].map(f => ({ x:f.p[0] - pc.box[0], y:pc.box[5] - f.p[2], d:4, prof:0, tipo:'montagem' })); });
+  // topo e base (passantes ou entre as laterais — item 85h, decisão do Nathan 13/12: furar todas as ligações):
+  // um furo passante em cada parafuso que entra por eles, de cima ou de baixo (laterais, divisórias, travessas, beirais, rodapé…);
+  // furos de minifix/cavilha que já estejam na peça ficam
+  if (c.furarLaterais) ['base','topo'].forEach(pp => { const pc = pecas.find(q => q.papel === pp); if (!pc) return;
+    const novos = [...entraPor(pc, 1, -1), ...entraPor(pc, 1, 1)].map(f => ({ x:f.p[0] - pc.box[0], y:pc.box[5] - f.p[2], d:4, prof:0, tipo:'montagem' }));
+    pc.des.furos = [...(pc.des.furos || []).filter(f => f.tipo !== 'montagem'), ...novos]; });
   // rasgos (canais) para o fundo encaixado
   if (rasgo) pecas.filter(q => ['lateral','base','topo','travessa'].includes(q.papel) && q.box[4] <= zFundo).forEach(q =>
     (q.des.canais = q.des.canais || []).push({ dist:zFundo, larg:tf + 2*c.fundo.folga, prof:c.fundo.prof, face:'interna', txt:'rasgo do fundo' }));

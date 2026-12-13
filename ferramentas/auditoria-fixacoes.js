@@ -41,24 +41,27 @@ const out = await p.evaluate(() => {
     const furos3 = [];
     for (const q of pecas) { const fs = (q.des?.furos||[]).filter(f => f.tipo === 'montagem'); if (!fs.length) continue; const bx=q.box;
       for (const f of fs) {
-        if (q.papel === 'lateral') { const esq = q.lado === 'esq'; furos3.push({ peca:q.id, tipo:f.tipo, p:[esq?bx[0]:bx[1], f.y+bx[2], esq? bx[5]-f.x : f.x+bx[4]], dir:[esq?1:-1,0,0] }); }
-        else if (q.papel === 'topo') furos3.push({ peca:q.id, tipo:f.tipo, p:[bx[0]+f.x, bx[3], bx[5]-f.y], dir:[0,-1,0] });
-        else if (q.papel === 'base') furos3.push({ peca:q.id, tipo:f.tipo, p:[bx[0]+f.x, bx[2], bx[5]-f.y], dir:[0,1,0] });
+        if (q.papel === 'lateral') { const esq = q.lado === 'esq'; furos3.push({ peca:q.id, tipo:f.tipo, p:[esq?bx[0]:bx[1], f.y+bx[2], esq? bx[5]-f.x : f.x+bx[4]], dir:[esq?1:-1,0,0], eixo:0 }); }
+        else if (q.papel === 'topo') furos3.push({ peca:q.id, tipo:f.tipo, p:[bx[0]+f.x, bx[3], bx[5]-f.y], dir:[0,-1,0], eixo:1 });
+        else if (q.papel === 'base') furos3.push({ peca:q.id, tipo:f.tipo, p:[bx[0]+f.x, bx[2], bx[5]-f.y], dir:[0,1,0], eixo:1 });
         else rel.prob.push(`${q.id}: furo de montagem numa peça que a conferência não sabe ler (${q.papel})`);
       } }
     // cada parafuso de montagem: por qual peça entra
     const parafs = fx.filter(f => f.tipo === 'paraf-40x50').map(f => { const ent = caixa.find(q => dentro(f.p.map((v,i)=>v+f.dir[i]*0.5), q.box, 0));
       return { ...f, entra: ent?.id, entraPapel: ent?.papel }; });
-    const perto = (a, f) => [0,1,2].every(i => Math.abs(a.p[i]-f.p[i]) < 3);
+    const perto = (s, h) => s.dir[h.eixo] !== 0 && [0,1,2].every(i => i === h.eixo || Math.abs(s.p[i]-h.p[i]) < 3);   // furo passante: vale dos dois lados
     const furados = new Set(furos3.map(f => f.peca));
     for (const h of furos3) { const sc = parafs.find(s => perto(s, h));
       if (!sc) { // o furo pega alguma peça do outro lado?
-        const alvo = caixa.find(q => q.id !== h.peca && dentro(h.p.map((v,i)=>v+h.dir[i]*25), q.box, 0));
+        const esp = (pc => pc.box[2*h.eixo+1]-pc.box[2*h.eixo])(pecas.find(q=>q.id===h.peca)); const alvo = caixa.find(q => q.id !== h.peca && (dentro(h.p.map((v,i)=>v+h.dir[i]*25), q.box, 0) || dentro(h.p.map((v,i)=>v-h.dir[i]*(25-esp)), q.box, 0)));
         rel.prob.push(`FURO SEM PARAFUSO: ${h.peca} em (${h.p.map(r1).join(', ')}) → ${alvo ? 'pegaria ' + alvo.id : 'NÃO PEGA PEÇA NENHUMA (furo no vazio)'}`); } }
     for (const s of parafs) { if (!s.entra) { rel.prob.push(`PARAFUSO que não entra em peça nenhuma: (${s.p.map(r1).join(', ')}) dono ${s.dono}`); continue; }
       const ehFuravel = ['lateral','topo','base'].includes(s.entraPapel);
-      if (ehFuravel && !furos3.some(h => perto(s, h)))
+      if (ehFuravel && !furos3.some(h => h.peca === s.entra && perto(s, h)))
         rel.prob.push(`PARAFUSO SEM FURO: entra em ${s.entra} → ${s.dono} em (${s.p.map(r1).join(', ')})${furados.has(s.entra) ? '' : ' [peça sem nenhum furo de montagem]'}`); }
+    // a cabeça precisa de lugar: a face por onde o parafuso entra não pode estar coberta por outra peça
+    for (const f of fx.filter(f => /^paraf-(40|35)/.test(f.tipo))) { const fora = f.p.map((v,i)=>v-f.dir[i]*0.5), tampa = caixa.find(q => dentro(fora, q.box, 0));
+      if (tampa) rel.prob.push(`ENTRADA COBERTA: ${f.tipo} → ${f.dono} entra por (${f.p.map(r1).join(', ')}), coberta por ${tampa.id}`); }
     // ponta de todo parafuso precisa ficar dentro da peça dona
     for (const f of fx) { const dono = pecas.find(q => q.id === f.dono); if (!dono?.box) continue;
       const ponta = f.p.map((v,i)=>v+f.dir[i]*(f.comp-1));

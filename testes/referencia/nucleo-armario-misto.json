@@ -284,7 +284,8 @@
    },
    "base": {
     "minifix-tambor": 6,
-    "minifix-canal": 6
+    "minifix-canal": 6,
+    "montagem": 15
    },
    "compra": 15,
    "semFuncao": []
@@ -401,7 +402,7 @@
     6,
     482
    ],
-   "furos": 0
+   "furos": 15
   },
   {
    "id": "topo",
@@ -416,7 +417,7 @@
     6,
     482
    ],
-   "furos": 0
+   "furos": 9
   },
   {
    "id": "rodape-frontal",

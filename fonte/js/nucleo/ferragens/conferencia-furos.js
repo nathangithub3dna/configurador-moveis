@@ -21,8 +21,7 @@ function conferirFurosParafusos(ctx) {
   // furo passante: vale o ponto na face da peça (o parafuso pode entrar por qualquer lado)
   const bate = (f, h) => f.dir[h.eixo] !== 0 && [0,1,2].every(i => i === h.eixo || Math.abs(f.p[i] - h.p[i]) < 1);
   const dentro = (p, bx) => [0,1,2].every(i => p[i] >= bx[2*i] - 0.01 && p[i] <= bx[2*i+1] + 0.01);
-  // peças que a furação fura: laterais sempre; topo e base quando passam por cima/baixo das laterais
-  const furavel = q => q.papel === 'lateral' || (['topo','base'].includes(q.papel) && furadas.includes(q));
+    const furavel = q => ['lateral','topo','base'].includes(q.papel);   // as três são furadas em todas as ligações (85h)
   const semParafuso = furos.filter(h => !h || !parafs.some(f => bate(f, h)));
   const semFuro = parafs.filter(f => { const ent = pecas.find(q => q.lista && q.box && dentro(f.p.map((v, i) => v + f.dir[i] * 0.5), q.box));
     return ent && furavel(ent) && !furos.some(h => h && h.peca === ent && bate(f, h)); });
