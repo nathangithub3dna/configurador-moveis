@@ -4,10 +4,10 @@
   "private": true,
   "description": "Configurador de móveis planejados do Nathan",
   "scripts": {
-    "montar": "node ferramentas/montar.js && node ferramentas/offline.js",
-    "pagina-publicar": "node ferramentas/montar.js && node ferramentas/offline.js && node ferramentas/publicar.js",
-    "testar": "node ferramentas/montar.js && node ferramentas/offline.js && node testes/rodar.js",
-    "atualizar-referencia": "node ferramentas/montar.js && node ferramentas/offline.js && node testes/rodar.js --atualizar"
+    "montar": "node ferramentas/montar.js && node ferramentas/offline.js && node ferramentas/conferir-pagina.js && node ferramentas/conferir-pagina.js configurador-offline.html",
+    "pagina-publicar": "node ferramentas/montar.js && node ferramentas/offline.js && node ferramentas/conferir-pagina.js && node ferramentas/conferir-pagina.js configurador-offline.html && node ferramentas/publicar.js",
+    "testar": "node ferramentas/montar.js && node ferramentas/offline.js && node ferramentas/conferir-pagina.js && node ferramentas/conferir-pagina.js configurador-offline.html && node testes/rodar.js",
+    "atualizar-referencia": "node ferramentas/montar.js && node ferramentas/offline.js && node ferramentas/conferir-pagina.js && node ferramentas/conferir-pagina.js configurador-offline.html && node testes/rodar.js --atualizar"
   },
   "devDependencies": {
     "jspdf": "2.5.1",

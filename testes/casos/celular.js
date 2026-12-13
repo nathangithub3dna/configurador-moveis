@@ -43,5 +43,22 @@ module.exports = { id:'celular', descricao:'Tela do celular: etapas, trilho do 3
   if (!ok) { falhas++; console.log('TELA DO CELULAR (94/95) ERRADO  ' + JSON.stringify({ etapas, topo, t3, mat, paginaErros: erros })); }
   else console.log('TELA DO CELULAR (94/95) OK  ' + JSON.stringify({ topo, t3, mat:mat.linha }));
   await page.close();
+  // 13/12: num celular o endereço principal do 3D (jsdelivr) falhou e o programa não abriu. Com ele bloqueado,
+  // o programa tem que abrir pelo endereço reserva e o diagnóstico tem que anotar a falha.
+  const p2 = await ctx.newPage(); const erros2 = [];
+  p2.on('pageerror', e => erros2.push(e.message));
+  await p2.route('**/*', route => {
+    const u = route.request().url();
+    if (u.startsWith('http://teste/')) return route.fulfill({ body: pagina, contentType: 'text/html' });
+    if (u.includes('cdn.jsdelivr.net')) return route.abort();
+    const m = u.match(/three@0\.160\.0\/(.*)$/);
+    if (m) return route.fulfill({ path: nm('three/' + m[1]), contentType: 'application/javascript' });
+    return route.abort();
+  });
+  await p2.goto('http://teste/');
+  const abriu = await p2.waitForFunction(() => window.__configurador?.estado?.res, null, { timeout: 20000 }).then(() => true, () => false);
+  if (!abriu || erros2.length) { falhas++; console.log('3D PELO ENDEREÇO RESERVA ERRADO  ' + JSON.stringify({ abriu, erros2 })); }
+  else console.log('3D PELO ENDEREÇO RESERVA OK');
+  await p2.close();
   return falhas;
 } };

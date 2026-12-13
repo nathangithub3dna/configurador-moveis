@@ -13,6 +13,7 @@
     if (alvo && alvo !== window && alvo.tagName) anota('Não carregou ' + alvo.tagName.toLowerCase() + ': ' + (alvo.src || alvo.href || alvo.type || '(sem endereço)'));
     else anota((e.message || 'erro') + (e.filename ? ' — ' + e.filename.slice(-60) + ':' + e.lineno : ''));
   }, true);
+  window.__diagAnota = anota;   // o carregamento do 3D anota aqui cada endereço que falhou
   window.addEventListener('unhandledrejection', function (e) { anota('Promessa: ' + (e.reason && (e.reason.message || e.reason) || '?')); });
   function suporte() {
     var gl = false; try { var c = document.createElement('canvas'); gl = !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (x) {}

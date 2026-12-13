@@ -7,6 +7,9 @@
 const fs = require('fs'), path = require('path');
 const raiz = path.join(__dirname, '..'), jsm = path.join(raiz, 'node_modules', 'three', 'examples', 'jsm');
 const URL_THREE = 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+// Reservas (13/12/2026): num celular o jsdelivr falhou e, sem o 3D, o programa inteiro não abria.
+// O programa tenta os endereços em ordem e só desiste se nenhum carregar (o diagnóstico mostra quais falharam).
+const URLS_RESERVA = ['https://unpkg.com/three@0.160.0/build/three.module.js', 'https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.module.min.js'];
 const PARTES = [   // em ordem: quem é usado por outro vem antes
   { arq: 'utils/TextureUtils.js', nome: '__TextureUtils' },
   { arq: 'controls/OrbitControls.js', nome: '__OrbitControls' },
@@ -34,7 +37,13 @@ function bloco({ arq, nome }) {
 
 // texto que entra no lugar de /*@three*/ dentro do <script type="module">
 function threeEmbutido() {
-  return [`import * as THREE from '${URL_THREE}';`, ...PARTES.map(bloco),
+  const carregar = `const THREE = await (async () => {
+  for (const u of ['${URL_THREE}', ${URLS_RESERVA.map(u => `'${u}'`).join(', ')}]) {
+    try { return await import(u); } catch (e) { (window.__diagAnota || console.warn)('3D não carregou de ' + u.slice(0, 60) + ' — tentando o próximo'); }
+  }
+  throw new Error('O 3D (three.js) não carregou de nenhum endereço: sem internet ou endereços bloqueados neste aparelho.');
+})();`;
+  return [carregar, ...PARTES.map(bloco),
     'const { OrbitControls } = __OrbitControls, { CSS2DRenderer, CSS2DObject } = __CSS2DRenderer, { GLTFExporter } = __GLTFExporter, { mergeGeometries } = __BufferGeometryUtils;'].join('\n');
 }
-module.exports = { threeEmbutido, URL_THREE };
+module.exports = { threeEmbutido, URL_THREE, URLS_RESERVA };

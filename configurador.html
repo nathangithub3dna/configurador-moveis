@@ -677,6 +677,7 @@ body{padding-left:calc(var(--trilho) + 28px)}
     if (alvo && alvo !== window && alvo.tagName) anota('Não carregou ' + alvo.tagName.toLowerCase() + ': ' + (alvo.src || alvo.href || alvo.type || '(sem endereço)'));
     else anota((e.message || 'erro') + (e.filename ? ' — ' + e.filename.slice(-60) + ':' + e.lineno : ''));
   }, true);
+  window.__diagAnota = anota;   // o carregamento do 3D anota aqui cada endereço que falhou
   window.addEventListener('unhandledrejection', function (e) { anota('Promessa: ' + (e.reason && (e.reason.message || e.reason) || '?')); });
   function suporte() {
     var gl = false; try { var c = document.createElement('canvas'); gl = !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (x) {}
@@ -1406,7 +1407,12 @@ body{padding-left:calc(var(--trilho) + 28px)}
 <script type="module">
 /* 3D: three.js principal por endereço completo + controle da câmera, rótulos, exportar GLB e juntar formas embutidos
    (ferramentas/three-embutido.js). Sem importmap: o app do Claude no celular rejeita importmap. */
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+const THREE = await (async () => {
+  for (const u of ['https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js', 'https://unpkg.com/three@0.160.0/build/three.module.js', 'https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.module.min.js']) {
+    try { return await import(u); } catch (e) { (window.__diagAnota || console.warn)('3D não carregou de ' + u.slice(0, 60) + ' — tentando o próximo'); }
+  }
+  throw new Error('O 3D (three.js) não carregou de nenhum endereço: sem internet ou endereços bloqueados neste aparelho.');
+})();
 // --- three/examples/jsm/utils/TextureUtils.js (embutido) ---
 const __TextureUtils = (() => {
 const { PlaneGeometry, ShaderMaterial, Uniform, Mesh, PerspectiveCamera, Scene, WebGLRenderer, CanvasTexture, SRGBColorSpace } = THREE;
