@@ -1,4 +1,4 @@
-# Estrutura atual — 11/11/2026
+# Estrutura atual — 11/11/2026 (acréscimos de 13/12/2026 no fim desta parte)
 
 O configurador é montado a partir de fonte/pagina.html, templates em fonte/telas, estilos em fonte/estilos e lógica em fonte/js. Os arquivos configurador.html e configurador-offline.html são gerados; nunca editar à mão.
 
@@ -9,6 +9,16 @@ O configurador é montado a partir de fonte/pagina.html, templates em fonte/tela
 - dados/ guarda materiais, puxadores, biblioteca e métodos. As saídas continuam consumindo a lista única de peças com papéis explícitos.
 - testes/casos separa dez áreas. npm run testar é obrigatório antes de commit; filtros são apenas conferências parciais. Referências não podem ser atualizadas sem autorização de Nathan.
 - Não publicar; Nathan publica pelo Claude. O arquivo offline é gerado localmente com as bibliotecas embutidas.
+
+Acréscimos de 13/12/2026 (itens 85–103 do plano mestre):
+- nucleo/ferragens: furacao-laterais.js (furos de montagem nascem das ligações de calcularFixacoes — uma regra só para folhas e 3D/compras), conferencia-furos.js (erro "Furação diverge das fixações"), fixacao-parede.js (móvel suspenso pela carga), mao-francesa.js (mão-francesa metálica do móvel suspenso).
+- nucleo/modulo-livre.js: altura de instalação do móvel suspenso (dims.elev; o 3D sobe o móvel, as peças ficam nas medidas do móvel).
+- tela/3d: pecas-reais.js (perfil G, corrediça, trilho de correr pela seção real; parafusos, cavilhas, pinos e buchas torneados com cor de material); cena.js (chapas na cor do material em qualquer tema; modo renderizado com sombras).
+- tela/paineis: barra-abas.js (ferramentas do 3D numa regra só: data-ferramenta, data-ajuste, data-corte), trilho-3d.js (trilho do celular, só abre faixas), materiais.js (página Materiais e itens particulares), folha-movel.js (celular em tela cheia: barra "Editar o móvel").
+- Etapas da tela: Montar, Conferência (antigo Corte), Materiais (antigos Plano e Desenhos, com abas), Compras.
+- ferramentas/conferir-pagina.js roda no montar (HTML/CSS: ids repetidos, chaves, !important, font-size:0, endereços de bibliotecas, 3D com endereço reserva); ferramentas/auditoria-fixacoes.js audita 17 móveis (furos × parafusos, sobreposição, entrada coberta).
+- three.js carrega de três endereços em sequência (ferramentas/three-embutido.js); o offline continua com tudo embutido.
+- Testes novos: furacao, celular, suspenso. Regras de trabalho do Claude: docs/conhecimento-tecnico.md.
 
 A especificação abaixo é histórica; os caminhos atuais acima prevalecem. A skill externa do Claude ainda precisa ser localizada para atualização.
 

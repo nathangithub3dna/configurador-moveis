@@ -208,3 +208,20 @@ Regras: npm run testar igual em todos os casos a cada passo; nenhuma referência
 Não tocar: Visualizador Granfinale; formato do pecas.json/GLB do Blender; capabilities do artifact.
 Aceite: app igual ao v62 para o Nathan; arquivo publicado do mesmo tamanho ±10%; o teste rápido por área
 funciona; arquitetura.md e CLAUDE.md descrevem a estrutura nova.
+
+## Itens 85 a 104 (13/12/2026) — onde moram
+| Item | Onde |
+|---|---|
+| 85 furos = parafusos | nucleo/ferragens/furacao-laterais.js, fixacoes.js, conferencia-furos.js; teste furacao; ferramentas/auditoria-fixacoes.js |
+| 86–92 Bloco 0 | docs/conhecimento-tecnico.md (seções 2 e 3); a tabela de junções (86) substitui o contato em fixacoes.js |
+| 94 trilho do 3D | tela/paineis/trilho-3d.js + barra-abas.js; estilos layout.css/componentes.css |
+| 95 Conferência e Materiais | fonte/pagina.html (seções data-secao="materiais"), tela/paineis/materiais.js; Particular em saidas.js (listaDeCompras) |
+| 96, 102 topo e tela cheia no celular | estilos/topo.css, tela/paineis/folha-movel.js |
+| 97 sem gambiarra, 3D com reserva | ferramentas/conferir-pagina.js, ferramentas/three-embutido.js |
+| 98 altura e mão-francesa | nucleo/ferragens/mao-francesa.js, nucleo/modulo-livre.js (dims.elev), dados/fixacao-parede.json; teste suspenso |
+| 99 acabamentos | dados/materiais.json (acabamento), regras.js (acabamentosOferecidos) |
+| 100 renderizado | tela/3d/cena.js (aplicarRender) |
+| 101 ferragens reais | tela/3d/pecas-reais.js |
+| 103 cor do material | tela/3d/cena.js (matDoMaterial) |
+| 104 lado da cava do perfil G | tela/3d/pecas-reais.js (geoPerfilG) — esperando o Nathan |
+
