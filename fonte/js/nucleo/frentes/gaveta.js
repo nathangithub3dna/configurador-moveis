@@ -18,9 +18,11 @@ function fazerGavetaExterna(ctx, g) {
   const frente = add({ id:`gaveta-${k}-frente`, nome:`Frente da gaveta ${k}`, nomeLista:'Frente da gaveta', cat:'frente', a:wf, b:fy1-fy0, fita:[2,2], box:[fx0,fx1,fy0,fy1,zF0,zF1], mov,
     des:{ w:wf, h:fy1-fy0, fita:['t','b','l','r'], vista:'Vista pela face interna', furos: perfil || toque ? [] : [-1,1].map(sn => ({ x:wf/2+sn*px.furacao/2, y:ym-fy0, d:5, prof:0, tipo:'puxador' })) } });
   if (!Lc) { E.push('Não cabe corrediça na profundidade da caixa.'); return; }
-  const hb = Math.floor((h - R.folgaAltGaveta)/10)*10;
-  if (hb < 60) { E.push(`Gaveta ${k}: caixa com ${hb} mm (mínimo 60).`); return; }
   const yb = g.iy0 + R.folgaPisoGaveta;
+  // perfil G: o U desce 'encaixe' mm atrás da frente; a caixa da gaveta fica 2 mm abaixo dele (senão o perfil entra nela — item 92)
+  const encP = perfil ? px.larg - px.reducao : 0;
+  const hb = Math.min(Math.floor((h - R.folgaAltGaveta)/10)*10, perfil ? Math.floor((fy1 - encP - 2 - yb)/10)*10 : Infinity);
+  if (hb < 60) { E.push(`Gaveta ${k}: caixa com ${hb} mm (mínimo 60).`); return; }
   const Wg = (g.ix1 - g.ix0) - 2*R.corredica, xg0 = g.ix0 + R.corredica, xg1 = xg0 + Wg, zg0 = zFr - Lc, wInt = Wg - 2*t;
   const desLat = { w:Lc, h:hb, fita:['t'], vista:'Vista de lado', linhas:[{ x1:0, y1:hb/2, x2:Lc, y2:hb/2, txt:'eixo da corrediça' }] };
   const yPx = ym - yb, furosInt = (!perfil && !toque && yPx > 10 && yPx < hb-10) ? [-1,1].map(sn => ({ x:wInt/2+sn*px.furacao/2, y:yPx, d:5, prof:0, tipo:'puxador' })) : [];

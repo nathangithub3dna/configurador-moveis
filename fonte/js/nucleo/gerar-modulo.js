@@ -91,6 +91,7 @@ function gerarModuloV3(m, contrato = {}) {
   fazerFuracao(ctx);                // nucleo/ferragens/furacao-laterais.js
 
   conferirFurosParafusos(ctx);      // nucleo/ferragens/conferencia-furos.js (item 85j): furo sem parafuso / parafuso sem furo vira erro
+  conferirPecas(ctx);               // nucleo/ferragens/conferencia-pecas.js (item 92): peças que se atravessam, perfil dentro de peça, furos ruins
 
   if (contrato.finalizar === false) return { pecas, erros:E, avisos:A, vaos:regioes };
 

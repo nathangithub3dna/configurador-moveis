@@ -1,4 +1,4 @@
-const areas = ['referencia', 'nucleo', 'editor', 'ambiente', 'livres', 'livres-tela', 'ajustes', 'offline', 'reabrir', 'formato', 'interface', 'materiais', 'tampo', 'drive', 'fixacao', 'documentos', 'furacao', 'celular', 'suspenso'];
+const areas = ['referencia', 'nucleo', 'editor', 'ambiente', 'livres', 'livres-tela', 'ajustes', 'offline', 'reabrir', 'formato', 'interface', 'materiais', 'tampo', 'drive', 'fixacao', 'documentos', 'furacao', 'celular', 'suspenso', 'conferencias'];
 function selecionar(args) {
   const atualizar = args.includes('--atualizar');
   const listar = args.includes('--listar') || args.includes('--ajuda');

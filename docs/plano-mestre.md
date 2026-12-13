@@ -23,7 +23,7 @@ Custo: P pequeno · M médio · G grande · GG muito grande. ★ = destrava trab
 - **88** Face visível: cada face marcada como aparente, parede, outro módulo ou interna; a junção segue a face (sem cabeça de parafuso em face aparente). Absorve o **39** (tapa-furo na compra). M
 - **89** Junção padrão: decidir com a loja entre parafuso 4 × 50 no topo do MDF (hoje), confirmat ou minifix + cavilha. Absorve a parte de junção do **31**. P–M
 - **90** Caminho da carga: no móvel suspenso, conferir também os parafusos da travessa de fixação nas laterais (hoje fora da conta do item 82); flecha de prateleira e de tampo pelo vão e pela carga; outras paredes (bloco furado, concreto, drywall); peso da pedra no gabinete do formulário. M–G
-- **92** Conferências automáticas que viram erro e caso de teste: peças que se atravessam, peça encostada sem ligação, compras × 3D, furo × ferragem, furo perto demais da borda ou cruzando outro (absorve o **91**). M
+- **92** (resto) Conferências que faltam: peça encostada sem ligação; recorte da divisória interna também no 3D. M
 
 ### Bloco 1 — Guarda-roupa
 - **30** ★ Corrediça oculta e gaveta metálica tipo Tandembox. M
@@ -136,6 +136,7 @@ Custo: P pequeno · M médio · G grande · GG muito grande. ★ = destrava trab
 ## Feito (desde a aprovação do plano)
 | Item | O quê | Quando |
 |---|---|---|
+| 92 | Conferência automática no núcleo (`nucleo/ferragens/conferencia-pecas.js`), vira ERRO: peças que se atravessam, perfil puxador dentro do MDF, furo fora da peça, encostado na borda ou cruzando outro. Teste novo `conferencias` (20 móveis, com e sem perfil G, e um defeito de propósito). Defeitos que ela achou e foram corrigidos: caixa da gaveta entrando no perfil G (tampo passante e frente embutida); base com dois parafusos no mesmo ponto (rodapé embaixo e divisória em cima: o segundo anda 30 mm); divisória interna atravessando a travessa de fixação (ganhou recorte na folha); furo do puxador acima da porta nos balcões do ambiente com puxador de 320. Não roda em móvel que já tem erro de medida | 13/12 |
 | 104c | Frente com perfil G fecha afastada da caixa pela parede de trás do perfil (≈1,25 mm), com a gaveta junto: o perfil não entra mais nas laterais nem no topo. Regra única paredePerfil (regras.js) usada pelo núcleo e pelo 3D; conferido por sobreposição de peças | 13/12 |
 | 104b | Perfil G abraça a borda da porta por fora (encaixe em U, nada entra no MDF); largura externa 20,5 pelo Rometal RM-086. Encaixe de 10 mm e desconto de 20 mm continuam [Suposição]: nenhum fabricante publica | 13/12 |
 | 104 | Perfil G com a cava para a frente, como a peça real (o dedo entra de frente e puxa pela aba de cima; funciona com tampo logo acima). Seção [Suposição] sem ficha | 13/12 |

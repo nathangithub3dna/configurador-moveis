@@ -28,7 +28,13 @@ function calcularFixacoes(pecas) {
         const q = o.find(i => i !== fB), meio = (ov[fB][0] + ov[fB][1]) / 2;
         if (A.cat === 'fundo') { for (const v of linha(ov[q][0], ov[q][1], 40, 150)) add('paraf-35x14', pt(xEntrada, { [q]:v, [fB]:meio }), dir, 14, 3.5, B.id); }
         else if (bordaBeiral && ehBeiral(A)) { for (const v of linha(ov[q][0], ov[q][1], 50, 300)) add('cavilha-8x30', pt(xContato - lado*15, { [q]:v, [fB]:meio }), dir, 30, 8, B.id); }
-        else if (!(A.papel === 'lateral' && B.juncaoLateral)) for (const v of linha(ov[q][0], ov[q][1], 50, 250)) add('paraf-40x50', pt(xEntrada, { [q]:v, [fB]:meio }), dir, 50, 4, B.id);   // minifix/cavilha: sem parafuso (85a)
+        else if (!(A.papel === 'lateral' && B.juncaoLateral)) for (const v0 of linha(ov[q][0], ov[q][1], 50, 250)) {   // minifix/cavilha: sem parafuso (85a)
+          // dois parafusos atravessando a mesma peça no mesmo ponto (ex.: base furada para a divisória em cima e para o rodapé embaixo)
+          // se cruzariam dentro dela: o segundo anda 30 mm para dentro da sua linha (item 92)
+          const ocupado = v => F.some(f => f.atravessa === A.id && Math.abs(f.p[q] - v) < 10 && Math.abs(f.p[fB] - meio) < 10);
+          let v = v0; if (ocupado(v)) { const p2 = v0 + (v0 < (ov[q][0] + ov[q][1]) / 2 ? 30 : -30); if (p2 > ov[q][0] + 10 && p2 < ov[q][1] - 10 && !ocupado(p2)) v = p2; }
+          add('paraf-40x50', pt(xEntrada, { [q]:v, [fB]:meio }), dir, 50, 4, B.id); F[F.length - 1].atravessa = A.id;
+        }
       } else if (fA === ax && fB === ax) {
         // face com face: frente da gaveta (pela frente interna) e espaçador das corrediças
         const [i, j] = o;

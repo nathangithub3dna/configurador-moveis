@@ -8,6 +8,7 @@ Durante uma alteração, use por exemplo:
 - `npm run testar -- gabinete`: referências dos gabinetes.
 - `npm run testar -- armario`: referências dos armários.
 - `npm run testar -- ambiente offline`: ambiente e arquivo sem internet.
+- `npm run testar -- conferencias`: peças que se atravessam, perfil dentro do MDF e furos ruins em 20 móveis (item 92).
 - `npm run testar -- --listar`: áreas disponíveis.
 
 Filtros terminam com uma mensagem de conferência parcial. Nome desconhecido falha; não é interpretado como uma área sem casos. Guarda-roupa ainda não tem um grupo próprio. Os dez formulários existentes ficam em referencia, com filtros gabinete/armario.

@@ -13,6 +13,16 @@ function fazerComplementos(ctx) {
     cols.forEach(([x0, x1], i) => { const w = x1 - x0;
       add({ id:`travessa-fixacao-${i+1}`, nome:`Travessa de fixação ${i+1}`, nomeLista:'Travessa de fixação', cat:'caixa', a:w, b:80, box:[x0,x1,H-t-80,H-t,zf,zf+t], des:{ w, h:80, vista:'Vista de frente', furos:[50, w-50].map(x => ({ x, y:40, d:6, prof:0, tipo:'parede' })) } }); });
   }
+  // divisória interna (atrás da porta) que vai até o alto passa onde está a travessa de fixação: ganha um recorte
+  // no canto de trás, de cima, do tamanho da travessa (as duas não podem se atravessar — item 92)
+  for (const tr of pecas.filter(q => q.papel === 'travessa-fixacao')) for (const dv of pecas.filter(q => /^divisoria-int-/.test(q.id))) {
+    const a = tr.box, b = dv.box, ov = [0,1,2].map(i => Math.min(a[2*i+1], b[2*i+1]) - Math.max(a[2*i], b[2*i]));
+    if (!ov.every(v => v > 0.5)) continue;
+    const rz = Math.min(a[5], b[5]) - b[4], ry = b[3] - Math.max(a[2], b[2]);   // fundo do recorte (da trás) e altura (de cima)
+    (dv.des.recortes = dv.des.recortes || []).push({ x:dv.des.w - rz, w:rz, h:ry });
+    (dv.recortes3d = dv.recortes3d || []).push([b[0], b[1], b[3] - ry, b[3], b[4], b[4] + rz]);
+    dv.obs = [dv.obs, `Recorte ${fmt(rz)} × ${fmt(ry)} no canto de trás, em cima, para a travessa de fixação.`].filter(Boolean).join(' ');
+  }
 
   // VENTILAÇÃO (rasgos na lateral externa ao lado do botijão)
   for (const v of ventilacao) {

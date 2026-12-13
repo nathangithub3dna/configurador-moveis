@@ -20,7 +20,9 @@ function fazerPorta(ctx, g, lado, x0, x1, pivX, puxador, borda = 'auto') {
   const xp = bordaPerfil === 'dir' ? x1 + red/2 : bordaPerfil === 'esq' ? x0 - red/2 : lado === 'esq' ? x1 - 35 : x0 + 35;
   // altura do puxador: número (mm), 'topo-120' (balcão do ambiente) ou a escolha do vão — em cima / no meio / embaixo (centro a 120 mm da borda, sem sair da porta)
   const alvo = { cima:y1 - 120, meio:(y0 + y1)/2, baixo:y0 + 120 }[px.altura] ?? px.altura;
-  const ypc = px.altura === 'topo-120' ? (hp > 320 ? y1 - 120 : (y0 + y1)/2) : Math.min(Math.max(alvo, y0 + px.comp/2 + 20), y1 - px.comp/2 - 20);
+  // nunca sai da porta: centro limitado para o puxador inteiro ficar 20 mm dentro das bordas (o 'topo-120' com puxador de 320 furava acima da porta — item 92)
+  const cabe = v => Math.min(Math.max(v, y0 + px.comp/2 + 20), y1 - px.comp/2 - 20);
+  const ypc = px.altura === 'topo-120' ? cabe(hp > 320 ? y1 - 120 : (y0 + y1)/2) : cabe(alvo);
   const naBorda = lado === 'esq' ? g.b.esq === 'externa' : g.b.dir === 'externa';
   const temParede = naBorda && (lado === 'esq' ? !!c.paredeEsq : !!c.paredeDir), eW = naBorda ? (lado === 'esq' ? eE : eD) : 0;
   const lim = limiteAbertura({ temParede, eW, u0:R.borda, u1:R.borda+dw, uPx:Math.abs(xp-pivX), proj, t, P });
