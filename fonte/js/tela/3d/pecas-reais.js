@@ -12,16 +12,18 @@ function extrudarSecao(pontos, comp, U, V, origem) {
 }
 const arco = (cu, cv, r, a0, a1, n = 5) => Array.from({ length:n + 1 }, (_, i) => { const a = a0 + (a1 - a0) * i / n; return [cu + r * Math.cos(a), cv + r * Math.sin(a)]; });
 
-// PERFIL G (alumínio): encaixe na borda da porta + face da frente + aba de cima voltada para trás (a cava)
+// PERFIL G (alumínio): U que abraça a borda da porta por fora + face da frente com a cava + aba de cima
 function geoPerfilG(pc) {
   const [x0, x1, y0, y1, z0, z1] = pc.box, sd = pc.forma.saida || (pc.forma.embaixo ? 'baixo' : 'cima');
   const ref = Object.values(PUXADORES).find(p => p.ref === pc.ref), enc = ref ? ref.larg - ref.reducao : 10;   // quanto a porta entra no perfil
-  // Seção como a peça real: encaixe na borda da porta; a cava fica na FRENTE (o dedo entra de frente, por baixo da aba de cima, e puxa).
-  // Funciona com tampo logo acima da gaveta. Medidas da seção [Suposição: sem ficha do fabricante].
-  const d = z1 - z0, alt = (sd === 'esq' || sd === 'dir' ? x1 - x0 : y1 - y0) + enc, e = 1.5, r = 2;
+  // Seção como a peça real: o perfil ABRAÇA a borda da porta por fora (encaixe em U, as paredes ficam fora da espessura do MDF,
+  // nada entra na madeira); a cava fica na FRENTE: o dedo entra de frente, por baixo da aba de cima, e puxa (funciona com tampo logo acima).
+  // Largura externa do dado (Rometal RM-086: 20,5 para MDF 18); fundo da cava e aba [Suposição: sem ficha do fabricante].
+  const d = z1 - z0, alt = (sd === 'esq' || sd === 'dir' ? x1 - x0 : y1 - y0) + enc, r = 2;
+  const e = Math.max(0.8, ((ref?.largExterna ?? d + 2.5) - d) / 2), f = d + e;   // parede do U e face da frente (s = 0 é a face de trás da porta)
   const cava = Math.min(12, d - 5), soleira = enc + 3, aba = 4;   // fundo da cava, altura da soleira, aba de cima que o dedo puxa
-  const pts = [[0, 0], [e, 0], [e, enc], [d - e, enc], [d - e, 0], [d, 0], [d, soleira], [d - cava, soleira],
-    [d - cava, alt - e], [d - 3, alt - e], [d - 3, alt - e - aba], [d, alt - e - aba], [d, alt - r], ...arco(d - r, alt - r, r, 0, Math.PI / 2), [0, alt]];
+  const pts = [[-e, 0], [0, 0], [0, enc], [d, enc], [d, 0], [f, 0], [f, soleira], [f - cava, soleira],
+    [f - cava, alt - e], [f - 3, alt - e], [f - 3, alt - e - aba], [f, alt - e - aba], [f, alt - r], ...arco(f - r, alt - r, r, 0, Math.PI / 2), [-e, alt]];
   const U = new THREE.Vector3(0, 0, 1);
   if (sd === 'cima')  return extrudarSecao(pts, x1 - x0, U, new THREE.Vector3(0, 1, 0), [x1, y0 - enc, z0]);
   if (sd === 'baixo') return extrudarSecao(pts, x1 - x0, U, new THREE.Vector3(0, -1, 0), [x0, y1 + enc, z0]);

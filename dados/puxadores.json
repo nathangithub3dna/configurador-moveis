@@ -60,7 +60,8 @@
     "larg": 30,
     "proj": 0,
     "reducao": 20,
+    "largExterna": 20.5,
     "cor": "#c3c7ca",
-    "conf": "encaixe de 10 mm na borda da porta (a porta fica 20 mm mais curta) — medida suposta, conferir na peça"
+    "conf": "o perfil abraça a borda da porta por fora (encaixe em U, sem usinar a porta); largura externa 20,5 para MDF 18 conforme o Rometal RM-086 (o DMA não publica); encaixe de 10 mm na borda (a porta fica 20 mm mais curta) — medida suposta, conferir na peça"
   }
 }
