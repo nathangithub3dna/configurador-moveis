@@ -241,6 +241,30 @@ text.d-eixo,text.d-frente{fill:var(--muted);stroke:none;letter-spacing:.06em}
 .mat-abas{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:12px;padding:10px}
 @media (max-width:600px){.mat-abas{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .mat-abas button{width:auto;min-width:0;min-height:44px;margin:0;padding:6px 8px;border:0;cursor:pointer;font:inherit;font-weight:600;font-size:13px;line-height:1.2}
+/* Trilho do 3D (item 94, opção B): só no celular; no computador continua a barra de cima */
+.trilho3d,.faixa3d{display:none}
+@media (max-width:900px){
+  .vista>.barra{display:none}
+  .trilho3d{display:flex;flex-direction:column;gap:8px;position:absolute;z-index:4;left:8px;top:52px}
+  .trilho3d button{width:64px;min-height:58px;padding:6px 2px;border:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font:inherit;font-size:11px;font-weight:700;line-height:1.1;cursor:pointer}
+  .trilho3d svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .palco.com-esquema .trilho3d,.palco.com-esquema .faixa3d{display:none!important}
+  .faixa3d:not([hidden]){display:flex;flex-direction:column;gap:8px;position:absolute;z-index:5;left:8px;right:8px;bottom:8px;padding:10px 12px}
+  .faixa3d-cab{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px}
+  .faixa3d-cab .btn{min-height:40px}
+  .faixa3d-opcoes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+  .faixa3d-opcoes.duas{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .faixa3d-opcoes .btn{min-height:44px;width:auto;padding:4px;justify-content:center;font-size:13px}
+  .faixa3d-reg{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted)}
+  .faixa3d-reg input{width:100%;height:36px}
+  .faixa3d [hidden]{display:none!important}
+  .leg-fix{top:auto!important;left:80px!important;right:8px!important;bottom:8px!important;font-size:11px}
+  .faixa3d:not([hidden])~.leg-fix{display:none!important}
+}
+/* Materiais › Particular: formulário em grade que quebra no celular */
+.part-form{display:grid;grid-template-columns:2fr .6fr .6fr 1fr 2fr auto;gap:8px;align-items:end;margin:8px 0 12px}
+@media (max-width:900px){.part-form{grid-template-columns:repeat(3,minmax(0,1fr))}.part-form .part-nome,.part-form .part-obs{grid-column:1 / -1}.part-form .btn{grid-column:1 / -1;min-height:44px}}
+.part-form input[type="text"]{text-align:left}
 /* COMPONENTES — o formato de painéis, botões e campos (neomorfismo).
    As cores e sombras vêm de tema.css; aqui só se diz quem usa qual. */
 .lado,.vista,.cartao{border:0;border-radius:var(--raio);box-shadow:var(--sombra-fora)}
@@ -322,6 +346,10 @@ text.d-eixo,text.d-frente{fill:var(--muted);stroke:none;letter-spacing:.06em}
 /* Materiais (13/12): aba escolhida afundada, como as outras abas */
 .mat-abas button{background:var(--surface);color:var(--fg);border-radius:var(--raio-p);box-shadow:var(--sombra-fora-p)}
 .mat-abas button[aria-selected="true"]{color:var(--accent);box-shadow:var(--sombra-dentro)}
+/* Trilho do 3D (item 94): relevo como os outros botões; aceso = afundado na cor de destaque */
+.trilho3d button{background:var(--surface);color:var(--fg);border-radius:14px;box-shadow:var(--sombra-fora-p)}
+.trilho3d button[aria-pressed="true"],.faixa3d .btn[aria-pressed="true"]{color:var(--accent);box-shadow:var(--sombra-dentro)}
+.faixa3d{background:var(--surface);border-radius:var(--raio);box-shadow:var(--sombra-fora)}
 /* EDITOR DO MÓVEL LIVRE (5a) e ESQUEMA DE FRENTE — aparência.
    Estrutura em pagina.html (modelos tplEditor, tplEspaco, tplOpcao); lógica em js/editor-modulo.js. */
 .ed-bloco{display:flex;flex-direction:column;gap:8px}
@@ -612,6 +640,28 @@ body{padding-left:calc(var(--trilho) + 28px)}
   .et-longo{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}   /* continua para leitor de tela */
   .et-curto{display:inline}
   .toast{bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+
+  /* TOPO COM CARA DE APP (pedido do Nathan 13/12: "hoje parece um texto de Word"):
+     linha 1 = barra do app (nome do projeto como título + botões só de ícone); linha 2 = etiquetas pequenas (tipo, nuvem, situação) */
+  .topo-linha{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px 6px}
+  .topo-projeto{display:contents}
+  #nomeProjeto{grid-column:1;grid-row:1;height:44px;padding:0 4px;background:transparent;box-shadow:none;border:0;font-size:19px;font-weight:800;letter-spacing:-.01em;text-overflow:ellipsis}
+  #nomeProjeto:focus{box-shadow:var(--sombra-dentro);padding:0 10px}
+  .topo .acoes{grid-column:2;grid-row:1;width:auto;gap:4px;flex-wrap:nowrap}
+  .topo .acoes .btn,.topo .acoes summary.btn,#btnDriveSalvar,#menuArquivo>summary,#menuExportar>summary{width:42px;height:42px;min-width:0;padding:0;justify-content:center;flex:none}
+  #btnDriveSalvar{font-size:0;gap:0}
+  #btnDriveSalvar::before,#menuArquivo>summary::before{--ic-tam:21px}
+  #btnDriveSalvar[hidden]+#menuArquivo{flex:none}
+  #btnDriveSalvar[hidden]+#menuArquivo>summary{width:42px}
+  #btnParaLivre{grid-column:1 / -1;grid-row:4}
+  .tipo-caixa{grid-column:1 / -1;grid-row:2;justify-self:start;--ic-tam:15px;height:34px;padding:0 0 0 10px;gap:4px;border-radius:999px;font-size:13px;max-width:100%}
+  .tipo-caixa #tipoMovel.sel-tipo{font-size:13px;font-weight:700;padding:0 6px 0 0}
+  .topo-estado{grid-column:1 / -1;grid-row:3;flex-wrap:wrap;gap:6px;justify-content:flex-start}
+  .topo-estado .status,.topo-estado .sit-rotulo,.topo-estado .btn.nao-salvo{white-space:nowrap}
+  .topo-estado .status,.estado-nuvem,.sit-rotulo,.btn.nao-salvo{--ic-tam:14px;font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;box-shadow:var(--sombra-dentro);height:auto;min-height:0;line-height:1.2}
+  .btn.nao-salvo{box-shadow:none}
+  .situacao{gap:6px}
+  .situacao .btn{height:34px;font-size:12px;padding:0 10px}
 }
 </style>
 <script>/* =====================================================================
@@ -681,9 +731,9 @@ body{padding-left:calc(var(--trilho) + 28px)}
     </div>
     <div class="acoes" role="group" aria-label="Arquivo">
       <button class="btn ic ic-desfazer so-icone" id="btnDesfazer" type="button" disabled title="Nada para desfazer" aria-label="Desfazer"></button>
-      <button class="btn prim ic ic-drive-salvar" id="btnDriveSalvar" type="button" hidden>Salvar no Drive</button>
+      <button class="btn prim ic ic-drive-salvar" id="btnDriveSalvar" type="button" hidden aria-label="Salvar no Drive" title="Salvar no Drive">Salvar no Drive</button>
       <details class="menu-exportar menu-topo" id="menuArquivo">
-        <summary class="btn ic ic-projetos">Arquivo <span class="seta" aria-hidden="true">▾</span></summary>
+        <summary class="btn ic ic-projetos" aria-label="Arquivo" title="Arquivo"><span class="so-pc">Arquivo</span> <span class="seta so-pc" aria-hidden="true">▾</span></summary>
         <div class="menu-painel menu-lista" role="group" aria-label="Arquivo">
           <button class="btn ic ic-projetos" id="btnNuvem" type="button" hidden title="Projetos guardados no programa: os mesmos no computador e no celular">Meus projetos</button>
           <button class="btn ic ic-drive-abrir" id="btnDriveAbrir" type="button" hidden>Abrir do Drive</button>
@@ -771,6 +821,38 @@ body{padding-left:calc(var(--trilho) + 28px)}
           <button class="btn" id="cuboOrto" type="button" aria-pressed="false" title="Ortogonal: sem perspectiva (linhas paralelas)">Orto</button>
         </div>
       </div>
+      <!-- TRILHO DO 3D NO CELULAR (item 94, opção B escolhida pelo Nathan 13/12): cinco botões com nome à esquerda do 3D;
+           Explodir, Cortar e Mostrar abrem a faixa embaixo. Os botões só acionam os controles da barra (que some no celular). js/tela/paineis/trilho-3d.js -->
+      <nav class="trilho3d" id="trilho3d" aria-label="Ferramentas do 3D">
+        <button type="button" data-t3="bFix" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v13M8 7h8M9 16l3 5 3-5"/></svg>Fixações</button>
+        <button type="button" data-t3="bCotas" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M3 8v8M21 8v8M7 12l-3-2v4zM17 12l3-2v4z"/></svg>Cotas</button>
+        <button type="button" data-faixa-abre="explodir" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="8" height="8" rx="1"/><path d="M4 4l3 3M20 4l-3 3M4 20l3-3M20 20l-3-3"/></svg>Explodir</button>
+        <button type="button" data-faixa-abre="cortar" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="M12 2v20" stroke-dasharray="3 2"/></svg>Cortar</button>
+        <button type="button" data-faixa-abre="mostrar" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Mostrar</button>
+      </nav>
+      <div class="faixa3d" id="faixa3d" hidden>
+        <div class="faixa3d-cab"><b data-texto="titulo"></b><button type="button" class="btn" id="faixa3dFechar">Pronto</button></div>
+        <div data-faixa="explodir" hidden>
+          <label class="faixa3d-reg">Afastar as peças<input type="range" id="t3Explodir" min="0" max="100" value="0"></label>
+        </div>
+        <div data-faixa="cortar" hidden>
+          <div class="faixa3d-opcoes">
+            <button type="button" class="btn" data-corte="nenhum">Nada</button>
+            <button type="button" class="btn" data-corte="x">Largura</button>
+            <button type="button" class="btn" data-corte="y">Altura</button>
+            <button type="button" class="btn" data-corte="z">Fundo</button>
+          </div>
+          <label class="faixa3d-reg">Posição do corte<input type="range" id="t3Corte" min="0" max="100" value="50"></label>
+        </div>
+        <div data-faixa="mostrar" hidden>
+          <div class="faixa3d-opcoes duas">
+            <button type="button" class="btn" data-t3="bTampo">Tampo</button>
+            <button type="button" class="btn" data-t3="bFundo">Fundo</button>
+            <button type="button" class="btn" data-t3="bParedes">Paredes</button>
+            <button type="button" class="btn" data-t3="bEsgoto">Faixa do esgoto</button>
+          </div>
+        </div>
+      </div>
       <div class="leg-fix" id="legFix" hidden>
         <span><i style="background:#e8772e"></i>Parafuso 4,0 × 50</span><span><i style="background:#c94f8a"></i>3,5 × 14 (fundo)</span>
         <span><i style="background:#8e5bd0"></i>3,5 × 25 (frente gaveta)</span><span><i style="background:#d9a21b"></i>4,0 × 30 (espaçador)</span>
@@ -847,6 +929,7 @@ body{padding-left:calc(var(--trilho) + 28px)}
   <button type="button" role="tab" data-mat-aba="fita" aria-selected="false">Fita</button>
   <button type="button" role="tab" data-mat-aba="furos" aria-selected="false">Furos e fixadores</button>
   <button type="button" role="tab" data-mat-aba="puxadores" aria-selected="false">Puxadores</button>
+  <button type="button" role="tab" data-mat-aba="particular" aria-selected="false">Particular</button>
 </nav>
 <section class="cartao plano" aria-labelledby="tPlano" data-secao="materiais" data-mat="mdf" hidden>
   <div class="cab"><h2 id="tPlano">Plano de corte</h2><button class="btn" id="copLoja" type="button">Copiar lista para a loja de corte</button></div>
@@ -954,6 +1037,19 @@ body{padding-left:calc(var(--trilho) + 28px)}
 <section class="cartao plano" aria-labelledby="tPux" data-secao="materiais" data-mat="puxadores" hidden>
   <div class="cab"><h2 id="tPux">Puxadores</h2></div>
   <div class="tabela" id="tabPux"></div>
+</section>
+<section class="cartao plano" aria-labelledby="tPart" data-secao="materiais" data-mat="particular" hidden>
+  <div class="cab"><h2 id="tPart">Particular</h2></div>
+  <p class="nota">Itens fora do catálogo, comprados só para este projeto (ex.: uma ferragem especial, um acessório da loja). Vão para a lista de compras e para o orçamento com o preço que você digitar. Ficam salvos no projeto.</p>
+  <form class="part-form" id="formParticular" autocomplete="off">
+    <label class="ed-campo part-nome">Item<input type="text" name="nome" required placeholder="Ex.: Lixeira deslizante 2 × 15 L"></label>
+    <label class="ed-campo">Qtd<input type="number" name="qtd" min="0.01" step="0.01" value="1" inputmode="decimal"></label>
+    <label class="ed-campo">Unidade<input type="text" name="unid" value="un"></label>
+    <label class="ed-campo">Preço unit. (R$)<input type="number" name="preco" min="0" step="0.01" inputmode="decimal"></label>
+    <label class="ed-campo part-obs">Observação (loja, código…)<input type="text" name="obs"></label>
+    <button class="btn prim" type="submit">Adicionar</button>
+  </form>
+  <div class="tabela" id="tabParticular"></div>
 </section>
 <div class="toast" id="toast" hidden></div>
 
@@ -12710,7 +12806,7 @@ function planoDeCorte(pecas) {
 }
 
 /* Lista de compras: chapas do plano de corte + ferragens, em unidades de compra */
-function listaDeCompras(res, plano, precos) {
+function listaDeCompras(res, plano, precos, particulares = []) {
   const linhas = [];
   for (const m of plano.materiais) linhas.push({ ref:m.ref || ('chapa-' + m.mat + '-' + m.esp), grupo:'Chapas', nome:m.nome, marca:'', codigo:'', necessario:`${m.chapas.length} chapa${m.chapas.length>1?'s':''}`, compra:m.chapas.length, unid:'chapa', obs:`Aproveitamento médio ${Math.round(100*m.chapas.reduce((s,c)=>s+c.aproveitamento,0)/m.chapas.length)}%. A loja também pode vender só o corte.` });
   for (const f of res.ferragens) {
@@ -12718,6 +12814,9 @@ function listaDeCompras(res, plano, precos) {
     linhas.push({ ref:f.ref + (f.var ? '-' + f.var.replace(/\s/g,'') : ''), grupo:b.grupo, nome:f.nome, marca:b.marca, codigo:b.codigo, necessario: f.unid==='m' ? `${f.qtd} m` : `${f.qtd} ${f.unid}`, compra, unid:b.unid, obs:f.obs });
   }
   linhas.forEach(l => { const pr = Number(precos[l.ref]); l.preco = pr > 0 ? pr : null; l.total = l.preco != null ? l.preco * l.compra : null; });
+  // PARTICULAR (13/12, pedido do Nathan): itens fora do catálogo, comprados só para este projeto; o preço fica no próprio item
+  for (const it of particulares || []) { const qtd = Number(it.qtd) > 0 ? Number(it.qtd) : 1, pr = Number(it.preco) > 0 ? Number(it.preco) : null;
+    linhas.push({ ref:'particular-' + it.id, particular:it.id, grupo:'Particular', nome:it.nome || 'Item sem nome', marca:'', codigo:'', necessario:`${qtd} ${it.unid || 'un'}`, compra:qtd, unid:it.unid || 'un', obs:it.obs || '', preco:pr, total: pr != null ? pr * qtd : null }); }
   const total = linhas.reduce((s,l) => s + (l.total||0), 0), semPreco = linhas.filter(l => l.preco == null).length;
   return { linhas, total, semPreco };
 }
@@ -14700,6 +14799,37 @@ $('rCorte').addEventListener('input', e => { estado.cortePos = Number(e.target.v
 [['abaParam','painelParam'],['abaPecas','painelPecas']].forEach(([a,p], _, todos) => $(a).addEventListener('click', () => {
   todos.forEach(([a2,p2]) => { $(a2).setAttribute('aria-selected', a2===a); $(p2).hidden = a2!==a; });
 }));
+// TELA — trilho do 3D no celular (item 94, opção B, 13/12). Não tem lógica própria: cada botão aciona o controle
+// da barra de ferramentas (Fixações, Cotas, Tampo… = clique; Explodir e Cortar = mesmo valor + o mesmo evento),
+// e o estado aceso vem da própria barra. No computador o trilho fica escondido (estilos).
+(() => {
+  const trilho = $('trilho3d'), faixa = $('faixa3d');
+  let aberta = '';
+  const TITULOS = { explodir:'Explodir', cortar:'Cortar o móvel', mostrar:'Mostrar no 3D' };
+  function sincronizar() {
+    document.querySelectorAll('#trilho3d [data-t3], #faixa3d [data-t3]').forEach(b => b.setAttribute('aria-pressed', $(b.dataset.t3).getAttribute('aria-pressed') || 'false'));
+    trilho.querySelectorAll('[data-faixa-abre]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.faixaAbre === aberta)));
+    faixa.hidden = !aberta;
+    faixa.querySelectorAll('[data-faixa]').forEach(d => { d.hidden = d.dataset.faixa !== aberta; });
+    faixa.querySelector('[data-texto="titulo"]').textContent = TITULOS[aberta] || '';
+    faixa.querySelectorAll('[data-corte]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.corte === $('selCorte').value)));
+    $('t3Explodir').value = $('rExplodir').value; $('t3Corte').value = $('rCorte').value; $('t3Corte').disabled = $('selCorte').value === 'nenhum';
+  }
+  const repassar = (origem, destino, ...eventos) => origem.addEventListener('input', () => { destino.value = origem.value; eventos.forEach(ev => destino.dispatchEvent(new Event(ev))); });
+  repassar($('t3Explodir'), $('rExplodir'), 'input');
+  $('t3Explodir').addEventListener('change', () => $('rExplodir').dispatchEvent(new Event('change')));
+  repassar($('t3Corte'), $('rCorte'), 'input');
+  document.addEventListener('click', e => {
+    const t3 = e.target.closest('#trilho3d [data-t3], #faixa3d [data-t3]');
+    if (t3) { $(t3.dataset.t3).click(); return sincronizar(); }
+    const ab = e.target.closest('#trilho3d [data-faixa-abre]');
+    if (ab) { aberta = aberta === ab.dataset.faixaAbre ? '' : ab.dataset.faixaAbre; return sincronizar(); }
+    const co = e.target.closest('#faixa3d [data-corte]');
+    if (co) { $('selCorte').value = co.dataset.corte; $('selCorte').dispatchEvent(new Event('change')); return sincronizar(); }
+    if (e.target.closest('#faixa3dFechar')) { aberta = ''; sincronizar(); }
+  });
+  sincronizar();
+})();
 // TELA — árvore de peças (parte do antigo tela.js, na mesma ordem: ver pagina.html)
 /* ---------- Árvore de peças ---------- */
 // miniatura 2D da peça (tela/paineis/miniatura.js) e a prévia maior: ao passar o mouse; no celular, ao tocar na miniatura
@@ -14845,14 +14975,17 @@ function mostrarPlano(plano) {
 }
 function mostrarCompras() {
   if (!estado.res || estado.res.erros.length || !estado.plano) return;
-  const lc = listaDeCompras(estado.res, estado.plano, precos); estado.compras = lc;
+  const lc = listaDeCompras(estado.res, estado.plano, precos, estado.projeto.particulares); estado.compras = lc;
   const grupos = [...new Set(lc.linhas.map(l => l.grupo))];
   const corpo = [];
   grupos.forEach(g => {
     corpo.push(el('tr', { class:'grupo' }, el('td', { colspan:6, text:g })));
     lc.linhas.filter(l => l.grupo === g).forEach(l => {
       const inp = el('input', { type:'number', min:'0', step:'0.01', inputmode:'decimal', id:'preco-'+l.ref, 'aria-label':'Preço de '+l.nome, value: l.preco ?? '' });
-      inp.addEventListener('change', () => { const v = Number(inp.value); if (v > 0) precos[l.ref] = v; else delete precos[l.ref]; salvarPrecos(); mostrarCompras(); mostrarOrcamento(); });
+      inp.addEventListener('change', () => { const v = Number(inp.value);
+        if (l.particular) { const it = (estado.projeto.particulares || []).find(x => x.id === l.particular); if (it) it.preco = v > 0 ? v : null; salvarLocal(); mostrarParticulares(); }
+        else { if (v > 0) precos[l.ref] = v; else delete precos[l.ref]; salvarPrecos(); }
+        mostrarCompras(); mostrarOrcamento(); });
       corpo.push(el('tr', {},
         el('td', {}, el('div', { text:l.nome }), (l.marca||l.codigo) ? el('div', { class:'obs', text:[l.marca, l.codigo].filter(Boolean).join(' · ') }) : null),
         el('td', { class:'n', text:l.necessario }),
@@ -14889,7 +15022,7 @@ function copiar(texto, areaId) {
 }
 $('copCorte').addEventListener('click', () => estado.textos && copiar(estado.textos.corte, 'copiaCorte'));
 $('copFerr').addEventListener('click', () => estado.textos && copiar(estado.textos.ferr, 'copiaFerr'));
-// TELA — página MATERIAIS (pedido do Nathan 13/12): abas MDF (plano de corte + desenhos), Acabamento, Fita, Furos e fixadores, Puxadores.
+// TELA — página MATERIAIS (pedido do Nathan 13/12): abas MDF (plano de corte + desenhos), Acabamento, Fita, Furos e fixadores, Puxadores, Particular.
 // Só lê o resultado do móvel (peças e ferragens): nenhuma conta nova aqui — fita e chapas vêm de listaDeCorte, fixadores da compra.
 
 let abaMateriais = 'mdf';
@@ -14939,8 +15072,34 @@ function mostrarMateriais(res) {
   // PUXADORES: da compra, mais quantas frentes têm puxador
   const pux = res.ferragens.filter(f => /^pux-/.test(f.ref) || f.ref === 'fecho-toque');
   $('tabPux').replaceChildren(tabelaMat(['Puxador', 'Qtd', 'Observação'], pux.map(f => [f.item, `${f.qtd} ${f.unid}`, f.obs || '']), 'Nenhum puxador neste móvel.', [1]));
+  mostrarParticulares();
   aplicarAbaMateriais();
 }
+
+// PARTICULAR: itens fora do catálogo, com preço digitado; guardados em projeto.particulares e somados na compra (listaDeCompras)
+function mostrarParticulares() {
+  const its = estado.projeto.particulares || [];
+  $('tabParticular').replaceChildren(its.length ? el('table', {},
+    el('thead', {}, el('tr', {}, ...['Item', 'Qtd', 'Unit.', 'Total', ''].map((t, i) => el('th', { class:i && i < 4 ? 'n' : '', text:t })))),
+    el('tbody', {}, ...its.map(it => el('tr', {},
+      el('td', {}, el('div', { text:it.nome }), it.obs ? el('div', { class:'obs', text:it.obs }) : null),
+      el('td', { class:'n', text:`${it.qtd} ${it.unid || 'un'}` }),
+      el('td', { class:'n', text: it.preco ? reais(it.preco) : 'sem preço' }),
+      el('td', { class:'n', text: it.preco ? reais(it.preco * it.qtd) : '—' }),
+      el('td', {}, el('button', { type:'button', class:'btn', 'data-part-tira':it.id, 'aria-label':'Tirar ' + it.nome, title:'Tirar da lista', text:'×' })))))) :
+    el('p', { class:'vazio', text:'Nenhum item particular neste projeto.' }));
+}
+function mudouParticulares() { salvarLocal(); mostrarParticulares(); mostrarCompras(); mostrarOrcamento(); }
+$('formParticular').addEventListener('submit', e => {
+  e.preventDefault(); const f = e.target, nome = f.nome.value.trim(); if (!nome) return;
+  const p = estado.projeto, lista = p.particulares = p.particulares || [];
+  lista.push({ id:'p' + Date.now().toString(36), nome, qtd:Number(f.qtd.value) > 0 ? Number(f.qtd.value) : 1, unid:f.unid.value.trim() || 'un', preco:Number(f.preco.value) > 0 ? Number(f.preco.value) : null, obs:f.obs.value.trim() });
+  f.reset(); f.qtd.value = 1; f.unid.value = 'un'; mudouParticulares(); toast(`${nome}: entrou na lista de compras.`);
+});
+$('tabParticular').addEventListener('click', e => {
+  const b = e.target.closest('[data-part-tira]'); if (!b) return;
+  estado.projeto.particulares = (estado.projeto.particulares || []).filter(it => it.id !== b.dataset.partTira); mudouParticulares();
+});
 // TELA — exportar: projeto .json, PDF, iLogic, pacote .zip do Blender (parte do antigo tela.js, na mesma ordem: ver pagina.html)
 /* =====================================================================
    7. EXPORTAÇÃO — projeto (.json) e pacote para o Blender (.zip)

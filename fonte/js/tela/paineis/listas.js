@@ -106,14 +106,17 @@ function mostrarPlano(plano) {
 }
 function mostrarCompras() {
   if (!estado.res || estado.res.erros.length || !estado.plano) return;
-  const lc = listaDeCompras(estado.res, estado.plano, precos); estado.compras = lc;
+  const lc = listaDeCompras(estado.res, estado.plano, precos, estado.projeto.particulares); estado.compras = lc;
   const grupos = [...new Set(lc.linhas.map(l => l.grupo))];
   const corpo = [];
   grupos.forEach(g => {
     corpo.push(el('tr', { class:'grupo' }, el('td', { colspan:6, text:g })));
     lc.linhas.filter(l => l.grupo === g).forEach(l => {
       const inp = el('input', { type:'number', min:'0', step:'0.01', inputmode:'decimal', id:'preco-'+l.ref, 'aria-label':'Preço de '+l.nome, value: l.preco ?? '' });
-      inp.addEventListener('change', () => { const v = Number(inp.value); if (v > 0) precos[l.ref] = v; else delete precos[l.ref]; salvarPrecos(); mostrarCompras(); mostrarOrcamento(); });
+      inp.addEventListener('change', () => { const v = Number(inp.value);
+        if (l.particular) { const it = (estado.projeto.particulares || []).find(x => x.id === l.particular); if (it) it.preco = v > 0 ? v : null; salvarLocal(); mostrarParticulares(); }
+        else { if (v > 0) precos[l.ref] = v; else delete precos[l.ref]; salvarPrecos(); }
+        mostrarCompras(); mostrarOrcamento(); });
       corpo.push(el('tr', {},
         el('td', {}, el('div', { text:l.nome }), (l.marca||l.codigo) ? el('div', { class:'obs', text:[l.marca, l.codigo].filter(Boolean).join(' · ') }) : null),
         el('td', { class:'n', text:l.necessario }),

@@ -66,4 +66,26 @@ body{padding-left:calc(var(--trilho) + 28px)}
   .et-longo{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}   /* continua para leitor de tela */
   .et-curto{display:inline}
   .toast{bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+
+  /* TOPO COM CARA DE APP (pedido do Nathan 13/12: "hoje parece um texto de Word"):
+     linha 1 = barra do app (nome do projeto como título + botões só de ícone); linha 2 = etiquetas pequenas (tipo, nuvem, situação) */
+  .topo-linha{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px 6px}
+  .topo-projeto{display:contents}
+  #nomeProjeto{grid-column:1;grid-row:1;height:44px;padding:0 4px;background:transparent;box-shadow:none;border:0;font-size:19px;font-weight:800;letter-spacing:-.01em;text-overflow:ellipsis}
+  #nomeProjeto:focus{box-shadow:var(--sombra-dentro);padding:0 10px}
+  .topo .acoes{grid-column:2;grid-row:1;width:auto;gap:4px;flex-wrap:nowrap}
+  .topo .acoes .btn,.topo .acoes summary.btn,#btnDriveSalvar,#menuArquivo>summary,#menuExportar>summary{width:42px;height:42px;min-width:0;padding:0;justify-content:center;flex:none}
+  #btnDriveSalvar{font-size:0;gap:0}
+  #btnDriveSalvar::before,#menuArquivo>summary::before{--ic-tam:21px}
+  #btnDriveSalvar[hidden]+#menuArquivo{flex:none}
+  #btnDriveSalvar[hidden]+#menuArquivo>summary{width:42px}
+  #btnParaLivre{grid-column:1 / -1;grid-row:4}
+  .tipo-caixa{grid-column:1 / -1;grid-row:2;justify-self:start;--ic-tam:15px;height:34px;padding:0 0 0 10px;gap:4px;border-radius:999px;font-size:13px;max-width:100%}
+  .tipo-caixa #tipoMovel.sel-tipo{font-size:13px;font-weight:700;padding:0 6px 0 0}
+  .topo-estado{grid-column:1 / -1;grid-row:3;flex-wrap:wrap;gap:6px;justify-content:flex-start}
+  .topo-estado .status,.topo-estado .sit-rotulo,.topo-estado .btn.nao-salvo{white-space:nowrap}
+  .topo-estado .status,.estado-nuvem,.sit-rotulo,.btn.nao-salvo{--ic-tam:14px;font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;box-shadow:var(--sombra-dentro);height:auto;min-height:0;line-height:1.2}
+  .btn.nao-salvo{box-shadow:none}
+  .situacao{gap:6px}
+  .situacao .btn{height:34px;font-size:12px;padding:0 10px}
 }

@@ -1,4 +1,4 @@
-// TELA — página MATERIAIS (pedido do Nathan 13/12): abas MDF (plano de corte + desenhos), Acabamento, Fita, Furos e fixadores, Puxadores.
+// TELA — página MATERIAIS (pedido do Nathan 13/12): abas MDF (plano de corte + desenhos), Acabamento, Fita, Furos e fixadores, Puxadores, Particular.
 // Só lê o resultado do móvel (peças e ferragens): nenhuma conta nova aqui — fita e chapas vêm de listaDeCorte, fixadores da compra.
 
 let abaMateriais = 'mdf';
@@ -48,5 +48,31 @@ function mostrarMateriais(res) {
   // PUXADORES: da compra, mais quantas frentes têm puxador
   const pux = res.ferragens.filter(f => /^pux-/.test(f.ref) || f.ref === 'fecho-toque');
   $('tabPux').replaceChildren(tabelaMat(['Puxador', 'Qtd', 'Observação'], pux.map(f => [f.item, `${f.qtd} ${f.unid}`, f.obs || '']), 'Nenhum puxador neste móvel.', [1]));
+  mostrarParticulares();
   aplicarAbaMateriais();
 }
+
+// PARTICULAR: itens fora do catálogo, com preço digitado; guardados em projeto.particulares e somados na compra (listaDeCompras)
+function mostrarParticulares() {
+  const its = estado.projeto.particulares || [];
+  $('tabParticular').replaceChildren(its.length ? el('table', {},
+    el('thead', {}, el('tr', {}, ...['Item', 'Qtd', 'Unit.', 'Total', ''].map((t, i) => el('th', { class:i && i < 4 ? 'n' : '', text:t })))),
+    el('tbody', {}, ...its.map(it => el('tr', {},
+      el('td', {}, el('div', { text:it.nome }), it.obs ? el('div', { class:'obs', text:it.obs }) : null),
+      el('td', { class:'n', text:`${it.qtd} ${it.unid || 'un'}` }),
+      el('td', { class:'n', text: it.preco ? reais(it.preco) : 'sem preço' }),
+      el('td', { class:'n', text: it.preco ? reais(it.preco * it.qtd) : '—' }),
+      el('td', {}, el('button', { type:'button', class:'btn', 'data-part-tira':it.id, 'aria-label':'Tirar ' + it.nome, title:'Tirar da lista', text:'×' })))))) :
+    el('p', { class:'vazio', text:'Nenhum item particular neste projeto.' }));
+}
+function mudouParticulares() { salvarLocal(); mostrarParticulares(); mostrarCompras(); mostrarOrcamento(); }
+$('formParticular').addEventListener('submit', e => {
+  e.preventDefault(); const f = e.target, nome = f.nome.value.trim(); if (!nome) return;
+  const p = estado.projeto, lista = p.particulares = p.particulares || [];
+  lista.push({ id:'p' + Date.now().toString(36), nome, qtd:Number(f.qtd.value) > 0 ? Number(f.qtd.value) : 1, unid:f.unid.value.trim() || 'un', preco:Number(f.preco.value) > 0 ? Number(f.preco.value) : null, obs:f.obs.value.trim() });
+  f.reset(); f.qtd.value = 1; f.unid.value = 'un'; mudouParticulares(); toast(`${nome}: entrou na lista de compras.`);
+});
+$('tabParticular').addEventListener('click', e => {
+  const b = e.target.closest('[data-part-tira]'); if (!b) return;
+  estado.projeto.particulares = (estado.projeto.particulares || []).filter(it => it.id !== b.dataset.partTira); mudouParticulares();
+});

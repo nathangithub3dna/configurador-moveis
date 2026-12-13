@@ -43,9 +43,9 @@
     </div>
     <div class="acoes" role="group" aria-label="Arquivo">
       <button class="btn ic ic-desfazer so-icone" id="btnDesfazer" type="button" disabled title="Nada para desfazer" aria-label="Desfazer"></button>
-      <button class="btn prim ic ic-drive-salvar" id="btnDriveSalvar" type="button" hidden>Salvar no Drive</button>
+      <button class="btn prim ic ic-drive-salvar" id="btnDriveSalvar" type="button" hidden aria-label="Salvar no Drive" title="Salvar no Drive">Salvar no Drive</button>
       <details class="menu-exportar menu-topo" id="menuArquivo">
-        <summary class="btn ic ic-projetos">Arquivo <span class="seta" aria-hidden="true">▾</span></summary>
+        <summary class="btn ic ic-projetos" aria-label="Arquivo" title="Arquivo"><span class="so-pc">Arquivo</span> <span class="seta so-pc" aria-hidden="true">▾</span></summary>
         <div class="menu-painel menu-lista" role="group" aria-label="Arquivo">
           <button class="btn ic ic-projetos" id="btnNuvem" type="button" hidden title="Projetos guardados no programa: os mesmos no computador e no celular">Meus projetos</button>
           <button class="btn ic ic-drive-abrir" id="btnDriveAbrir" type="button" hidden>Abrir do Drive</button>
@@ -133,6 +133,38 @@
           <button class="btn" id="cuboOrto" type="button" aria-pressed="false" title="Ortogonal: sem perspectiva (linhas paralelas)">Orto</button>
         </div>
       </div>
+      <!-- TRILHO DO 3D NO CELULAR (item 94, opção B escolhida pelo Nathan 13/12): cinco botões com nome à esquerda do 3D;
+           Explodir, Cortar e Mostrar abrem a faixa embaixo. Os botões só acionam os controles da barra (que some no celular). js/tela/paineis/trilho-3d.js -->
+      <nav class="trilho3d" id="trilho3d" aria-label="Ferramentas do 3D">
+        <button type="button" data-t3="bFix" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v13M8 7h8M9 16l3 5 3-5"/></svg>Fixações</button>
+        <button type="button" data-t3="bCotas" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M3 8v8M21 8v8M7 12l-3-2v4zM17 12l3-2v4z"/></svg>Cotas</button>
+        <button type="button" data-faixa-abre="explodir" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="8" height="8" rx="1"/><path d="M4 4l3 3M20 4l-3 3M4 20l3-3M20 20l-3-3"/></svg>Explodir</button>
+        <button type="button" data-faixa-abre="cortar" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="M12 2v20" stroke-dasharray="3 2"/></svg>Cortar</button>
+        <button type="button" data-faixa-abre="mostrar" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Mostrar</button>
+      </nav>
+      <div class="faixa3d" id="faixa3d" hidden>
+        <div class="faixa3d-cab"><b data-texto="titulo"></b><button type="button" class="btn" id="faixa3dFechar">Pronto</button></div>
+        <div data-faixa="explodir" hidden>
+          <label class="faixa3d-reg">Afastar as peças<input type="range" id="t3Explodir" min="0" max="100" value="0"></label>
+        </div>
+        <div data-faixa="cortar" hidden>
+          <div class="faixa3d-opcoes">
+            <button type="button" class="btn" data-corte="nenhum">Nada</button>
+            <button type="button" class="btn" data-corte="x">Largura</button>
+            <button type="button" class="btn" data-corte="y">Altura</button>
+            <button type="button" class="btn" data-corte="z">Fundo</button>
+          </div>
+          <label class="faixa3d-reg">Posição do corte<input type="range" id="t3Corte" min="0" max="100" value="50"></label>
+        </div>
+        <div data-faixa="mostrar" hidden>
+          <div class="faixa3d-opcoes duas">
+            <button type="button" class="btn" data-t3="bTampo">Tampo</button>
+            <button type="button" class="btn" data-t3="bFundo">Fundo</button>
+            <button type="button" class="btn" data-t3="bParedes">Paredes</button>
+            <button type="button" class="btn" data-t3="bEsgoto">Faixa do esgoto</button>
+          </div>
+        </div>
+      </div>
       <div class="leg-fix" id="legFix" hidden>
         <span><i style="background:#e8772e"></i>Parafuso 4,0 × 50</span><span><i style="background:#c94f8a"></i>3,5 × 14 (fundo)</span>
         <span><i style="background:#8e5bd0"></i>3,5 × 25 (frente gaveta)</span><span><i style="background:#d9a21b"></i>4,0 × 30 (espaçador)</span>
@@ -209,6 +241,7 @@
   <button type="button" role="tab" data-mat-aba="fita" aria-selected="false">Fita</button>
   <button type="button" role="tab" data-mat-aba="furos" aria-selected="false">Furos e fixadores</button>
   <button type="button" role="tab" data-mat-aba="puxadores" aria-selected="false">Puxadores</button>
+  <button type="button" role="tab" data-mat-aba="particular" aria-selected="false">Particular</button>
 </nav>
 <section class="cartao plano" aria-labelledby="tPlano" data-secao="materiais" data-mat="mdf" hidden>
   <div class="cab"><h2 id="tPlano">Plano de corte</h2><button class="btn" id="copLoja" type="button">Copiar lista para a loja de corte</button></div>
@@ -317,6 +350,19 @@
   <div class="cab"><h2 id="tPux">Puxadores</h2></div>
   <div class="tabela" id="tabPux"></div>
 </section>
+<section class="cartao plano" aria-labelledby="tPart" data-secao="materiais" data-mat="particular" hidden>
+  <div class="cab"><h2 id="tPart">Particular</h2></div>
+  <p class="nota">Itens fora do catálogo, comprados só para este projeto (ex.: uma ferragem especial, um acessório da loja). Vão para a lista de compras e para o orçamento com o preço que você digitar. Ficam salvos no projeto.</p>
+  <form class="part-form" id="formParticular" autocomplete="off">
+    <label class="ed-campo part-nome">Item<input type="text" name="nome" required placeholder="Ex.: Lixeira deslizante 2 × 15 L"></label>
+    <label class="ed-campo">Qtd<input type="number" name="qtd" min="0.01" step="0.01" value="1" inputmode="decimal"></label>
+    <label class="ed-campo">Unidade<input type="text" name="unid" value="un"></label>
+    <label class="ed-campo">Preço unit. (R$)<input type="number" name="preco" min="0" step="0.01" inputmode="decimal"></label>
+    <label class="ed-campo part-obs">Observação (loja, código…)<input type="text" name="obs"></label>
+    <button class="btn prim" type="submit">Adicionar</button>
+  </form>
+  <div class="tabela" id="tabParticular"></div>
+</section>
 <div class="toast" id="toast" hidden></div>
 
 /*@inclui:telas/editor.html*/
@@ -381,6 +427,7 @@
 /*@inclui:js/tela/3d/medir.js*/
 /*@inclui:js/tela/3d/clique.js*/
 /*@inclui:js/tela/paineis/barra-abas.js*/
+/*@inclui:js/tela/paineis/trilho-3d.js*/
 /*@inclui:js/tela/paineis/arvore-pecas.js*/
 /*@inclui:js/tela/paineis/listas.js*/
 /*@inclui:js/tela/paineis/materiais.js*/

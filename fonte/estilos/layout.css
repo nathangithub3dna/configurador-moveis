@@ -195,3 +195,27 @@ text.d-eixo,text.d-frente{fill:var(--muted);stroke:none;letter-spacing:.06em}
 .mat-abas{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:12px;padding:10px}
 @media (max-width:600px){.mat-abas{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .mat-abas button{width:auto;min-width:0;min-height:44px;margin:0;padding:6px 8px;border:0;cursor:pointer;font:inherit;font-weight:600;font-size:13px;line-height:1.2}
+/* Trilho do 3D (item 94, opção B): só no celular; no computador continua a barra de cima */
+.trilho3d,.faixa3d{display:none}
+@media (max-width:900px){
+  .vista>.barra{display:none}
+  .trilho3d{display:flex;flex-direction:column;gap:8px;position:absolute;z-index:4;left:8px;top:52px}
+  .trilho3d button{width:64px;min-height:58px;padding:6px 2px;border:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font:inherit;font-size:11px;font-weight:700;line-height:1.1;cursor:pointer}
+  .trilho3d svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .palco.com-esquema .trilho3d,.palco.com-esquema .faixa3d{display:none!important}
+  .faixa3d:not([hidden]){display:flex;flex-direction:column;gap:8px;position:absolute;z-index:5;left:8px;right:8px;bottom:8px;padding:10px 12px}
+  .faixa3d-cab{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px}
+  .faixa3d-cab .btn{min-height:40px}
+  .faixa3d-opcoes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+  .faixa3d-opcoes.duas{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .faixa3d-opcoes .btn{min-height:44px;width:auto;padding:4px;justify-content:center;font-size:13px}
+  .faixa3d-reg{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted)}
+  .faixa3d-reg input{width:100%;height:36px}
+  .faixa3d [hidden]{display:none!important}
+  .leg-fix{top:auto!important;left:80px!important;right:8px!important;bottom:8px!important;font-size:11px}
+  .faixa3d:not([hidden])~.leg-fix{display:none!important}
+}
+/* Materiais › Particular: formulário em grade que quebra no celular */
+.part-form{display:grid;grid-template-columns:2fr .6fr .6fr 1fr 2fr auto;gap:8px;align-items:end;margin:8px 0 12px}
+@media (max-width:900px){.part-form{grid-template-columns:repeat(3,minmax(0,1fr))}.part-form .part-nome,.part-form .part-obs{grid-column:1 / -1}.part-form .btn{grid-column:1 / -1;min-height:44px}}
+.part-form input[type="text"]{text-align:left}
