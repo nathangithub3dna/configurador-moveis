@@ -4,6 +4,9 @@
    Móvel apoiado no chão (pés ou rodapé) não passa por aqui: fica como sempre foi. */
 
 function moduloSuspenso(c) { return c.apoio === 'pes' && !(Number(c.pes) > 0) && !c.rodapeEncaixe; }
+// uso do móvel suspenso (mesa, armário/aéreo, nicho): uma escolha só decide a carga na parede E a altura do chão.
+// Sem escolha não há padrão escondido (antes a carga caía em "armário" e a mesa ficava no chão): vira erro até escolher.
+function usoSuspenso(m) { const u = m.construcao?.fixacaoParede?.uso; return FIXACAO_PAREDE.cargasUso[u] ? u : null; }
 
 function fazerFixacaoParede(ctx) {
   const { A, E, P, c, m, pecas } = ctx, F = FIXACAO_PAREDE;
@@ -26,7 +29,8 @@ function fazerFixacaoParede(ctx) {
   }
   // CARGA: peso próprio (peças da lista) + carga de uso do tipo escolhido (editável)
   const parede = F.paredes[cfg.parede] ? cfg.parede : 'tijolo-macico', fator = F.paredes[parede].fator;
-  const uso = F.cargasUso[cfg.uso] ? cfg.uso : 'armario', U = F.cargasUso[uso];
+  const uso = usoSuspenso(m), U = F.cargasUso[uso];
+  if (!uso) { E.push('Móvel suspenso sem uso escolhido: em Construção › Uso do móvel, escolha mesa, armário/aéreo ou nicho. A altura do chão e os parafusos na parede dependem disso.'); return; }
   const Lm = m.largura / 1000;
   const Q = Number(cfg.cargaKg) >= 0 && cfg.cargaKg !== '' && cfg.cargaKg != null ? Number(cfg.cargaKg) : (U.kg ?? U.kgPorMetro * Lm);
   const G = pecas.filter(q => q.lista && q.comp && q.larg && q.esp && !['ferragem','tampo'].includes(q.cat)).reduce((s, q) => s + pesoPeca(q), 0);

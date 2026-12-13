@@ -84,6 +84,9 @@ function gerarAmbiente(amb) {
       else A.push(`${rot}: cobre ${pt.tipo === 'tomada' ? 'uma tomada' : pt.tipo === 'gas' ? 'o ponto de gás' : 'o ponto de água'} a ${fmt(pt.altura)} mm do chão.`);
     }
     const m = { ...mod.modulo, ambiente: { ...mod.modulo.ambiente, ...amb_ } };
+    // no ambiente a altura do chão é a posição do módulo na parede (mod.y); módulo suspenso sem uso escolhido é aéreo (armário)
+    if (moduloSuspenso(resolverMetodo(m))) { const fp = m.construcao?.fixacaoParede || {};
+      m.construcao = { ...m.construcao, alturaTopo: mod.y + m.altura, fixacaoParede: { ...fp, uso: fp.uso || 'armario' } }; }
     let r;
     try { r = resultadoModulo(gerarModuloV3(m), m); } catch (err) { E.push(`${rot}: não foi possível montar (${err.message}).`); return; }
     r.erros.forEach(x => E.push(`${rot}: ${x}`)); r.avisos.filter(x => !/Móvel alto/.test(x)).forEach(x => A.push(`${rot}: ${x}`));

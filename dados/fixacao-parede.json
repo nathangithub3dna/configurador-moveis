@@ -56,12 +56,16 @@
     "armario": {
       "nome": "Armário / aéreo (kg por metro de largura)",
       "kgPorMetro": 60,
-      "braco": "meio"
+      "braco": "meio",
+      "alturaTopo": 2100,
+      "alturaTopoFonte": "[Suposição] topo do aéreo de cozinha a 2,10 m do chão; confirmar na obra"
     },
     "nicho": {
       "nome": "Nicho / prateleira (kg por metro de largura)",
       "kgPorMetro": 30,
-      "braco": "meio"
+      "braco": "meio",
+      "alturaTopo": 1600,
+      "alturaTopoFonte": "[Suposição] nicho/prateleira com topo a 1,60 m; confirmar na obra"
     }
   },
   "fontes": [

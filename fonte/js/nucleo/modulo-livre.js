@@ -20,8 +20,8 @@ function resultadoModulo(r, m) {
   if (m.altura > 1800) r.avisos.push('Móvel alto: fixe na parede antes de colocar peso (risco de tombar).');
   // ALTURA DO CHÃO (13/12): móvel suspenso fica pendurado na altura de instalação; o padrão vem do uso (mesa: 750 em cima)
   if (moduloSuspenso(c)) {
-    const uso = FIXACAO_PAREDE.cargasUso[c.fixacaoParede?.uso], topo = Number(m.construcao?.alturaTopo) || uso?.alturaTopo || 0;
-    if (!topo) r.avisos.push('Móvel suspenso sem altura de instalação: no 3D ele aparece no chão. Informe em Construção › Altura do chão até em cima.');
+    const uso = FIXACAO_PAREDE.cargasUso[usoSuspenso(m)], topo = Number(m.construcao?.alturaTopo) || uso?.alturaTopo || 0;
+    if (!topo) { if (uso) r.avisos.push('Móvel suspenso sem altura de instalação: no 3D ele aparece no chão. Informe em Construção › Altura do chão até em cima.'); }   // sem uso: o erro da fixação já pede a escolha
     else if (topo < m.altura) r.erros.push(`Altura do chão até em cima (${fmt(topo)} mm) é menor que a altura do móvel (${fmt(m.altura)} mm).`);
     else {
       r.dims.elev = topo - m.altura;

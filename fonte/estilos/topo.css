@@ -82,8 +82,14 @@ body{padding-left:calc(var(--trilho) + 28px)}
   #btnParaLivre{grid-column:1 / -1;grid-row:4}
   .tipo-caixa{grid-column:1 / -1;grid-row:2;justify-self:start;--ic-tam:15px;height:34px;padding:0 0 0 10px;gap:4px;border-radius:999px;font-size:13px;max-width:100%}
   .tipo-caixa #tipoMovel.sel-tipo{font-size:13px;font-weight:700;padding:0 6px 0 0}
-  .topo-estado{grid-column:1 / -1;grid-row:3;flex-wrap:wrap;gap:6px;justify-content:flex-start}
-  .topo-estado .status,.topo-estado .sit-rotulo,.topo-estado .btn.nao-salvo{white-space:nowrap}
+  /* situação numa linha só (pedido do Nathan 13/12: "não fabricar" na linha de cima): a revisão nunca encolhe;
+     a nuvem encolhe primeiro (fica só o ícone, o texto inteiro vai no title), depois o status */
+  .topo-estado{grid-column:1 / -1;grid-row:3;flex-wrap:nowrap;gap:6px;justify-content:flex-start;min-width:0}
+  .topo-estado>*{min-width:0}
+  .situacao{flex:none}
+  .topo-estado .status{flex:0 2 auto;overflow:hidden;text-overflow:ellipsis}
+  .estado-nuvem{flex:0 4 auto;min-width:36px;overflow:hidden;text-overflow:ellipsis}
+  .topo-estado .status,.topo-estado .sit-rotulo,.topo-estado .btn.nao-salvo,.estado-nuvem{white-space:nowrap}
   .topo-estado .status,.estado-nuvem,.sit-rotulo,.btn.nao-salvo{--ic-tam:14px;font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;box-shadow:var(--sombra-dentro);height:auto;min-height:0;line-height:1.2}
   .btn.nao-salvo{box-shadow:none}
   .situacao{gap:6px}

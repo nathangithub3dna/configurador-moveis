@@ -23,7 +23,7 @@ module.exports = { id:'tampo', descricao:'Tampo passante e frente da gaveta embu
   // móvel de uma gaveta só (como a mesa suspensa), pela tela
   const preparar = () => page.evaluate(() => { const c = window.__configurador, m = c.estado.projeto.parametros;
     Object.assign(m, { largura:1200, altura:170, profundidade:450, metodoAjustes:{ apoio:'pes', pes:0, rodapeEncaixe:null } });
-    m.construcao = { ...m.construcao, beiral:0 }; m.raiz = { tipo:'vao', frente:{ tipo:'gaveta' }, conteudo:[] }; c.estado.vaoSel = ''; c.atualizar(); });
+    m.construcao = { ...m.construcao, beiral:0, fixacaoParede:{ uso:'mesa', cargaKg:30 } }; m.raiz = { tipo:'vao', frente:{ tipo:'gaveta' }, conteudo:[] }; c.estado.vaoSel = ''; c.atualizar(); });
   await preparar(); await page.waitForTimeout(400);
   await page.click('#form [data-cat="construcao"] .ed-cat-abrir'); await page.waitForTimeout(200);
   const ler = () => page.evaluate(() => { const r = window.__configurador.estado.res, b = id => r.pecas.find(p => p.id === id)?.box.map(v => Math.round(v*10)/10);

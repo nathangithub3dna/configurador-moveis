@@ -11,7 +11,7 @@ function nuvemPronta() { return !!(nuvem && nuvemUid); }
 const colNuvem = () => nuvem.collection('data/users/' + nuvemUid);
 const idNuvem = () => slug().slice(0, 150);
 const horaCurta = iso => { const d = new Date(iso); return `${doisDig(d.getDate())}/${doisDig(d.getMonth()+1)} ${doisDig(d.getHours())}:${doisDig(d.getMinutes())}`; };
-function estadoNuvem(texto, erro) { const e = $('estadoNuvem'); e.hidden = !texto; e.textContent = texto || ''; e.classList.toggle('erro', !!erro); }
+function estadoNuvem(texto, erro) { const e = $('estadoNuvem'); e.hidden = !texto; e.textContent = texto || ''; e.title = texto || ''; e.classList.toggle('erro', !!erro); }
 function agendarNuvem(ms = 3000) { clearTimeout(nuvemTimer); nuvemTimer = setTimeout(salvarNuvem, ms); }
 async function salvarNuvem() {
   if (!nuvemPronta()) return;
