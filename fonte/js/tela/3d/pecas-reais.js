@@ -20,7 +20,7 @@ function geoPerfilG(pc) {
   // nada entra na madeira); a cava fica na FRENTE: o dedo entra de frente, por baixo da aba de cima, e puxa (funciona com tampo logo acima).
   // Largura externa do dado (Rometal RM-086: 20,5 para MDF 18); fundo da cava e aba [Suposição: sem ficha do fabricante].
   const d = z1 - z0, alt = (sd === 'esq' || sd === 'dir' ? x1 - x0 : y1 - y0) + enc, r = 2;
-  const e = Math.max(0.8, ((ref?.largExterna ?? d + 2.5) - d) / 2), f = d + e;   // parede do U e face da frente (s = 0 é a face de trás da porta)
+  const e = paredePerfil(ref, d), f = d + e;   // parede do U e face da frente (s = 0 é a face de trás da porta)
   const cava = Math.min(12, d - 5), soleira = enc + 3, aba = 4;   // fundo da cava, altura da soleira, aba de cima que o dedo puxa
   const pts = [[-e, 0], [0, 0], [0, enc], [d, enc], [d, 0], [f, 0], [f, soleira], [f - cava, soleira],
     [f - cava, alt - e], [f - 3, alt - e], [f - 3, alt - e - aba], [f, alt - e - aba], [f, alt - r], ...arco(f - r, alt - r, r, 0, Math.PI / 2), [-e, alt]];

@@ -136,6 +136,7 @@ Custo: P pequeno · M médio · G grande · GG muito grande. ★ = destrava trab
 ## Feito (desde a aprovação do plano)
 | Item | O quê | Quando |
 |---|---|---|
+| 104c | Frente com perfil G fecha afastada da caixa pela parede de trás do perfil (≈1,25 mm), com a gaveta junto: o perfil não entra mais nas laterais nem no topo. Regra única paredePerfil (regras.js) usada pelo núcleo e pelo 3D; conferido por sobreposição de peças | 13/12 |
 | 104b | Perfil G abraça a borda da porta por fora (encaixe em U, nada entra no MDF); largura externa 20,5 pelo Rometal RM-086. Encaixe de 10 mm e desconto de 20 mm continuam [Suposição]: nenhum fabricante publica | 13/12 |
 | 104 | Perfil G com a cava para a frente, como a peça real (o dedo entra de frente e puxa pela aba de cima; funciona com tampo logo acima). Seção [Suposição] sem ficha | 13/12 |
 | 0.1–0.9 | Fase 0: código separado em arquivos pequenos, sem mudar resultado | 10–16/11 |

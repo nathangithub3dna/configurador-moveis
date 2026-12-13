@@ -28,6 +28,10 @@ const METODOS_CONSTRUCAO = /*@dados:metodos-construcao*/null;
 const FIXACAO_PAREDE = /*@dados:fixacao-parede*/null;
 // acabamentos que aparecem nos menus (pedido do Nathan 13/12: só o branco e o Guararapes) — marcados com "acabamento" em dados/materiais.json.
 // Um projeto antigo com outro material continua mostrando o dele, marcado "fora da lista".
+// Perfil G de encaixe: o U abraça a borda da frente por FORA; a parede de cada lado = (largura externa − espessura da frente) / 2.
+// Uma regra só: o 3D desenha com ela e o núcleo afasta a frente da caixa por ela (a parede de trás não pode entrar no MDF).
+function paredePerfil(px, esp) { return Math.max(0.8, ((px?.largExterna ?? esp + 2.5) - esp) / 2); }
+
 function acabamentosOferecidos(atual) {
   const l = Object.entries(MATERIAIS).filter(([, v]) => v.acabamento).map(([k, v]) => [k, v.nome]);
   if (atual && MATERIAIS[atual] && !l.some(([k]) => k === atual)) l.push([atual, MATERIAIS[atual].nome + ' (fora da lista)']);

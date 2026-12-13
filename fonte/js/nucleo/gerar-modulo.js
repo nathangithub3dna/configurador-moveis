@@ -75,6 +75,8 @@ function gerarModuloV3(m, contrato = {}) {
     E.push('Frente embutida por enquanto vale só para gaveta: portas e basculantes ficariam 18 mm para fora. Use "Frente da gaveta: sobreposta" neste móvel.');
   if (c.topoPassante && c.topo === 'travessas') A.push('Tampo passante não vale com topo em travessas: o topo ficou como estava.');
 
+  afastarFrentesComPerfil(ctx);     // nucleo/frentes/perfil-afastamento.js: a parede do perfil G não entra na caixa
+
   fazerFundoSobreposto(ctx);        // nucleo/fundo.js
 
   fazerComplementos(ctx);           // nucleo/complementos.js: fixação, ventilação, pés, enchimento, tampo
