@@ -21,10 +21,9 @@
   <nav class="etapas" id="etapas" aria-label="Etapas">
     <span class="etapas-logo ic ic-logo" aria-hidden="true"></span>
     <button type="button" class="ic ic-montar" data-etapa="montar" aria-current="page">Montar</button>
-    <button type="button" class="ic ic-corte" data-etapa="corte"><span class="et-longo">Lista de corte</span><span class="et-curto" aria-hidden="true">Corte</span></button>
-    <button type="button" class="ic ic-plano" data-etapa="plano"><span class="et-longo">Plano de corte</span><span class="et-curto" aria-hidden="true">Plano</span></button>
+    <button type="button" class="ic ic-corte" data-etapa="corte">Conferência</button>
+    <button type="button" class="ic ic-plano" data-etapa="materiais">Materiais</button>
     <button type="button" class="ic ic-compras" data-etapa="compras"><span class="et-longo">Compras e orçamento</span><span class="et-curto" aria-hidden="true">Compras</span></button>
-    <button type="button" class="ic ic-desenhos" data-etapa="desenhos">Desenhos</button>
   </nav>
   <div class="topo-linha">
     <span class="marca">Configurador de Móveis<small>Fase 1 · técnico</small></span>
@@ -202,7 +201,16 @@
     <div class="tabela" id="tabCodigos"></div>
   </div>
 </section>
-<section class="cartao plano" aria-labelledby="tPlano" data-secao="plano" hidden>
+<!-- MATERIAIS (pedido do Nathan 13/12): plano de corte e desenhos juntos (MDF) + acabamento, fita, furos e fixadores, puxadores.
+     Abas internas em js/tela/paineis/materiais.js; cada cartão diz a aba em data-mat -->
+<nav class="cartao mat-abas" data-secao="materiais" hidden role="tablist" aria-label="Materiais">
+  <button type="button" role="tab" data-mat-aba="mdf" aria-selected="true">MDF</button>
+  <button type="button" role="tab" data-mat-aba="acabamento" aria-selected="false">Acabamento</button>
+  <button type="button" role="tab" data-mat-aba="fita" aria-selected="false">Fita</button>
+  <button type="button" role="tab" data-mat-aba="furos" aria-selected="false">Furos e fixadores</button>
+  <button type="button" role="tab" data-mat-aba="puxadores" aria-selected="false">Puxadores</button>
+</nav>
+<section class="cartao plano" aria-labelledby="tPlano" data-secao="materiais" data-mat="mdf" hidden>
   <div class="cab"><h2 id="tPlano">Plano de corte</h2><button class="btn" id="copLoja" type="button">Copiar lista para a loja de corte</button></div>
   <p class="nota" id="notaPlano"></p>
   <div class="grade-plano" id="gradePlano"></div>
@@ -273,7 +281,7 @@
     <div class="tabela" data-lista="ferragens"></div>
   </div>
 </section>
-<section class="cartao desenhos" aria-labelledby="tDes" data-secao="desenhos" hidden>
+<section class="cartao desenhos" aria-labelledby="tDes" data-secao="materiais" data-mat="mdf" hidden>
   <div class="cab"><h2 id="tDes">Desenhos técnicos</h2>
     <div class="linha">
       <button class="btn prim" id="btnFolhas" type="button">Folhas A3 de todas as peças (.pdf)</button>
@@ -287,6 +295,27 @@
   <h3 class="sub-des">Desenhos rápidos (todas as peças)</h3>
   <p class="nota">Um desenho por peça de MDF diferente. Medidas em mm. X e Y dos furos a partir do canto inferior esquerdo (0, 0) da vista indicada. <i></i> borda com fita.</p>
   <div class="grade-des" id="gradeDes"></div>
+</section>
+<section class="cartao plano" aria-labelledby="tAcab" data-secao="materiais" data-mat="acabamento" hidden>
+  <div class="cab"><h2 id="tAcab">Acabamento</h2></div>
+  <p class="nota">Cada material de chapa usado no móvel: quantas peças, quanto de área e quantas chapas.</p>
+  <div class="tabela" id="tabAcab"></div>
+</section>
+<section class="cartao plano" aria-labelledby="tFita" data-secao="materiais" data-mat="fita" hidden>
+  <div class="cab"><h2 id="tFita">Fita de borda</h2></div>
+  <p class="nota" id="notaFita"></p>
+  <div class="tabela" id="tabFita"></div>
+</section>
+<section class="cartao plano" aria-labelledby="tFuros" data-secao="materiais" data-mat="furos" hidden>
+  <div class="cab"><h2 id="tFuros">Furos e fixadores</h2></div>
+  <p class="nota">Furos de todas as peças, por tipo e diâmetro, e os fixadores da compra. Furo e parafuso saem da mesma regra (item 85).</p>
+  <div class="tabela" id="tabFuros"></div>
+  <h3 class="sub-des">Fixadores</h3>
+  <div class="tabela" id="tabFixadores"></div>
+</section>
+<section class="cartao plano" aria-labelledby="tPux" data-secao="materiais" data-mat="puxadores" hidden>
+  <div class="cab"><h2 id="tPux">Puxadores</h2></div>
+  <div class="tabela" id="tabPux"></div>
 </section>
 <div class="toast" id="toast" hidden></div>
 
@@ -354,6 +383,7 @@
 /*@inclui:js/tela/paineis/barra-abas.js*/
 /*@inclui:js/tela/paineis/arvore-pecas.js*/
 /*@inclui:js/tela/paineis/listas.js*/
+/*@inclui:js/tela/paineis/materiais.js*/
 /*@inclui:js/tela/salvar/exportar.js*/
 /*@inclui:js/tela/salvar/abrir.js*/
 /*@inclui:js/tela/salvar/drive.js*/

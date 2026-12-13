@@ -37,8 +37,8 @@ module.exports = { id:'editor', descricao:"Editor do móvel livre", async execut
     const depois = await foto();
     await passo('[data-acao="juntar-prox"]');                        // junta de novo (com o de cima)
     const juntou = await foto();
-    await passo('#etapas [data-etapa="plano"]');
-    const abas = await page.evaluate(() => ({ montar: document.querySelector('[data-secao="montar"]').hidden, plano: document.querySelector('[data-secao="plano"]').hidden }));
+    await passo('#etapas [data-etapa="materiais"]');
+    const abas = await page.evaluate(() => ({ montar: document.querySelector('[data-secao="montar"]').hidden, plano: document.querySelector('[data-secao="materiais"][data-mat="mdf"]').hidden }));
     const t5 = { inicio, depois, juntou, abas, paginaErros: erros };
     const ok5 = !inicio.erros.length && inicio.vaos === 4 && inicio.botoesEsquema === 4 && inicio.espacos === 4 && inicio.ferragens > 0 && !inicio.semFuncao.length
       && depois.vaos === 5 && depois.gavetas === inicio.gavetas + 1 && !depois.semFuncao.length && juntou.vaos === 4 && abas.montar && !abas.plano && !erros.length;

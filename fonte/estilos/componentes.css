@@ -76,3 +76,6 @@
 /* estado da nuvem no topo ("Salvo 10/11 00:59", com ícone de nuvem) */
 .estado-nuvem{font-size:12px;font-weight:700;color:var(--ok);white-space:nowrap}
 .estado-nuvem.erro{color:var(--danger)}
+/* Materiais (13/12): aba escolhida afundada, como as outras abas */
+.mat-abas button{background:var(--surface);color:var(--fg);border-radius:var(--raio-p);box-shadow:var(--sombra-fora-p)}
+.mat-abas button[aria-selected="true"]{color:var(--accent);box-shadow:var(--sombra-dentro)}

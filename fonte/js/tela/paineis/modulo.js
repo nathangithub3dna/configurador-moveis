@@ -283,5 +283,6 @@ $('etapas').addEventListener('click', e => {
   document.querySelectorAll('#etapas [data-etapa]').forEach(x => x.toggleAttribute('aria-current', x === b));
   document.querySelectorAll('[data-secao]').forEach(s => { s.hidden = s.dataset.secao !== b.dataset.etapa; });
   if (b.dataset.etapa === 'montar') { redimensionar(); atualizarEsquema(); }
+  if (b.dataset.etapa === 'materiais') aplicarAbaMateriais();
 });
 atualizarEsquema();
