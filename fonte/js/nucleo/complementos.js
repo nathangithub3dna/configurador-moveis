@@ -3,7 +3,10 @@
 function fazerComplementos(ctx) {
   const { Dc, E, H, L, P, W, Wi, add, c, colunas, eD, eE, ferr, folga, pecas, rod, t, ventilacao, xa, xb, yApoio, yBase, yLat0, zFr, zf, zfC } = ctx;
   // FIXAÇÃO NA PAREDE
-  if (c.fixacao === 'unica') {
+  // fixação única com divisórias até o alto: a travessa inteira atravessaria as divisórias (item 85b) → uma por vão
+  const unica = c.fixacao === 'unica' && colunas.length <= 1;
+  if (c.fixacao === 'unica' && !unica) ctx.A.push('Fixação na parede única: com divisórias, a travessa foi cortada em uma por vão (inteira ela atravessaria as divisórias).');
+  if (unica) {
     add({ id:'travessa-fixacao', nome:'Travessa de fixação na parede', nomeLista:'Travessa de fixação', cat:'caixa', a:Wi, b:R.travessa, box:[xa+t,xb-t,H-t-R.travessa,H-t,zf,zf+t], des:{ w:Wi, h:R.travessa, vista:'Vista de frente', furos:[50, Wi/2, Wi-50].map(x => ({ x, y:R.travessa/2, d:6, prof:0, tipo:'parede' })) } });
   } else {
     const cols = colunas.length ? colunas : [[xa+t, xb-t]];

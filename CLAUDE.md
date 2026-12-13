@@ -18,6 +18,7 @@
 - Nunca colocar projetos de clientes no repositório (vão para o Google Drive).
 - Não tocar no Visualizador 3D Granfinale (GSA).
 - O Nathan não quer ficar preso a um PC: nada instalado nos computadores dele; testes rodam na nuvem do Claude.
+- **Antes de mexer em peças, ligações, furação ou ferragens: ler `docs/conhecimento-tecnico.md` (seção 1) e seguir as regras dele** — uma coisa, uma regra; invariantes; `npm run testar -- furacao` e `node ferramentas/auditoria-fixacoes.js`; face visível antes da ferragem; número sem fonte vira [Suposição] no dados/*.json.
 - Toda peça nova precisa ter uma função na tabela `PAPEIS` (fonte/js/regras.js); orientação no Inventor vem de `ORIENTACAO` por função. O teste falha com "SEM FUNÇÃO" se faltar.
 
 ## Estrutura atual (Fase 0)

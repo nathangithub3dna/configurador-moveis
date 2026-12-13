@@ -4,6 +4,17 @@
 function fazerFuracao(ctx) {
   const { H, c, entre, ferr, pecas, rasgo, t, tf, topoSobre, embutida, xa, xb, zFr, zFundo, zf } = ctx;
   const zCor = embutida ? zFr - t : zFr;   // frente da gaveta embutida: a corrediça começa atrás dela
+  // JUNÇÃO (item 85a): peças presas na lateral por minifix/cavilha não levam também o parafuso 4 × 50
+  const J0 = c.juncao || 'parafuso', xInDe = lado => lado === 'esq' ? xa + t : xb - t;
+  if (c.furarLaterais && J0 !== 'parafuso') ['esq','dir'].forEach(lado => pecas.filter(q => ((q.papel === 'base' && !entre) || q.papel === 'divisoria' || (q.papel === 'topo' && !topoSobre))
+    && Math.abs((lado === 'esq' ? q.box[0] : q.box[1]) - xInDe(lado)) < 0.6).forEach(q => { q.juncaoLateral = J0; }));
+  // FUROS DE MONTAGEM (item 85i): nascem das mesmas ligações que dão os parafusos do 3D e das compras (fixacoes.js),
+  // uma regra só — antes eram duas e desencontravam (tampo passante, travessa de fixação, topo, móvel fundo)
+  const montagem = c.furarLaterais ? calcularFixacoes(pecas).filter(f => f.tipo === 'paraf-40x50') : [];
+  const ordemPapel = id => ({ base:0, divisoria:0, topo:0, travessa:1, 'travessa-fixacao':2 })[pecas.find(q => q.id === id)?.papel] ?? 3;
+  const entraPor = (pc, eixo, sentido) => montagem.filter(f => f.dir[eixo] === sentido && Math.abs(f.p[eixo] - (sentido > 0 ? pc.box[2*eixo] : pc.box[2*eixo+1])) < 0.6
+    && [0,1,2].every(i => i === eixo || (f.p[i] > pc.box[2*i] - 0.6 && f.p[i] < pc.box[2*i+1] + 0.6)))
+    .map((f, i, l) => ({ f, g:l.findIndex(o => o.dono === f.dono), r:ordemPapel(f.dono) })).sort((a, b) => a.r - b.r || a.g - b.g || b.f.p[2] - a.f.p[2]).map(o => o.f);   // ordem de sempre: peça por peça, de trás para a frente da folha
   // FURAÇÃO DAS LATERAIS (montagem, pinos, calços, corrediças)
   if (c.furarLaterais) ['esq','dir'].forEach(lado => {
     const lat = pecas.find(q => q.papel === 'lateral' && q.lado === lado); if (!lat) return;
@@ -14,7 +25,7 @@ function fazerFuracao(ctx) {
     pecas.filter(q => ((q.papel === 'base' && !entre) || q.papel === 'divisoria' || (q.papel === 'topo' && !topoSobre)) && encosta(q)).forEach(b => {
       const za = Math.max(lz0, b.box[4]), zb = Math.min(lz1, b.box[5]);
       const yc = (b.box[2]+b.box[3])/2, zs = [zb-50,(za+zb)/2,za+50], J = c.juncao || 'parafuso';
-      if (J === 'parafuso') { if (b.papel !== 'topo') zs.forEach(z => furo(z,yc,4,0,'montagem')); return; }
+      if (J === 'parafuso') return;   // furos de parafuso: das ligações (abaixo)
       // JUNÇÃO por minifix e/ou cavilha: furos na lateral (face) e na peça que encosta (face + topo)
       const mf = R.minifix, cv = R.cavilha, fb = b.des.furos = b.des.furos || [], eixoX = lado === 'esq' ? 0 : b.box[1] - b.box[0], dirX = lado === 'esq' ? 1 : -1;
       const pontaB = lado === 'esq' ? 'topo-esq' : 'topo-dir', faceB = b.papel === 'topo' ? 'inferior' : 'superior';
@@ -32,8 +43,8 @@ function fazerFuracao(ctx) {
         ferr({ id:`cavilha-${b.id}-${lado}-${Math.round(z)}`, nome:`Cavilha ${b.nome} × lateral ${lado}`, ref:'cavilha-8x30', box:[xIn - (lado === 'esq' ? cv.profFace : cv.profTopo), xIn + (lado === 'esq' ? cv.profTopo : cv.profFace), yc - 4, yc + 4, z - 4, z + 4] });
       });
     });
-    if (c.topo === 'travessas' && !entre) [lz1-25, lz1-75, lz0+75, lz0+25].forEach(z => furo(z, H-t/2, 4, 0, 'montagem'));
-    pecas.filter(q => q.papel === 'travessa-fixacao' && encosta(q)).forEach(tr => { const yc = (tr.box[2]+tr.box[3])/2; [yc-25, yc+25].forEach(y => furo(zf+t/2, y, 4, 0, 'montagem')); });
+    // parafusos que atravessam esta lateral (base, topo, travessas, divisórias, rodapé, reforços…): um furo em cada
+    entraPor(lat, 0, lado === 'esq' ? 1 : -1).forEach(f => furo(f.p[2], f.p[1], 4, 0, 'montagem'));
     const pf = c.prateleira.furacao, vistos = new Set();
     const pino = (z, y) => {
       // Formulários também desenham a furação fora do limite quando há erro
@@ -55,9 +66,8 @@ function fazerFuracao(ctx) {
     lat.des.furos = furos; lat.des.linhas = linhas;
   });
   if (c.furarLaterais && topoSobre) (entre ? ['base','topo'] : ['topo']).forEach(pp => { const pc = pecas.find(q => q.papel === pp); if (!pc) return;
-    const fur = [];
-    for (const xx of [t/2, pc.box[1]-pc.box[0]-t/2]) for (const z of [pc.box[5]-50, (pc.box[4]+pc.box[5])/2, pc.box[4]+50]) fur.push({ x:xx, y:pc.box[5] - z, d:4, prof:0, tipo:'montagem' });
-    pc.des.furos = fur; });
+    // topo/base passantes: um furo passante em cada parafuso que entra por eles, de cima ou de baixo (laterais, divisórias, beirais, rodapé…)
+    pc.des.furos = [...entraPor(pc, 1, -1), ...entraPor(pc, 1, 1)].map(f => ({ x:f.p[0] - pc.box[0], y:pc.box[5] - f.p[2], d:4, prof:0, tipo:'montagem' })); });
   // rasgos (canais) para o fundo encaixado
   if (rasgo) pecas.filter(q => ['lateral','base','topo','travessa'].includes(q.papel) && q.box[4] <= zFundo).forEach(q =>
     (q.des.canais = q.des.canais || []).push({ dist:zFundo, larg:tf + 2*c.fundo.folga, prof:c.fundo.prof, face:'interna', txt:'rasgo do fundo' }));

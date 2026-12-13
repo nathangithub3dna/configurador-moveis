@@ -86,6 +86,8 @@ function gerarModuloV3(m, contrato = {}) {
 
   fazerFuracao(ctx);                // nucleo/ferragens/furacao-laterais.js
 
+  conferirFurosParafusos(ctx);      // nucleo/ferragens/conferencia-furos.js (item 85j): furo sem parafuso / parafuso sem furo vira erro
+
   if (contrato.finalizar === false) return { pecas, erros:E, avisos:A, vaos:regioes };
 
   avisarTransporte(ctx);            // nucleo/validacoes.js

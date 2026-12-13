@@ -28,7 +28,7 @@ function calcularFixacoes(pecas) {
         const q = o.find(i => i !== fB), meio = (ov[fB][0] + ov[fB][1]) / 2;
         if (A.cat === 'fundo') { for (const v of linha(ov[q][0], ov[q][1], 40, 150)) add('paraf-35x14', pt(xEntrada, { [q]:v, [fB]:meio }), dir, 14, 3.5, B.id); }
         else if (bordaBeiral && ehBeiral(A)) { for (const v of linha(ov[q][0], ov[q][1], 50, 300)) add('cavilha-8x30', pt(xContato - lado*15, { [q]:v, [fB]:meio }), dir, 30, 8, B.id); }
-        else for (const v of linha(ov[q][0], ov[q][1], 50, 250)) add('paraf-40x50', pt(xEntrada, { [q]:v, [fB]:meio }), dir, 50, 4, B.id);
+        else if (!(A.papel === 'lateral' && B.juncaoLateral)) for (const v of linha(ov[q][0], ov[q][1], 50, 250)) add('paraf-40x50', pt(xEntrada, { [q]:v, [fB]:meio }), dir, 50, 4, B.id);   // minifix/cavilha: sem parafuso (85a)
       } else if (fA === ax && fB === ax) {
         // face com face: frente da gaveta (pela frente interna) e espaçador das corrediças
         const [i, j] = o;

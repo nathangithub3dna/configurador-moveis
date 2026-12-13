@@ -45,7 +45,8 @@ function fazerFixacaoParede(ctx) {
     const melhor = opcoes.sort((a, b) => b.cap - a.cap)[0];
     E.push(`Fixação na parede NÃO SEGURA: ${resumo}. Precisaria de ${melhor?.n ?? '?'} buchas ${melhor?.b.nome ?? ''} e só cabem ${maxTotal}. ` +
       'Saídas: mão-francesa ou suporte metálico embaixo (dá braço contra a parede), menos carga de uso, móvel mais alto (mais distância até os parafusos) ou parede de concreto. Chumbador químico não resolve em tijolo: quem limita é o tijolo. Ou escolha "sem cálculo" em Construção, por sua conta.');
-    trav.forEach(q => furosEm(q, Math.min(cabe(q), 2), melhor?.b));
+    // sem furo e sem bucha na compra (item 85c): não há fixação que segure; fica só o erro
+    trav.forEach(q => { q.des.furos = (q.des.furos || []).filter(f => f.tipo !== 'parede'); q.obs = 'Fixação na parede NÃO resolvida: veja o erro do projeto.'; });
     return;
   }
   // distribui pelas travessas na proporção da largura, pelo menos 2 em cada

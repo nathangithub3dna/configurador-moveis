@@ -278,7 +278,7 @@
   "minifix": {
    "lateral": {
     "minifix-pino": 6,
-    "montagem": 2,
+    "montagem": 6,
     "pino": 8,
     "calco": 8
    },
@@ -293,7 +293,7 @@
    "lateral": {
     "minifix-pino": 4,
     "cavilha": 6,
-    "montagem": 2,
+    "montagem": 6,
     "pino": 8,
     "calco": 8
    },
@@ -371,7 +371,7 @@
     6,
     482
    ],
-   "furos": 21
+   "furos": 28
   },
   {
    "id": "lateral-dir",
@@ -386,7 +386,7 @@
     6,
     482
    ],
-   "furos": 24
+   "furos": 31
   },
   {
    "id": "base",
