@@ -5,13 +5,13 @@ Aprovado pelo Nathan em 10/11/2026; reorganizado em 13/12/2026 (pedido dele: "re
 ## Como usar
 - Começo de cada conversa: ler este plano e a passagem (`docs/PASSAGEM_CONVERSA.md`).
 - O trabalho sai da **Fila**, um bloco por vez; o Nathan aprova antes do próximo.
-- Pedido novo: se já está na fila, citar o número; se não, ganha número novo (o próximo livre é **103**) e entra no bloco certo. Defeito ou perda de dados passa na frente.
+- Pedido novo: se já está na fila, citar o número; se não, ganha número novo (o próximo livre é **105**) e entra no bloco certo. Defeito ou perda de dados passa na frente.
 - Item feito: sai da Fila e ganha uma linha em **Feito** (data, commit, versão do link). O detalhe fica no GitHub e no `docs/HISTORICO.md`.
 - Conversa saindo do plano com muitos pedidos soltos: o Claude avisa e mostra onde a Fila parou.
 - Todo bloco fecha com um caso real saindo completo em todas as saídas, não só com o teste.
 
 ## Onde estamos (13/12/2026)
-Link do Claude na versão 88. Último trabalho (13/12): 85 (furos = parafusos), 94–102 (celular, Materiais, topo de app, limpeza, mesa na altura com mão-francesa, acabamentos, renderizado, ferragens reais, tela cheia) e o 3D com endereço reserva. **Próximo: Bloco 0, começando pelo 86.**
+Link do Claude na versão 89. Último trabalho (13/12): 85 (furos = parafusos), 94–102 (celular, Materiais, topo de app, limpeza, mesa na altura com mão-francesa, acabamentos, renderizado, ferragens reais, tela cheia) e o 3D com endereço reserva. **Próximo: Bloco 0, começando pelo 86.**
 
 ## Fila
 
@@ -105,6 +105,7 @@ Custo: P pequeno · M médio · G grande · GG muito grande. ★ = destrava trab
 - **18** Módulo chanfrado, curvo ou inclinado. GG
 
 ## Decisões que esperam o Nathan
+- **104** Perfil G "ao contrário" (13/12, foto da mesa): a seção foi desenhada sem ficha do fabricante [Suposição]; a aba de cima volta para trás e a cava abre para trás e para baixo. Com tampo passante em cima da gaveta o dedo não entra. Confirmar com o Nathan o lado da cava e corrigir em `tela/3d/pecas-reais.js` (geoPerfilG).
 - Bloco 0 antes do Bloco 1? (sugestão do Claude, 13/12)
 - Cor das sombras (13/12: "em vez do branco como luz, usar a cor de fundo mais clara"): o Claude mostrou 4 tons da luz do relevo e o Nathan disse que não era isso. Perguntar de novo, com exemplo grande, antes de mexer.
 - Mesa suspensa: carga de uso 7 kg (3 buchas) ou 30 kg (6 buchas).
@@ -158,6 +159,7 @@ Custo: P pequeno · M médio · G grande · GG muito grande. ★ = destrava trab
 | 98 | Móvel suspenso na altura de instalação (mesa: 750 em cima) e 2 mãos-francesas metálicas a 50° até o meio (`nucleo/ferragens/mao-francesa.js`); teste `suspenso` | 13/12 · v86 |
 | 99 | Só os acabamentos branco e Guararapes nos menus (`acabamento` em `dados/materiais.json`; projeto antigo mostra o dele "fora da lista") | 13/12 · v86 |
 | 101 | Ferragens do 3D próximas da peça real: perfil G, corrediça telescópica e trilho de correr pela seção real extrudada; parafusos com cabeça escareada e rosca, cavilha estriada, pino com colar, bucha de náilon; cores de material (bicromatizado, zincado, niquelado, madeira, náilon) e brilho de metal (`tela/3d/pecas-reais.js`) | 13/12 · v87 |
+| 103 | Chapas no 3D na cor do próprio material em qualquer tema (no tema escuro o MDF branco saía cinza) | 13/12 · v89 |
 | 102 | Celular, etapa Montar: o 3D ocupa a tela toda; topo por cima numa barra; painel do móvel numa barra "Editar o móvel" (medidas e avisos) que abre puxando (`tela/paineis/folha-movel.js`, `estilos/topo.css`) | 13/12 · v88 |
 | 100 | Modo renderizado, primeira versão: sombras, tom de foto, sem linhas e sem grade (botão Renderizado / Render) | 13/12 · v86 |
 

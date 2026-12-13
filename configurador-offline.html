@@ -14435,12 +14435,17 @@ function mapearTextura(g, pc, T) {
   }
   g.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
 }
+// chapas na cor do próprio material, em qualquer tema (13/12: no tema escuro o MDF branco saía cinza, porque usava a cor do tema por tipo de peça)
+const CATS_CHAPA = ['caixa', 'frente', 'gaveta', 'fundo', 'enchimento', 'tampo', 'livre'], matMaterial = {};
+const matDoMaterial = pc => CATS_CHAPA.includes(pc.cat) && MATERIAIS[pc.mat]?.cor
+  ? (matMaterial[pc.cat + ':' + pc.mat] ||= new THREE.MeshLambertMaterial({ color:MATERIAIS[pc.mat].cor, clippingPlanes:planos })) : null;
 const matDe = pc => pc.cor !== undefined ? (matCor[pc.cor] ||= pc.cat === 'ferragem' ? new THREE.MeshPhongMaterial({ color:pc.cor, specular:0xffffff, shininess:70, clippingPlanes:planos }) : new THREE.MeshLambertMaterial({ color:pc.cor, clippingPlanes:planos }))
-  : (texturaDoMaterial(pc.mat)?.mat || matCat[pc.cat]);
+  : (texturaDoMaterial(pc.mat)?.mat || matDoMaterial(pc) || matCat[pc.cat]);
 let fixObjs = [];
 function aplicarFix() {
   const on = estado.fix;
-  for (const m of [...['caixa','gaveta','enchimento','fundo','frente'].map(c => matCat[c]), ...Object.values(matTex)]) { if (!m) continue; m.transparent = on; m.opacity = on ? 0.16 : 1; m.depthWrite = !on; m.needsUpdate = true; }
+  const transparentes = Object.entries(matMaterial).filter(([k]) => !/^(tampo|livre):/.test(k)).map(([, m]) => m);
+  for (const m of [...['caixa','gaveta','enchimento','fundo','frente'].map(c => matCat[c]), ...transparentes, ...Object.values(matTex)]) { if (!m) continue; m.transparent = on; m.opacity = on ? 0.16 : 1; m.depthWrite = !on; m.needsUpdate = true; }
   fixObjs.forEach(o => o.visible = on);
   const leg = document.getElementById('legFix'); if (leg) leg.hidden = !on;
 }
