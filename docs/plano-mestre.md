@@ -137,7 +137,7 @@ Custo: P pequeno · M médio · G grande · GG muito grande. ★ = destrava trab
 ## Feito (desde a aprovação do plano)
 | Item | O quê | Quando |
 |---|---|---|
-| 109 | Itens do orçamento GMAD 728892 na biblioteca, com preço e origem: corrediça TT H35 Light (padrão; escolha por móvel em Construção › Corrediça das gavetas; trilho 35 mm), Perfil G Light 18 PGM002 (perfil G da lista; o DMA continua como opção), MDF branco comum 18 e Guararapes Cipres 18. Preço da biblioteca vale quando nada foi digitado na lista de compras (aparece apagado no campo; digitar troca). Folga e encaixe da GMAD [Suposição] | 13/12 |
+| 109 | Itens do orçamento GMAD 728892 na biblioteca, com preço e origem: corrediça TT H35 Light (padrão; escolha por móvel em Construção › Corrediça das gavetas; trilho 35 mm), Perfil G Light 18 PGM002 (perfil G da lista; o DMA continua como opção), MDF branco comum 18 e Guararapes Cipres 18. Preço da biblioteca vale quando nada foi digitado na lista de compras (aparece apagado no campo; digitar troca). Folga e encaixe da GMAD [Suposição] | 13/12 · 53ea287 · v97 |
 | 108 | Botão "Tela cheia" no topo do trilho do 3D (celular): some topo, etapas e "Editar o móvel"; "Sair" volta. Pede tela cheia ao navegador quando ele deixa | 13/12 |
 | 107 | 3D mostra sempre o móvel aberto, mesmo com erro (antes ficava o último móvel sem erro: abrir a mesa sem uso mostrava o armário padrão). Exportações continuam usando o último sem erro | 13/12 |
 | 105 | Móvel suspenso: o "Uso do móvel" (mesa, armário/aéreo, nicho) decide a altura do chão E a carga na parede; sem escolha é erro (antes a carga caía em armário sem avisar e a mesa ficava no chão). Aéreo 2,10 m e nicho 1,60 m de topo [Suposição]; no Ambiente a altura vem da posição na parede | 13/12 |

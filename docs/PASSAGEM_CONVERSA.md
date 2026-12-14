@@ -4,8 +4,14 @@
 Link do Claude na **versão 96** (artifact 1797208419-465e, último commit 8dfd500). Feitos hoje à tarde/noite: perfil G como a peça real (104, 104b, 104c), conferência automática de peças e furos no núcleo (92), uso do móvel suspenso decidindo altura e carga (105), tela do Montar no celular revista (106), 3D sempre do móvel aberto (107) e botão Tela cheia (108). Todos os testes iguais à referência; nenhuma referência atualizada hoje à noite.
 
 ## Próximo passo
-1. Perguntar ao Nathan (múltipla escolha) se cadastra os preços da GMAD (orçamento 728892 de 12/12, abaixo) e troca na biblioteca o perfil DMA pelo **GMAD Perfil Puxador Light 18 mm PGM002 sem espiga** e a corrediça pela **GMAD TT H35 Light**. Ele ainda não respondeu.
-2. Depois, Bloco 0 do plano mestre: item **86** (tabela de junções no lugar do contato; resolve as "entradas cobertas" da auditoria).
+1. Bloco 0 do plano mestre: item **86** (tabela de junções no lugar do contato; resolve as "entradas cobertas" da auditoria).
+
+## Atualização 13/12 22:30 — item 109 (v97, commit 53ea287)
+- Nathan respondeu: itens GMAD como opção e padrão, com preço gravado no programa; MDF branco comum na biblioteca.
+- Corrediça escolhida por móvel (Construção › Corrediça das gavetas), padrão `R.corredicaPadrao` = GMAD TT H35 Light (trilho 35 mm). Regra única em `regras.js` (`corredicaDe`, `trilhoCorredica`, `opcoesCorredica`); formulários usam o padrão.
+- Preço padrão no item da biblioteca (`preco: {valor, fonte}`, `precoPadrao`); o digitado na lista de compras prevalece; o padrão aparece apagado no campo e com a fonte na observação.
+- Perfil G: a opção 6 agora é o GMAD Light PGM002; o DMA virou a opção 7. Projeto já salvo com perfil continua com o DMA até o Nathan trocar o puxador.
+- Referência atualizada (trilho 45 → 35 e nome da corrediça nos formulários), explicado ao Nathan antes.
 
 ## Feito nesta conversa
 - Documentos do projeto atualizados (visão geral, biblioteca, regras de marcenaria, tela do celular, arquitetura, plano de execução) — pedido do Nathan.
