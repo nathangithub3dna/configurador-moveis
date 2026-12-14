@@ -11,7 +11,7 @@ Aprovado pelo Nathan em 10/11/2026; reorganizado em 13/12/2026 (pedido dele: "re
 - Todo bloco fecha com um caso real saindo completo em todas as saídas, não só com o teste.
 
 ## Onde estamos (13/12/2026)
-Link do Claude na versão 97. Último trabalho (13/12): 104–109 (perfil G real, conferência de peças e furos, uso do móvel suspenso, celular, tela cheia, itens GMAD com preço). Fila reordenada pelo Nathan. **Próximo: Bloco 0, começando pelo 86.**
+Link do Claude na versão 97. Último trabalho (13/12): 104–109 (perfil G real, conferência de peças e furos, uso do móvel suspenso, celular, tela cheia, itens GMAD com preço). Fila reordenada pelo Nathan. **Próximo: Bloco 0, item 87 (furo de topo; depende da peça de teste da loja) ou 88 (face visível).**
 
 ## Fila
 
@@ -20,7 +20,6 @@ Ordem definida pelo Nathan em 13/12: Bloco 0 → item 35 → Blocos 5, 3, 4, 7 �
 Custo: P pequeno · M médio · G grande · GG muito grande. ★ = destrava trabalho real (guarda-roupa ou cozinha).
 
 ### Bloco 0 — Base técnica (novo, 13/12; vem antes por segurança da fabricação)
-- **86** Ligação como coisa própria: tabela de junções por par de funções (quem passa por cima de quem, junção, ferragem, posições, furo de face e de topo) no lugar do contato geométrico. Absorve o antigo **32** (ligação editável e meia-esquadria 45°) e o achado **85l** (parafusos com a entrada coberta por outra peça: base × divisória sob o rodapé, travessas de fixação vizinhas, tampo passante × beiral, lateral × sarrafo no gabinete). Resolve também os parafusos que entram por divisórias sem furo (aba Furos: 88 furos × 220 parafusos no móvel padrão). G
 - **87** Furo de topo: pré-furo na peça que recebe o parafuso, cavilha ou minifix, com Ø, profundidade e distância da borda da ficha do fabricante. Depende da peça de teste da loja. M
 - **88** Face visível: cada face marcada como aparente, parede, outro módulo ou interna; a junção segue a face (sem cabeça de parafuso em face aparente). Absorve o **39** (tapa-furo na compra). M
 - **89** Junção padrão: decidir com a loja entre parafuso 4 × 50 no topo do MDF (hoje), confirmat ou minifix + cavilha. Absorve a parte de junção do **31**. P–M
@@ -120,7 +119,8 @@ Guardados para não perder; só voltam à fila se o Nathan pedir.
 ## Defeitos conhecidos
 - Corrediça GMAD TT H35 Light: folga de 13 mm por lado [Suposição] (a GMAD não publica a ficha); linha Light sem amortecedor; o orçamento cotou 45 cm e a mesa pede 40 cm.
 - Perfil G com desconto suposto de 20 mm (encaixe 10 mm): nenhum fabricante (DMA, Rometal, DMT) publica a profundidade do encaixe; conferir na barra comprada antes de cortar frentes.
-- O que a auditoria de 13/12 achou e ainda não foi corrigido está no 86 (entrada coberta, divisórias sem furo).
+- Formulário do Armário não tem furação de montagem nenhuma (só o Móvel livre e o Gabinete furam): 140 parafusos sem furo na folha. Os blocos de guarda-roupa saíram do plano; resolver se o formulário continuar em uso.
+- Cavilhas (beiral e as que entram no lugar do parafuso tapado) ainda sem furo na folha: item 87.
 
 ## Pendências fora do app (do Nathan)
 - Perguntas às lojas de Ponta Grossa (junção, furação de topo, formato do pedido).
@@ -143,6 +143,7 @@ Guardados para não perder; só voltam à fila se o Nathan pedir.
 ## Feito (desde a aprovação do plano)
 | Item | O quê | Quando |
 |---|---|---|
+| 86 | Tabela de junções (`dados/juncoes.json`): o contato acha o par, a tabela decide ferragem, posições, furo e o que fazer com entrada tapada. Ordem de montagem: peça montada depois só esconde a cabeça; montada antes faz o parafuso andar pela linha ou virar cavilha 8 × 30 [Suposição] (duas travessas de fixação na mesma divisória). Fundo da gaveta com 3,5 × 25 a cada 150 (era 4 × 50). Furo de montagem em toda peça atravessada (divisória, prateleira fixa, travessas, enchimento, lateral da gaveta), folha ↔ 3D pela ORIENTACAO; conferência e auditoria usam as mesmas regras; teste `conferencias` confere entradas tapadas | 14/12 |
 | 109 | Itens do orçamento GMAD 728892 na biblioteca, com preço e origem: corrediça TT H35 Light (padrão; escolha por móvel em Construção › Corrediça das gavetas; trilho 35 mm), Perfil G Light 18 PGM002 (perfil G da lista; o DMA continua como opção), MDF branco comum 18 e Guararapes Cipres 18. Preço da biblioteca vale quando nada foi digitado na lista de compras (aparece apagado no campo; digitar troca). Folga e encaixe da GMAD [Suposição] | 13/12 · 53ea287 · v97 |
 | 108 | Botão "Tela cheia" no topo do trilho do 3D (celular): some topo, etapas e "Editar o móvel"; "Sair" volta. Pede tela cheia ao navegador quando ele deixa | 13/12 |
 | 107 | 3D mostra sempre o móvel aberto, mesmo com erro (antes ficava o último móvel sem erro: abrir a mesa sem uso mostrava o armário padrão). Exportações continuam usando o último sem erro | 13/12 |

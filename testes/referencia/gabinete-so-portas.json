@@ -342,7 +342,36 @@
     6,
     106
    ],
-   "furos": [],
+   "furos": [
+    [
+     50,
+     91,
+     4,
+     0,
+     "montagem"
+    ],
+    [
+     263,
+     91,
+     4,
+     0,
+     "montagem"
+    ],
+    [
+     476,
+     91,
+     4,
+     0,
+     "montagem"
+    ],
+    [
+     689,
+     91,
+     4,
+     0,
+     "montagem"
+    ]
+   ],
    "rasgos": 0
   },
   {
@@ -722,7 +751,36 @@
     432,
     450
    ],
-   "furos": [],
+   "furos": [
+    [
+     16,
+     50,
+     4,
+     0,
+     "montagem"
+    ],
+    [
+     16,
+     283.3,
+     4,
+     0,
+     "montagem"
+    ],
+    [
+     16,
+     516.7,
+     4,
+     0,
+     "montagem"
+    ],
+    [
+     16,
+     750,
+     4,
+     0,
+     "montagem"
+    ]
+   ],
    "rasgos": 0
   },
   {
@@ -813,10 +871,10 @@
   "    \"02 - Lateral direita|Lateral direita|GB-02|426|800|18|1C|1|MDF RU branco fosco|376:9:4:0;213:9:4:0;50:9:4:0;401:791:4:0;351:791:4:0;75:791:4:0;25:791:4:0;9:707:4:0;9:757:4:0;366:386:5:10;46:386:5:10;389:85.5:3:10;389:117.5:3:10;389:682.5:3:10;389:714.5:3:10||Altura total da caixa.|\", _",
   "    \"03 - Base|Base|GB-03|739|426|18|1C|1|MDF RU branco fosco|||Entre as laterais.|\", _",
   "    \"04 - Travessa superior frontal|Travessa superior frontal|GB-04|739|100|18|1C|1|MDF RU branco fosco|||Apoia o tampo. Confira a folga da cuba.|\", _",
-  "    \"05 - Travessa superior traseira|Travessa superior traseira|GB-05|739|100|18|—|1|MDF RU branco fosco|||Apoia o tampo.|\", _",
+  "    \"05 - Travessa superior traseira|Travessa superior traseira|GB-05|739|100|18|—|1|MDF RU branco fosco|50:91:4:0;263:91:4:0;476:91:4:0;689:91:4:0||Apoia o tampo.|\", _",
   "    \"06 - Travessa de fixação na parede|Travessa de fixação na parede|GB-06|739|100|18|—|1|MDF RU branco fosco|50:50:6:0;369.5:50:6:0;689:50:6:0||Vertical, atrás. Recebe os parafusos da parede.|\", _",
   "    \"07 - Prateleira|Prateleira|GB-07|737|400|18|1C|1|MDF RU branco fosco|||Topo a 409 mm do chão. Apoiada em 4 pinos.|\", _",
-  "    \"08 - Enchimento esquerdo (frontal)|Enchimento esquerdo (frontal)|GB-08|25|800|18|1C|1|MDF RU branco fosco|||Fecha a folga de 25 mm entre a caixa e a parede.|\", _",
+  "    \"08 - Enchimento esquerdo (frontal)|Enchimento esquerdo (frontal)|GB-08|25|800|18|1C|1|MDF RU branco fosco|16:50:4:0;16:283.333:4:0;16:516.667:4:0;16:750:4:0||Fecha a folga de 25 mm entre a caixa e a parede.|\", _",
   "    \"09 - Sarrafo do enchimento esquerdo|Sarrafo do enchimento esquerdo|GB-09|60|800|18|—|1|MDF RU branco fosco|||Parafusado na lateral; segura o enchimento.|\", _",
   "    \"10 - Porta esquerda|Porta esquerda|GB-10|384.5|797|18|2C 2L|1|MDF RU branco fosco|362.5:100:35:13;362.5:697:35:13;35:613:5:0;35:741:5:0||2 dobradiças. Caneco Ø35 com centro a 22 mm da borda, a 100 / 697 mm da base da porta. Abre até 90°.|\", _",
   "    \"11 - Porta direita|Porta direita|GB-11|384.5|797|18|2C 2L|1|MDF RU branco fosco|22:100:35:13;22:697:35:13;349.5:613:5:0;349.5:741:5:0||2 dobradiças. Caneco Ø35 com centro a 22 mm da borda, a 100 / 697 mm da base da porta. Abre até 105°.|\", _",

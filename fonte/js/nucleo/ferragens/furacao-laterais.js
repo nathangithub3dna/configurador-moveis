@@ -10,11 +10,11 @@ function fazerFuracao(ctx) {
     && Math.abs((lado === 'esq' ? q.box[0] : q.box[1]) - xInDe(lado)) < 0.6).forEach(q => { q.juncaoLateral = J0; }));
   // FUROS DE MONTAGEM (item 85i): nascem das mesmas ligações que dão os parafusos do 3D e das compras (fixacoes.js),
   // uma regra só — antes eram duas e desencontravam (tampo passante, travessa de fixação, topo, móvel fundo)
-  const montagem = c.furarLaterais ? calcularFixacoes(pecas).filter(f => f.tipo === 'paraf-40x50') : [];
+  // item 86: a tabela de junções diz quais ligações furam a peça atravessada ("furar")
+  const montagem = c.furarLaterais ? calcularFixacoes(pecas).filter(f => f.furar) : [];
   const ordemPeca = id => pecas.findIndex(q => q.id === id);
-  const entraPor = (pc, eixo, sentido) => montagem.filter(f => f.dir[eixo] === sentido && Math.abs(f.p[eixo] - (sentido > 0 ? pc.box[2*eixo] : pc.box[2*eixo+1])) < 0.6
-    && [0,1,2].every(i => i === eixo || (f.p[i] > pc.box[2*i] - 0.6 && f.p[i] < pc.box[2*i+1] + 0.6)))
-    .sort((a, b) => ordemPeca(a.dono) - ordemPeca(b.dono) || b.p[2] - a.p[2]);   // na folha: peça por peça (ordem da lista de peças), da frente para trás
+  const atravessam = pc => montagem.filter(f => f.atravessa === pc.id)   // na folha: primeiro os que entram por cima (ou pela esquerda), peça por peça (ordem da lista), da frente para trás
+    .sort((a, b) => Math.sign(a.dir[0] + a.dir[1] + a.dir[2]) - Math.sign(b.dir[0] + b.dir[1] + b.dir[2]) || ordemPeca(a.dono) - ordemPeca(b.dono) || b.p[2] - a.p[2]);
   // FURAÇÃO DAS LATERAIS (montagem, pinos, calços, corrediças)
   if (c.furarLaterais) ['esq','dir'].forEach(lado => {
     const lat = pecas.find(q => q.papel === 'lateral' && q.lado === lado); if (!lat) return;
@@ -44,7 +44,7 @@ function fazerFuracao(ctx) {
       });
     });
     // parafusos que atravessam esta lateral (base, topo, travessas, divisórias, rodapé, reforços…): um furo em cada
-    entraPor(lat, 0, lado === 'esq' ? 1 : -1).forEach(f => furo(f.p[2], f.p[1], 4, 0, 'montagem'));
+    atravessam(lat).forEach(f => furo(f.p[2], f.p[1], 4, 0, 'montagem'));
     const pf = c.prateleira.furacao, vistos = new Set();
     const pino = (z, y) => {
       // Formulários também desenham a furação fora do limite quando há erro
@@ -65,11 +65,11 @@ function fazerFuracao(ctx) {
     pecas.filter(q => q.papel === 'corredica' && q.lado === lado && Math.abs((lado === 'esq' ? q.box[0] : q.box[1]) - xIn) < 0.6).forEach(cr => { const yc = (cr.box[2]+cr.box[3])/2; linhas.push({ x1:X(zCor), y1:Y(yc), x2:X(cr.box[4]), y2:Y(yc), txt:'eixo da corrediça' }); [zCor-37, cr.box[4]+37].forEach(z => furo(z, yc, 3, 10, 'corredica')); });
     lat.des.furos = furos; lat.des.linhas = linhas;
   });
-  // topo e base (passantes ou entre as laterais — item 85h, decisão do Nathan 13/12: furar todas as ligações):
-  // um furo passante em cada parafuso que entra por eles, de cima ou de baixo (laterais, divisórias, travessas, beirais, rodapé…);
+  // toda outra peça atravessada (item 85h: furar todas as ligações; item 86: não só topo e base — divisórias, prateleira fixa,
+  // travessas, laterais da gaveta…): um furo passante em cada parafuso que entra por ela, na posição da folha (pontoNaFolha);
   // furos de minifix/cavilha que já estejam na peça ficam
-  if (c.furarLaterais) ['base','topo'].forEach(pp => { const pc = pecas.find(q => q.papel === pp); if (!pc) return;
-    const novos = [...entraPor(pc, 1, -1), ...entraPor(pc, 1, 1)].map(f => ({ x:f.p[0] - pc.box[0], y:pc.box[5] - f.p[2], d:4, prof:0, tipo:'montagem' }));
+  if (c.furarLaterais) pecas.filter(pc => pc.papel !== 'lateral' && pc.des && montagem.some(f => f.atravessa === pc.id)).forEach(pc => {
+    const novos = atravessam(pc).map(f => { const [x, y] = pontoNaFolha(pc, f.p); return { x, y, d:4, prof:0, tipo:'montagem' }; });
     pc.des.furos = [...(pc.des.furos || []).filter(f => f.tipo !== 'montagem'), ...novos]; });
   // rasgos (canais) para o fundo encaixado
   if (rasgo) pecas.filter(q => ['lateral','base','topo','travessa'].includes(q.papel) && q.box[4] <= zFundo).forEach(q =>

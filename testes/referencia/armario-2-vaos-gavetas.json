@@ -1811,10 +1811,11 @@
   "2 un Puxador Como 320 mm, inox escovado — Hettich 115078",
   "4 un Puxador Elemento G 128 mm, preto fosco — Zen Design ZP5455.24",
   "24 un Suporte de prateleira, pino 5 mm",
-  "130 un Parafuso 4,0 × 50 (montagem da caixa)",
+  "90 un Parafuso 4,0 × 50 (montagem da caixa)",
   "10 un Parafuso 4,0 × 30 (espaçador das corrediças)",
   "180 un Parafuso 3,5 × 14 (dobradiças, corrediças, fundos)",
-  "16 un Parafuso 3,5 × 25 (frente da gaveta)",
+  "64 un Parafuso 3,5 × 25 (frente e fundo da gaveta, divisória dupla)",
+  "3 un Cavilha de madeira 8 × 30 mm + cola",
   "4 un Parafuso 5,0 × 60 + bucha S8 (parede)",
   "35 m Fita de borda PVC 22 mm branca"
  ],
@@ -1835,7 +1836,7 @@
    ]
   }
  ],
- "compras": 14,
+ "compras": 15,
  "ilogic": [
   "  Dim pecas() As String = { _",
   "    \"01 - Lateral esquerda|Lateral esquerda|AAS-01|376|2100|18|1C|1|MDF RU branco fosco|||Altura total, até o chão (rodapé recuado).|\", _",
@@ -1898,10 +1899,11 @@
   "    \"15|900|0|0|-1|0|0|0|1|0|0|0|-1|Fundo do móvel\" }"
  ],
  "fixacoes": {
-  "paraf-40x50": 106,
+  "paraf-40x50": 72,
   "paraf-35x14": 69,
+  "cavilha-8x30": 2,
   "paraf-40x30": 8,
-  "paraf-35x25": 16,
+  "paraf-35x25": 64,
   "paraf-50x60-bucha": 4,
   "pino-5": 24
  }

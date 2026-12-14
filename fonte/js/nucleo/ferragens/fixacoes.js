@@ -1,16 +1,31 @@
 /* =====================================================================
-   3c. FIXAÇÕES — calculadas pelo contato entre as peças (vale para qualquer tipo)
-   Face de uma peça encostada no topo de outra: parafuso atravessa a primeira e entra no topo da segunda.
-   Topo com topo: cavilha. Fundo: parafuso 3,5 × 14 a cada ~150 mm.
-   Cada item: { tipo, p:[x,y,z] entrada, dir:[x,y,z], comp, d, dono }
+   3c. FIXAÇÕES — o contato entre as peças acha o par; a TABELA DE JUNÇÕES (dados/juncoes.json, item 86)
+   decide a ferragem, as posições, se a peça atravessada é furada e o que fazer quando a entrada está tapada.
+   Contatos: face-topo (a face de A encosta no topo de B: a ferragem atravessa A e entra em B), face-face, topo-topo.
+   Cada item: { tipo, p:[x,y,z] entrada, dir:[x,y,z], comp, d, dono, atravessa?, furar?, regra }
    ===================================================================== */
+// a regra combina com a peça? (papel, cat, naoCat, id = fim do nome, juncaoLateral)
+const juncaoCombina = (filtro, pc) => !filtro || ((!filtro.papel || filtro.papel.includes(pc.papel)) && (!filtro.cat || filtro.cat.includes(pc.cat))
+  && (!filtro.naoCat || !filtro.naoCat.includes(pc.cat)) && (!filtro.id || pc.id.endsWith(filtro.id)) && (!filtro.juncaoLateral || !!pc.juncaoLateral));
+const regraJuncao = (contato, A, B) => JUNCOES.regras.find(r => r.contato === contato && juncaoCombina(r.a, A) && juncaoCombina(r.b, B) && (!r.umaVez || A.id < B.id)) || null;
+// ORDEM DE MONTAGEM: [posição da função na tabela, posição na lista de peças]; função fora da tabela = antes de tudo
+function chaveMontagem(pecas) {
+  const idx = new Map(pecas.map((q, i) => [q, i]));
+  return q => [JUNCOES.ordemMontagem.indexOf(q.papel), idx.get(q) ?? 0];
+}
+const antesDe = (k1, k2) => k1[0] < k2[0] || (k1[0] === k2[0] && k1[1] < k2[1]);
+
 function calcularFixacoes(pecas) {
   const F = [], ext = pc => [0,1,2].map(i => pc.box[2*i+1] - pc.box[2*i]);
   const fino = pc => { const e = ext(pc); return e.indexOf(Math.min(...e)); };
   const P = pecas.filter(pc => pc.lista && ['caixa','gaveta','enchimento','fundo','frente'].includes(pc.cat) && pc.box);
   const linha = (a, b, margem, passo) => { const L = b - a, m = Math.min(margem, L*0.25); if (L < 60) return [(a+b)/2];
-    const n = Math.max(2, Math.ceil((L - 2*m)/passo) + 1); return Array.from({ length:n }, (_, i) => a + m + (L - 2*m)*i/(n-1)); };
-  const add = (tipo, p, dir, comp, d, dono) => F.push({ tipo, p, dir, comp, d, dono });
+    const n = Math.max(2, Math.ceil((L - 2*m)/(passo || 1e9)) + 1); return Array.from({ length:n }, (_, i) => a + m + (L - 2*m)*i/(n-1)); };
+  const add = (tipo, p, dir, comp, d, dono, extra) => F.push({ tipo, p, dir, comp, d, dono, ...extra });
+  const chave = chaveMontagem(pecas), solidas = pecas.filter(q => q.lista && q.box);
+  // ENTRADA TAPADA: a face por onde a ferragem entra está coberta por uma peça montada antes da ligação
+  const tapada = (p, dir, A, B) => { const fora = p.map((v, i) => v - dir[i] * 0.5), kJ = antesDe(chave(A), chave(B)) ? chave(B) : chave(A);
+    return solidas.find(C => C !== A && C !== B && [0,1,2].every(i => fora[i] > C.box[2*i] - 0.01 && fora[i] < C.box[2*i+1] + 0.01) && antesDe(chave(C), kJ)) || null; };
   for (const A of P) for (const B of P) {
     if (A === B) continue;
     for (let ax = 0; ax < 3; ax++) {
@@ -20,36 +35,34 @@ function calcularFixacoes(pecas) {
       o.forEach(i => ov[i] = [Math.max(A.box[2*i], B.box[2*i]), Math.min(A.box[2*i+1], B.box[2*i+1])]);
       if (o.some(i => ov[i][1] - ov[i][0] < 1)) continue;
       const fA = fino(A), fB = fino(B), dir = [0,0,0]; dir[ax] = lado;
+      const contato = fA === ax && fB !== ax ? 'face-topo' : fA === ax && fB === ax ? 'face-face' : fA !== ax && fB !== ax ? 'topo-topo' : null;
+      const rg = contato && regraJuncao(contato, A, B); if (!rg || !rg.ferragem) continue;
       const xEntrada = lado === 1 ? A.box[2*ax] : A.box[2*ax+1], xContato = lado === 1 ? A.box[2*ax+1] : A.box[2*ax];
       const pt = (vAx, vals) => { const q = [0,0,0]; q[ax] = vAx; o.forEach(i => q[i] = vals[i]); return q; };
-      const ehBeiral = pc => pc.papel === 'beiral-frontal' || pc.papel === 'beiral-lateral', bordaBeiral = ehBeiral(A) || ehBeiral(B);
-      if (fA === ax && fB !== ax && A.cat !== 'frente' && B.cat !== 'frente') {
-        // A atravessada, entra no topo de B; linha ao longo do eixo do plano que não é a espessura de B
-        const q = o.find(i => i !== fB), meio = (ov[fB][0] + ov[fB][1]) / 2;
-        if (A.cat === 'fundo') { for (const v of linha(ov[q][0], ov[q][1], 40, 150)) add('paraf-35x14', pt(xEntrada, { [q]:v, [fB]:meio }), dir, 14, 3.5, B.id); }
-        else if (bordaBeiral && ehBeiral(A)) { for (const v of linha(ov[q][0], ov[q][1], 50, 300)) add('cavilha-8x30', pt(xContato - lado*15, { [q]:v, [fB]:meio }), dir, 30, 8, B.id); }
-        else if (!(A.papel === 'lateral' && B.juncaoLateral)) for (const v0 of linha(ov[q][0], ov[q][1], 50, 250)) {   // minifix/cavilha: sem parafuso (85a)
-          // dois parafusos atravessando a mesma peça no mesmo ponto (ex.: base furada para a divisória em cima e para o rodapé embaixo)
-          // se cruzariam dentro dela: o segundo anda 30 mm para dentro da sua linha (item 92)
-          const ocupado = v => F.some(f => f.atravessa === A.id && Math.abs(f.p[q] - v) < 10 && Math.abs(f.p[fB] - meio) < 10);
-          let v = v0; if (ocupado(v)) { const p2 = v0 + (v0 < (ov[q][0] + ov[q][1]) / 2 ? 30 : -30); if (p2 > ov[q][0] + 10 && p2 < ov[q][1] - 10 && !ocupado(p2)) v = p2; }
-          add('paraf-40x50', pt(xEntrada, { [q]:v, [fB]:meio }), dir, 50, 4, B.id); F[F.length - 1].atravessa = A.id;
-        }
-      } else if (fA === ax && fB === ax) {
-        // face com face: frente da gaveta (pela frente interna) e espaçador das corrediças
+      const { ref, comp, d } = rg.ferragem, xPonto = rg.ponto === 'contato' ? xContato - lado*15 : xEntrada;
+      if (rg.grade) {   // face com face: grade nas duas direções da face
         const [i, j] = o;
-        if (B.cat === 'frente' && /-frente-interna$/.test(A.id)) {
-          for (const u of linha(ov[i][0], ov[i][1], 60, 1e9)) for (const v of linha(ov[j][0], ov[j][1], 30, 1e9)) add('paraf-35x25', pt(xEntrada, { [i]:u, [j]:v }), dir, 25, 3.5, B.id);
-        } else if (A.papel === 'divisoria-vertical' && B.papel === 'divisoria-vertical' && A.id < B.id) {
-          // divisória dupla (item 19): as duas chapas coladas, unidas por parafusos curtos (não atravessam as duas)
-          for (const u of linha(ov[i][0], ov[i][1], 60, 300)) for (const v of linha(ov[j][0], ov[j][1], 60, 300)) add('paraf-35x25', pt(xEntrada, { [i]:u, [j]:v }), dir, 25, 3.5, B.id);
-        } else if (A.papel === 'espacador' && B.cat !== 'frente') {
-          for (const u of linha(ov[i][0], ov[i][1], 60, 300)) for (const v of linha(ov[j][0], ov[j][1], 50, 1e9)) add('paraf-40x30', pt(xEntrada, { [i]:u, [j]:v }), dir, 30, 4, B.id);
+        for (const u of linha(ov[i][0], ov[i][1], rg.grade.u.margem, rg.grade.u.passo)) for (const v of linha(ov[j][0], ov[j][1], rg.grade.v.margem, rg.grade.v.passo))
+          add(ref, pt(xPonto, { [i]:u, [j]:v }), dir, comp, d, B.id, { regra:rg.nome });
+        continue;
+      }
+      // uma linha ao longo da direção que não é a espessura (de B no face-topo, de A no topo-topo), no meio da espessura
+      const fE = contato === 'topo-topo' ? fA : fB, q = o.find(i => i !== fE), meio = (ov[fE][0] + ov[fE][1]) / 2;
+      // dois parafusos atravessando a mesma peça no mesmo ponto (ex.: base furada para a divisória em cima e para o rodapé embaixo)
+      // se cruzariam dentro dela: o segundo anda 30 mm para dentro da sua linha (item 92)
+      const ocupado = v => F.some(f => f.atravessa === A.id && Math.abs(f.p[q] - v) < 10 && Math.abs(f.p[fE] - meio) < 10);
+      const livre = v => !ocupado(v) && !(rg.ponto === 'entrada' && tapada(pt(xPonto, { [q]:v, [fE]:meio }), dir, A, B));
+      for (const v0 of linha(ov[q][0], ov[q][1], rg.linha.margem, rg.linha.passo)) {
+        let v = v0;
+        if (rg.furar && ocupado(v)) { const p2 = v0 + (v0 < (ov[q][0] + ov[q][1]) / 2 ? 30 : -30); if (p2 > ov[q][0] + 10 && p2 < ov[q][1] - 10 && !ocupado(p2)) v = p2; }
+        if (rg.ponto === 'entrada' && tapada(pt(xPonto, { [q]:v, [fE]:meio }), dir, A, B)) {
+          // entrada tapada (item 86): anda pela linha, de 10 em 10 mm, até um ponto livre; se não houver, a ferragem da regra para esse caso
+          const cand = []; for (let k = 10; k < ov[q][1] - ov[q][0]; k += 10) cand.push(v - k, v + k);
+          const v2 = cand.find(c => c > ov[q][0] + 10 && c < ov[q][1] - 10 && livre(c));
+          if (v2 !== undefined) v = v2;
+          else if (rg.seCoberta) { const s = rg.seCoberta; add(s.ref, pt(xContato - lado*15, { [q]:v, [fE]:meio }), dir, s.comp, s.d, B.id, { regra:rg.nome, noLugarDe:ref, atravessa:A.id }); continue; }
         }
-      } else if (fA !== ax && fB !== ax && A.id < B.id && bordaBeiral) {
-        // topo com topo (beiral sobre a lateral): cavilhas
-        const q = o.find(i => i !== fA), meio = (ov[fA][0] + ov[fA][1]) / 2;
-        for (const v of linha(ov[q][0], ov[q][1], 50, 300)) add('cavilha-8x30', pt(xContato - lado*15, { [q]:v, [fA]:meio }), dir, 30, 8, B.id);
+        add(ref, pt(xPonto, { [q]:v, [fE]:meio }), dir, comp, d, B.id, rg.furar ? { regra:rg.nome, atravessa:A.id, furar:true } : { regra:rg.nome });
       }
     }
   }
@@ -63,4 +76,3 @@ function calcularFixacoes(pecas) {
   }
   return F;
 }
-

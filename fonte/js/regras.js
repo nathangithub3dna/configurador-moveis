@@ -34,6 +34,8 @@ const opcoesCorredica = () => Object.keys(BIBLIOTECA).filter(ehKitCorredica).sor
   return [k, (b.rot || b.nome) + (k === R.corredicaPadrao ? ' (padrão)' : '')]; });   // rot = nome curto para o menu
 const METODOS_CONSTRUCAO = /*@dados:metodos-construcao*/null;
 const FIXACAO_PAREDE = /*@dados:fixacao-parede*/null;
+// TABELA DE JUNÇÕES (item 86): que ferragem liga cada par de peças e em que ordem as peças são montadas — nucleo/ferragens/fixacoes.js
+const JUNCOES = /*@dados:juncoes*/null;
 // acabamentos que aparecem nos menus (pedido do Nathan 13/12: só o branco e o Guararapes) — marcados com "acabamento" em dados/materiais.json.
 // Um projeto antigo com outro material continua mostrando o dele, marcado "fora da lista".
 // Perfil G de encaixe: o U abraça a borda da frente por FORA; a parede de cada lado = (largura externa − espessura da frente) / 2.
@@ -83,6 +85,13 @@ const ORIENTACAO = {
   'frente-interna-gaveta': ['+x','+y'], 'traseira-gaveta': ['+x','+y'], 'enchimento': ['+x','+y'],
   'lateral-gaveta:esq': ['+z','+y'], 'lateral-gaveta:dir': ['-z','+y'], 'sarrafo': ['+z','+y'],
 };
+// FOLHA ↔ 3D (item 86): os eixos da vista de cada peça são os do Inventor (ORIENTACAO); X e Y a partir do canto inferior esquerdo da vista.
+// Uma regra só para quem põe furo na folha a partir do 3D (furação) e para quem lê o furo de volta (conferência, auditoria).
+const EIXO_FOLHA = { x:0, y:1, z:2 };
+const eixosFolha = pc => (ORIENTACAO[pc.papel + ':' + pc.lado] || ORIENTACAO[pc.papel] || ['+x','-z']).map(s => [EIXO_FOLHA[s[1]], s[0] === '-' ? -1 : 1]);
+const pontoNaFolha = (pc, p) => eixosFolha(pc).map(([i, s]) => s > 0 ? p[i] - pc.box[2*i] : pc.box[2*i+1] - p[i]);
+const pontoDaFolha = (pc, f) => { const p = [0,1,2].map(i => pc.box[2*i]);
+  eixosFolha(pc).forEach(([i, s], k) => { const v = k ? f.y : f.x; p[i] = s > 0 ? pc.box[2*i] + v : pc.box[2*i+1] - v; }); return p; };
 const chapasDe = (mat, esp) => Object.entries(BIBLIOTECA).filter(([,b]) => b.unid==='chapa' && b.mat===mat && b.esp===esp).map(([k]) => k);
 const chapaDe = (mat, esp) => chapasDe(mat, esp)[0] || null;
 

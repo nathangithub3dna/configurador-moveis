@@ -1,0 +1,281 @@
+{
+  "_explicacao": {
+    "regras": "Tabela de junções (item 86): para cada par de peças que se encostam, a primeira regra que combina decide a ferragem. O contato só acha o par; a regra vem daqui. 'contato': face-topo (a face da peça 'a' encosta no topo da peça 'b': a ferragem atravessa 'a' e entra em 'b'), face-face (duas faces) ou topo-topo. 'a'/'b': papel (função da peça), cat (categoria), id (fim do nome), juncaoLateral (peça presa por minifix/cavilha). 'ferragem': ref da biblioteca, comprimento e diâmetro; null = sem ferragem aqui (outra regra cuida). 'linha': margem até a ponta e passo máximo entre ferragens; 'grade': duas linhas (u e v) para face com face. 'ponto': 'entrada' (na face de fora da peça atravessada) ou 'contato' (cavilha: metade em cada peça). 'furar': furo passante na peça atravessada, na folha. 'seCoberta': o que fazer quando a peça que tapa a entrada já está montada — anda pela linha até achar lugar livre e, se não houver, usa esta ferragem no lugar.",
+    "ordemMontagem": "Ordem em que as peças são montadas (item 86). Uma peça que tapa a entrada de um parafuso só atrapalha se for montada antes da ligação; montada depois, ela só esconde a cabeça. Mesma função: monta antes a que vem primeiro na lista de peças. Função fora da lista: conta como montada antes de tudo (o programa prefere achar problema a esconder).",
+    "cavilhaNoLugar": "[Suposição] Cavilha 8 × 30 + cola quando a entrada do parafuso fica tapada por peça já montada (ex.: duas travessas de fixação dos dois lados da mesma divisória). Confirmar com a loja (item 89); o furo de topo da cavilha é o item 87."
+  },
+  "ordemMontagem": [
+    "lateral",
+    "base",
+    "topo",
+    "divisoria",
+    "divisoria-vertical",
+    "travessa",
+    "prateleira-fixa",
+    "reforco",
+    "travessa-fixacao",
+    "espacador",
+    "enchimento",
+    "lateral-gaveta",
+    "frente-interna-gaveta",
+    "traseira-gaveta",
+    "fundo-gaveta",
+    "rodape",
+    "sarrafo",
+    "beiral-frontal",
+    "beiral-lateral",
+    "fundo",
+    "emenda-fundo",
+    "frente-gaveta",
+    "porta",
+    "porta-basculante",
+    "porta-correr"
+  ],
+  "regras": [
+    {
+      "nome": "frente da caixa: sem ferragem por contato",
+      "contato": "face-topo",
+      "a": {
+        "cat": [
+          "frente"
+        ]
+      },
+      "ferragem": null
+    },
+    {
+      "nome": "frente da caixa: sem ferragem por contato",
+      "contato": "face-topo",
+      "b": {
+        "cat": [
+          "frente"
+        ]
+      },
+      "ferragem": null
+    },
+    {
+      "nome": "fundo pregado na caixa",
+      "contato": "face-topo",
+      "a": {
+        "cat": [
+          "fundo"
+        ]
+      },
+      "ferragem": {
+        "ref": "paraf-35x14",
+        "comp": 14,
+        "d": 3.5
+      },
+      "linha": {
+        "margem": 40,
+        "passo": 150
+      },
+      "ponto": "entrada"
+    },
+    {
+      "nome": "beiral sobre a caixa",
+      "contato": "face-topo",
+      "a": {
+        "papel": [
+          "beiral-frontal",
+          "beiral-lateral"
+        ]
+      },
+      "ferragem": {
+        "ref": "cavilha-8x30",
+        "comp": 30,
+        "d": 8
+      },
+      "linha": {
+        "margem": 50,
+        "passo": 300
+      },
+      "ponto": "contato"
+    },
+    {
+      "nome": "lateral com minifix ou cavilha (furação própria)",
+      "contato": "face-topo",
+      "a": {
+        "papel": [
+          "lateral"
+        ]
+      },
+      "b": {
+        "juncaoLateral": true
+      },
+      "ferragem": null
+    },
+    {
+      "nome": "fundo da gaveta parafusado por baixo",
+      "contato": "face-topo",
+      "a": {
+        "papel": [
+          "fundo-gaveta"
+        ]
+      },
+      "ferragem": {
+        "ref": "paraf-35x25",
+        "comp": 25,
+        "d": 3.5
+      },
+      "linha": {
+        "margem": 40,
+        "passo": 150
+      },
+      "ponto": "entrada",
+      "obs": "[Suposição] 3,5 × 25 a cada 150 mm: atravessa o fundo de 6 mm e entra 19 mm no topo das laterais, da frente e da traseira da gaveta (antes saía 4 × 50, grande demais para o topo de 15 mm)."
+    },
+    {
+      "nome": "peça da caixa no topo de outra",
+      "contato": "face-topo",
+      "ferragem": {
+        "ref": "paraf-40x50",
+        "comp": 50,
+        "d": 4
+      },
+      "linha": {
+        "margem": 50,
+        "passo": 250
+      },
+      "ponto": "entrada",
+      "furar": true,
+      "seCoberta": {
+        "ref": "cavilha-8x30",
+        "comp": 30,
+        "d": 8
+      }
+    },
+    {
+      "nome": "frente da gaveta presa pela frente interna",
+      "contato": "face-face",
+      "a": {
+        "papel": [
+          "frente-interna-gaveta"
+        ]
+      },
+      "b": {
+        "cat": [
+          "frente"
+        ]
+      },
+      "ferragem": {
+        "ref": "paraf-35x25",
+        "comp": 25,
+        "d": 3.5
+      },
+      "grade": {
+        "u": {
+          "margem": 60,
+          "passo": null
+        },
+        "v": {
+          "margem": 30,
+          "passo": null
+        }
+      },
+      "ponto": "entrada"
+    },
+    {
+      "nome": "divisória dupla: as duas chapas unidas",
+      "contato": "face-face",
+      "a": {
+        "papel": [
+          "divisoria-vertical"
+        ]
+      },
+      "b": {
+        "papel": [
+          "divisoria-vertical"
+        ]
+      },
+      "umaVez": true,
+      "ferragem": {
+        "ref": "paraf-35x25",
+        "comp": 25,
+        "d": 3.5
+      },
+      "grade": {
+        "u": {
+          "margem": 60,
+          "passo": 300
+        },
+        "v": {
+          "margem": 60,
+          "passo": 300
+        }
+      },
+      "ponto": "entrada"
+    },
+    {
+      "nome": "espaçador das corrediças na lateral",
+      "contato": "face-face",
+      "a": {
+        "papel": [
+          "espacador"
+        ]
+      },
+      "b": {
+        "naoCat": [
+          "frente"
+        ]
+      },
+      "ferragem": {
+        "ref": "paraf-40x30",
+        "comp": 30,
+        "d": 4
+      },
+      "grade": {
+        "u": {
+          "margem": 60,
+          "passo": 300
+        },
+        "v": {
+          "margem": 50,
+          "passo": null
+        }
+      },
+      "ponto": "entrada"
+    },
+    {
+      "nome": "beiral topo com topo na lateral",
+      "contato": "topo-topo",
+      "a": {
+        "papel": [
+          "beiral-frontal",
+          "beiral-lateral"
+        ]
+      },
+      "umaVez": true,
+      "ferragem": {
+        "ref": "cavilha-8x30",
+        "comp": 30,
+        "d": 8
+      },
+      "linha": {
+        "margem": 50,
+        "passo": 300
+      },
+      "ponto": "contato"
+    },
+    {
+      "nome": "beiral topo com topo na lateral",
+      "contato": "topo-topo",
+      "b": {
+        "papel": [
+          "beiral-frontal",
+          "beiral-lateral"
+        ]
+      },
+      "umaVez": true,
+      "ferragem": {
+        "ref": "cavilha-8x30",
+        "comp": 30,
+        "d": 8
+      },
+      "linha": {
+        "margem": 50,
+        "passo": 300
+      },
+      "ponto": "contato"
+    }
+  ]
+}

@@ -602,7 +602,7 @@
     6,
     482
    ],
-   "furos": 0
+   "furos": 5
   },
   {
    "id": "gaveta-1-frente",
@@ -632,7 +632,7 @@
     32,
     482
    ],
-   "furos": 0
+   "furos": 4
   },
   {
    "id": "gaveta-1-lateral-dir",
@@ -647,7 +647,7 @@
     32,
     482
    ],
-   "furos": 0
+   "furos": 4
   },
   {
    "id": "gaveta-1-frente-interna",
@@ -761,7 +761,7 @@
     32,
     482
    ],
-   "furos": 0
+   "furos": 4
   },
   {
    "id": "gaveta-2-lateral-dir",
@@ -776,7 +776,7 @@
     32,
     482
    ],
-   "furos": 0
+   "furos": 4
   },
   {
    "id": "gaveta-2-frente-interna",

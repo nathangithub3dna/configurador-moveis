@@ -2,6 +2,7 @@
 // mesa suspensa e 3 colunas, com e sem perfil G em gaveta, porta, basculante e gaveta interna — nenhuma peça pode
 // atravessar outra, nenhum perfil pode entrar no MDF e nenhum furo pode sair da peça, encostar na borda ou cruzar outro.
 // E a conferência precisa pegar o defeito de propósito (base 40 mm mais larga atravessando as laterais).
+// Item 86: nenhuma entrada de parafuso tapada por peça montada antes; furação igual às ligações; cavilha onde a entrada fica tapada.
 
 module.exports = { id:'conferencias', descricao:'Peças que se atravessam, perfil dentro do MDF, furos ruins (item 92)', async executar({ ctx, pagina, nm }) {
   let falhas = 0;
@@ -37,7 +38,13 @@ module.exports = { id:'conferencias', descricao:'Peças que se atravessam, perfi
     const confere = e => /Peças se atravessando|Furação com problema/.test(e);
     const out = {};
     for (const [k, [tipo, p]] of Object.entries(casos)) { const res = T[tipo].gerar(p);
-      out[k] = { achou:(res.erros || []).filter(confere), perfis:res.pecas.filter(q => q.forma?.modelo === 'perfil').length }; }
+      // item 86: nenhuma entrada de parafuso tapada por peça montada antes da ligação; furação igual às ligações
+      const C = window.__configurador, fx = C.calcularFixacoes(res.pecas), chave = C.chaveMontagem(res.pecas), id = i => res.pecas.find(q => q.id === i);
+      const tapadas = fx.filter(f => f.atravessa && /^paraf-/.test(f.tipo)).filter(f => { const A = id(f.atravessa), B = id(f.dono), fora = f.p.map((v, i) => v - f.dir[i] * 0.5);
+        const kJ = C.antesDe(chave(A), chave(B)) ? chave(B) : chave(A);
+        return res.pecas.some(q => q.lista && q.box && q !== A && q !== B && [0,1,2].every(i => fora[i] > q.box[2*i] - 0.01 && fora[i] < q.box[2*i+1] + 0.01) && C.antesDe(chave(q), kJ)); });
+      out[k] = { achou:[...(res.erros || []).filter(confere), ...(res.erros || []).filter(e => /Furação diverge/.test(e)), ...tapadas.map(f => `entrada tapada ${f.tipo} → ${f.dono}`)],
+        perfis:res.pecas.filter(q => q.forma?.modelo === 'perfil').length, noLugar:fx.filter(f => f.noLugarDe).length }; }
     const base = M(); base.pecasAjuste = { base:{ medidas:{ x:{ valor:(T.modulo.gerar(M()).pecas.find(q => q.id === 'base').comp) + 40, fixo:'centro' } } } };
     out.defeito = { achou:(T.modulo.gerar(base).erros || []).filter(confere) };
     return out;
@@ -46,6 +53,7 @@ module.exports = { id:'conferencias', descricao:'Peças que se atravessam, perfi
   for (const [k, v] of Object.entries(r)) if (k !== 'defeito' && v.achou.length) prob.push(`${k}: ${v.achou.join(' / ')}`);
   for (const k of ['armarioPerfil', 'mesaG', 'mesaGPassante', 'mesaGEmbutida', 'colG', 'colGPassante']) if (!r[k].perfis) prob.push(`${k}: o caso não tem perfil G (o teste não estaria conferindo nada)`);
   if (!r.defeito.achou.length) prob.push('a conferência não pegou a base atravessando as laterais');
+  if (!r.armario.noLugar) prob.push('armário com travessas dos dois lados da divisória sem a cavilha no lugar do parafuso tapado (item 86)');
   if (erros.length) prob.push('erro na página: ' + erros.join(' | '));
   if (prob.length) { falhas++; console.log('CONFERÊNCIAS DO NÚCLEO (92) ERRADO\n  ' + prob.join('\n  ')); }
   else console.log('CONFERÊNCIAS DO NÚCLEO (92) OK');

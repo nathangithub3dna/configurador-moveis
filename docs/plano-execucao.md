@@ -213,7 +213,7 @@ funciona; arquitetura.md e CLAUDE.md descrevem a estrutura nova.
 | Item | Onde |
 |---|---|
 | 85 furos = parafusos | nucleo/ferragens/furacao-laterais.js, fixacoes.js, conferencia-furos.js; teste furacao; ferramentas/auditoria-fixacoes.js |
-| 86–92 Bloco 0 | docs/conhecimento-tecnico.md (seções 2 e 3); a tabela de junções (86) substitui o contato em fixacoes.js |
+| 86–92 Bloco 0 | docs/conhecimento-tecnico.md (seções 2 e 3). 86 feito: regras em dados/juncoes.json (JUNCOES em regras.js), lidas por nucleo/ferragens/fixacoes.js (regraJuncao, chaveMontagem, antesDe); folha ↔ 3D em regras.js (pontoNaFolha, pontoDaFolha) usado por furacao-laterais.js, conferencia-furos.js e pela auditoria |
 | 94 trilho do 3D | tela/paineis/trilho-3d.js + barra-abas.js; estilos layout.css/componentes.css |
 | 95 Conferência e Materiais | fonte/pagina.html (seções data-secao="materiais"), tela/paineis/materiais.js; Particular em saidas.js (listaDeCompras) |
 | 96, 102 topo e tela cheia no celular | estilos/topo.css, tela/paineis/folha-movel.js |

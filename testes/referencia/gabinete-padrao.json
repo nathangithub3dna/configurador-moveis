@@ -414,7 +414,36 @@
     6,
     106
    ],
-   "furos": [],
+   "furos": [
+    [
+     50,
+     91,
+     4,
+     0,
+     "montagem"
+    ],
+    [
+     263,
+     91,
+     4,
+     0,
+     "montagem"
+    ],
+    [
+     476,
+     91,
+     4,
+     0,
+     "montagem"
+    ],
+    [
+     689,
+     91,
+     4,
+     0,
+     "montagem"
+    ]
+   ],
    "rasgos": 0
   },
   {
@@ -581,7 +610,36 @@
     32,
     432
    ],
-   "furos": [],
+   "furos": [
+    [
+     9,
+     32.5,
+     4,
+     0,
+     "montagem"
+    ],
+    [
+     9,
+     97.5,
+     4,
+     0,
+     "montagem"
+    ],
+    [
+     391,
+     32.5,
+     4,
+     0,
+     "montagem"
+    ],
+    [
+     391,
+     97.5,
+     4,
+     0,
+     "montagem"
+    ]
+   ],
    "rasgos": 0
   },
   {
@@ -607,7 +665,36 @@
     32,
     432
    ],
-   "furos": [],
+   "furos": [
+    [
+     9,
+     32.5,
+     4,
+     0,
+     "montagem"
+    ],
+    [
+     9,
+     97.5,
+     4,
+     0,
+     "montagem"
+    ],
+    [
+     391,
+     32.5,
+     4,
+     0,
+     "montagem"
+    ],
+    [
+     391,
+     97.5,
+     4,
+     0,
+     "montagem"
+    ]
+   ],
    "rasgos": 0
   },
   {
@@ -1078,7 +1165,36 @@
     432,
     450
    ],
-   "furos": [],
+   "furos": [
+    [
+     16,
+     50,
+     4,
+     0,
+     "montagem"
+    ],
+    [
+     16,
+     283.3,
+     4,
+     0,
+     "montagem"
+    ],
+    [
+     16,
+     516.7,
+     4,
+     0,
+     "montagem"
+    ],
+    [
+     16,
+     750,
+     4,
+     0,
+     "montagem"
+    ]
+   ],
    "rasgos": 0
   },
   {
@@ -1143,7 +1259,7 @@
   "4 un Suporte de prateleira, pino 5 mm",
   "60 un Parafuso 4,0 × 50 (montagem da caixa)",
   "80 un Parafuso 3,5 × 14 (dobradiças, corrediças, fundos)",
-  "4 un Parafuso 3,5 × 25 (frente da gaveta)",
+  "4 un Parafuso 3,5 × 25 (frente e fundo da gaveta, divisória dupla)",
   "3 un Parafuso 5,0 × 60 + bucha S8 (parede)",
   "15 m Fita de borda PVC 22 mm branca",
   "1 un Silicone neutro"
@@ -1171,16 +1287,16 @@
   "    \"02 - Lateral direita|Lateral direita|GB-02|426|800|18|1C|1|MDF RU branco fosco|376:9:4:0;213:9:4:0;50:9:4:0;401:791:4:0;351:791:4:0;75:791:4:0;25:791:4:0;376:191:4:0;213:191:4:0;50:191:4:0;9:707:4:0;9:757:4:0;366:477:5:10;46:477:5:10;389:285.5:3:10;389:317.5:3:10;389:682.5:3:10;389:714.5:3:10;389:95:3:10;63:95:3:10||Altura total da caixa.|\", _",
   "    \"03 - Base|Base|GB-03|739|426|18|1C|1|MDF RU branco fosco|||Entre as laterais.|\", _",
   "    \"04 - Travessa superior frontal|Travessa superior frontal|GB-04|739|100|18|1C|1|MDF RU branco fosco|||Apoia o tampo. Confira a folga da cuba.|\", _",
-  "    \"05 - Travessa superior traseira|Travessa superior traseira|GB-05|739|100|18|—|1|MDF RU branco fosco|||Apoia o tampo.|\", _",
+  "    \"05 - Travessa superior traseira|Travessa superior traseira|GB-05|739|100|18|—|1|MDF RU branco fosco|50:91:4:0;263:91:4:0;476:91:4:0;689:91:4:0||Apoia o tampo.|\", _",
   "    \"06 - Travessa de fixação na parede|Travessa de fixação na parede|GB-06|739|100|18|—|1|MDF RU branco fosco|50:50:6:0;369.5:50:6:0;689:50:6:0||Vertical, atrás. Recebe os parafusos da parede.|\", _",
   "    \"07 - Divisória (piso das portas)|Divisória (piso das portas)|GB-07|739|426|18|1C|1|MDF RU branco fosco|||Topo a 200 mm do chão. Separa gavetas e portas.|\", _",
   "    \"08 - Prateleira|Prateleira|GB-08|737|400|18|1C|1|MDF RU branco fosco||218.5:300:150|Recorte traseiro 300 × 150 mm no centro, para o sifão. Topo a 500 mm do chão. Apoiada em 4 pinos.|\", _",
-  "    \"09 - Enchimento esquerdo (frontal)|Enchimento esquerdo (frontal)|GB-09|25|800|18|1C|1|MDF RU branco fosco|||Fecha a folga de 25 mm entre a caixa e a parede.|\", _",
+  "    \"09 - Enchimento esquerdo (frontal)|Enchimento esquerdo (frontal)|GB-09|25|800|18|1C|1|MDF RU branco fosco|16:50:4:0;16:283.333:4:0;16:516.667:4:0;16:750:4:0||Fecha a folga de 25 mm entre a caixa e a parede.|\", _",
   "    \"10 - Sarrafo do enchimento esquerdo|Sarrafo do enchimento esquerdo|GB-10|60|800|18|—|1|MDF RU branco fosco|||Parafusado na lateral; segura o enchimento.|\", _",
   "    \"11 - Frente da gaveta|Frente da gaveta|GB-11|772|197|18|2C 2L|1|MDF RU branco fosco|322:98.5:5:0;450:98.5:5:0||Presa à caixa da gaveta por dentro (parafuso 3,5 × 25).|\", _",
   "    \"12 - Porta esquerda|Porta esquerda|GB-12|384.5|597|18|2C 2L|1|MDF RU branco fosco|362.5:100:35:13;362.5:497:35:13;35:413:5:0;35:541:5:0||2 dobradiças. Caneco Ø35 com centro a 22 mm da borda, a 100 / 497 mm da base da porta. Abre até 90°.|\", _",
   "    \"13 - Porta direita|Porta direita|GB-13|384.5|597|18|2C 2L|1|MDF RU branco fosco|22:100:35:13;22:497:35:13;349.5:413:5:0;349.5:541:5:0||2 dobradiças. Caneco Ø35 com centro a 22 mm da borda, a 100 / 497 mm da base da porta. Abre até 105°.|\", _",
-  "    \"14 - Lateral da gaveta|Lateral da gaveta|GB-14|400|130|18|1C|2|MDF RU branco fosco||||\", _",
+  "    \"14 - Lateral da gaveta|Lateral da gaveta|GB-14|400|130|18|1C|2|MDF RU branco fosco|9:32.5:4:0;9:97.5:4:0;391:32.5:4:0;391:97.5:4:0|||\", _",
   "    \"15 - Frente interna da gaveta|Frente interna da gaveta|GB-15|677|130|18|1C|1|MDF RU branco fosco|274.5:70:5:0;402.5:70:5:0||Entre as laterais da gaveta. Furar o puxador junto com a frente (parafuso M4 longo).|\", _",
   "    \"16 - Traseira da gaveta|Traseira da gaveta|GB-16|677|130|18|1C|1|MDF RU branco fosco|||Entre as laterais da gaveta.|\", _",
   "    \"17 - Fundo da gaveta|Fundo da gaveta|GB-17|713|400|6|—|1|MDF branco|||Pregado por baixo.|\", _",
