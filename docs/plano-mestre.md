@@ -10,8 +10,8 @@ Aprovado pelo Nathan em 10/11/2026; reorganizado em 13/12/2026 (pedido dele: "re
 - Conversa saindo do plano com muitos pedidos soltos: o Claude avisa e mostra onde a Fila parou.
 - Todo bloco fecha com um caso real saindo completo em todas as saídas, não só com o teste.
 
-## Onde estamos (13/12/2026)
-Link do Claude na versão 99. Último trabalho (13/12): 104–109 (perfil G real, conferência de peças e furos, uso do móvel suspenso, celular, tela cheia, itens GMAD com preço). Fila reordenada pelo Nathan. **Próximo: Bloco 0, item 87 (furo de topo; depende da peça de teste da loja) ou 88 (face visível).**
+## Onde estamos (14/12/2026)
+Link do Claude na versão 103. Último trabalho (13–14/12): 109, 86, 110–115 (GMAD, tabela de junções, frente da gaveta, parafusos da parede do suspenso, erros por extenso na Conferência). **Próximo: Bloco 0, item 87 ou 88 (o Nathan escolhe).**
 
 ## Fila
 
