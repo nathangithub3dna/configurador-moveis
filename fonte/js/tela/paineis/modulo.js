@@ -29,11 +29,12 @@ function montarEditorModulo() {
   // medidas e construção do módulo
   const fx0 = m.construcao?.fixacaoParede || {};   // item 82: fixação na parede do móvel suspenso
   const valor = { largura:m.largura, altura:m.altura, profundidade:m.profundidade, beiral:m.construcao?.beiral ?? 0,
-    metodo:m.metodo, entrega:m.entrega || 'desmontado', puxador:Object.keys(PUXADORES).find(k => PUXADORES[k].ref === m.puxadorPorta?.ref) || '1',
+    metodo:m.metodo, entrega:m.entrega || 'desmontado', puxador:Object.keys(PUXADORES).find(k => PUXADORES[k].ref === m.puxadorPorta?.ref) || '1', corredica:corredicaDe(m),
     materialFrentes:m.materiais?.frentes || 'mdf-ru-branco', materialCaixa:m.materiais?.caixa || '', topoPassante:m.construcao?.topoPassante ? 'passante' : '', frenteGaveta:m.construcao?.frenteGaveta === 'embutida' ? 'embutida' : '', fixModo:fx0.modo === 'manual' ? 'manual' : '', fixAlturaTopo:m.construcao?.alturaTopo ?? '', fixMao:fx0.maoFrancesa || '', fixParede:fx0.parede || 'tijolo-macico', fixUso:fx0.uso || '', fixCarga:fx0.cargaKg ?? '', fixParafusos:fx0.parafusos ? String(fx0.parafusos) : '' };
   const opcoes = {
     metodo: Object.entries(METODOS_CONSTRUCAO.metodos).map(([k, v]) => [k, v.nome]),
     puxador: Object.entries(PUXADORES).map(([k, v]) => [k, v.rot]),
+    corredica: opcoesCorredica(),
     materialFrentes: acabamentosOferecidos(m.materiais?.frentes),
     fixParede: Object.entries(FIXACAO_PAREDE.paredes).map(([k, v]) => [k, v.nome]),
     fixUso: [['', '— escolha o uso —'], ...Object.entries(FIXACAO_PAREDE.cargasUso).map(([k, v]) => [k, v.nome])],
@@ -206,6 +207,7 @@ $('form').addEventListener('change', e => {
     if (k === 'beiral') m.construcao = { ...m.construcao, beiral: Number(v) || 0 };
     if (k === 'metodo') { m.metodo = v; m.metodoAjustes = {}; }
     if (k === 'entrega') m.entrega = v;
+    if (k === 'corredica') { m.construcao = { ...m.construcao, corredica: v }; if (v === R.corredicaPadrao) delete m.construcao.corredica; }   // o padrão não fica gravado: se o padrão mudar, o móvel acompanha
     if (k === 'puxador') { m.puxadorPorta = { ...PUXADORES[v], altura: m.puxadorPorta?.altura ?? 1050 }; m.puxadorGaveta = { ...PUXADORES[v] }; }   // o mesmo modelo nas portas e nas gavetas (o perfil de borda corre nas duas)
     if (k === 'materialFrentes') m.materiais = { ...m.materiais, frentes: v };
     // item 80: tampo passante e frente da gaveta embutida ficam na construção do módulo (não somem ao trocar o método)

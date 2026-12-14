@@ -112,6 +112,7 @@ Custo: P pequeno · M médio · G grande · GG muito grande. ★ = destrava trab
 - Junção padrão (item 89), com a loja.
 
 ## Defeitos conhecidos
+- Corrediça GMAD TT H35 Light: folga de 13 mm por lado [Suposição] (a GMAD não publica a ficha); linha Light sem amortecedor; o orçamento cotou 45 cm e a mesa pede 40 cm.
 - Perfil G com desconto suposto de 20 mm (encaixe 10 mm): nenhum fabricante (DMA, Rometal, DMT) publica a profundidade do encaixe; conferir na barra comprada antes de cortar frentes.
 - O que a auditoria de 13/12 achou e ainda não foi corrigido está no 86 (entrada coberta, divisórias sem furo).
 
@@ -136,6 +137,7 @@ Custo: P pequeno · M médio · G grande · GG muito grande. ★ = destrava trab
 ## Feito (desde a aprovação do plano)
 | Item | O quê | Quando |
 |---|---|---|
+| 109 | Itens do orçamento GMAD 728892 na biblioteca, com preço e origem: corrediça TT H35 Light (padrão; escolha por móvel em Construção › Corrediça das gavetas; trilho 35 mm), Perfil G Light 18 PGM002 (perfil G da lista; o DMA continua como opção), MDF branco comum 18 e Guararapes Cipres 18. Preço da biblioteca vale quando nada foi digitado na lista de compras (aparece apagado no campo; digitar troca). Folga e encaixe da GMAD [Suposição] | 13/12 |
 | 108 | Botão "Tela cheia" no topo do trilho do 3D (celular): some topo, etapas e "Editar o móvel"; "Sair" volta. Pede tela cheia ao navegador quando ele deixa | 13/12 |
 | 107 | 3D mostra sempre o móvel aberto, mesmo com erro (antes ficava o último móvel sem erro: abrir a mesa sem uso mostrava o armário padrão). Exportações continuam usando o último sem erro | 13/12 |
 | 105 | Móvel suspenso: o "Uso do móvel" (mesa, armário/aéreo, nicho) decide a altura do chão E a carga na parede; sem escolha é erro (antes a carga caía em armário sem avisar e a mesa ficava no chão). Aéreo 2,10 m e nicho 1,60 m de topo [Suposição]; no Ambiente a altura vem da posição na parede | 13/12 |

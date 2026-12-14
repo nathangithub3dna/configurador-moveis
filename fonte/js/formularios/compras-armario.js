@@ -23,7 +23,7 @@ function comprasArmarioFormulario(p, pecas, E, A) {
   };
   F('dob-blum-71B3550', nDob, `${nd} por porta. Caneco Ø35 × 13, centro a 22 mm da borda.`);
   F('calco-blum-0', nDob, 'Linha a 37 mm da frente da lateral/divisória.');
-  if (nGavTotal) F('corr-tel45-amort', nGavTotal, 'Gaveta interna: 26 mm mais estreita que o espaço entre espaçador e lateral.', `${Lc} mm`);
+  if (nGavTotal) F(trilhoCorredica(R.corredicaPadrao), nGavTotal, 'Gaveta interna: 26 mm mais estreita que o espaço entre espaçador e lateral.', `${Lc} mm`);
   const porRef = {}; pecas.filter(pc => pc.papel === 'puxador').forEach(pc => porRef[pc.ref] = (porRef[pc.ref]||0) + 1);
   for (const [ref, q] of Object.entries(porRef)) { const px = Object.values(PUXADORES).find(x => x.ref === ref); F(ref, q, `Furação ${px.furacao} mm, parafuso M4 (vem com o puxador).` + (px.conf ? ` [Suposição] ${px.conf} estimadas: confirmar na loja.` : '')); }
   F('pino-5', nPrat*4);

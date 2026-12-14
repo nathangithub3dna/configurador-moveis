@@ -90,7 +90,8 @@ module.exports = { id:'nucleo', descricao:"Núcleo: métodos, frentes, ferragens
         dobradicas: { alta: portaDe({ largura:500, altura:2400, profundidade:600 }), baixa: portaDe({ largura:450, altura:800 }), larga: portaDe({ largura:700, altura:800 }) },
         minifix: { lateral: tipos(jMf, 'lateral', 'esq'), base: tipos(jMf, 'base'), compra: cmp(jMf, 'minifix-15'), semFuncao: jMf.pecas.filter(p => !p.papel).map(p => p.id) },
         cavMinifix: { lateral: tipos(jCv, 'lateral', 'esq'), cavilhas: cmp(jCv, 'cavilha-8x30'), minifix: cmp(jCv, 'minifix-15') },
-        kits: { dob: cmp(res, 'dob-blum-71B3550'), calco: cmp(res, 'calco-blum-0'), paraf: cmp(res, 'paraf-35x14'), corredicas: cmp(res, 'corr-tel45-amort'), nCorr: res.pecas.filter(p => p.papel === 'corredica').length },
+        kits: { dob: cmp(res, 'dob-blum-71B3550'), calco: cmp(res, 'calco-blum-0'), paraf: cmp(res, 'paraf-35x14'), corredicas: cmp(res, c.trilhoCorredica(c.R.corredicaPadrao)),   // a corrediça padrão do programa (dados/regras.json)
+        nCorr: res.pecas.filter(p => p.papel === 'corredica').length },
         concha: gr.pecas.filter(p => p.papel === 'puxador').map(p => p.ref),
       };
       // 4e: material por grupo, veio, fita por lado, medida de corte; plano não gira peça com veio

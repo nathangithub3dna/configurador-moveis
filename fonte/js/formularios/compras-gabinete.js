@@ -26,7 +26,7 @@ function comprasGabineteFormulario(p, pecas, E, A) {
   };
   F('dob-blum-71B3550', nDob, 'Caneco Ø35 × 13, centro a 22 mm da borda.');
   F('calco-blum-0', nDob, 'Na lateral, linha a 37 mm da frente.');
-  if (nGv) F('corr-tel45-amort', nGv, 'Gaveta 26 mm mais estreita que o vão.', `${Lc} mm`);
+  if (nGv) F(trilhoCorredica(R.corredicaPadrao), nGv, 'Gaveta 26 mm mais estreita que o vão.', `${Lc} mm`);
   F('pux-barra-128', nPux);
   F('pino-5', nPrat*4);
   F('paraf-40x50', red10(((2 + (temDiv?2:0) + 6) * 3) + nGv*12 + nEnch*6));

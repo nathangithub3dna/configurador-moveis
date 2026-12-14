@@ -35,9 +35,9 @@ function fazerGavetasInternas(ctx, ct, g, yAc, lado, V) {
     add({ id:`gaveta-${kk}-frente-interna`, nome:`Frente interna da gaveta ${kk}`, nomeLista:'Frente/traseira da gaveta', cat:'gaveta', a:wInt, b:hb, fita:[1,0], box:[xg0+t,xg1-t,yb,yb+hb,zg1-t,zg1], mov, expPai:frente.id, des:{ w:wInt, h:hb, fita:['t'], vista:'Vista de frente' } });
     add({ id:`gaveta-${kk}-traseira`, nome:`Traseira da gaveta ${kk}`, nomeLista:'Frente/traseira da gaveta', cat:'gaveta', a:wInt, b:hb, fita:[1,0], box:[xg0+t,xg1-t,yb,yb+hb,zg0,zg0+t], mov, expPai:frente.id, des:{ w:wInt, h:hb, fita:['t'], vista:'Vista de frente' } });
     add({ id:`gaveta-${kk}-fundo`, nome:`Fundo da gaveta ${kk}`, nomeLista:'Fundo da gaveta', cat:'gaveta', mat:'mdf-branco', esp:tf, a:Wg, b:Lc, box:[xg0,xg1,yb-tf,yb,zg0,zg1], mov, expPai:frente.id, des:{ w:Wg, h:Lc, vista:'Vista de cima' } });
-    const yc = yb + hb/2;
-    ferr({ id:`gaveta-${kk}-corredica-esq`, nome:`Corrediça ${Lc} mm esquerda`, box:[xr0,xg0,yc-22.5,yc+22.5,zg0,zg1], ref:'kit-corredica-45' });
-    ferr({ id:`gaveta-${kk}-corredica-dir`, nome:`Corrediça ${Lc} mm direita`, box:[xg1,xr1,yc-22.5,yc+22.5,zg0,zg1], ref:'kit-corredica-45' });
+    const yc = yb + hb/2, kitC = corredicaDe(ctx.m), meiaC = BIBLIOTECA[trilhoCorredica(kitC)].dados.altura/2;   // trilho da corrediça escolhida, centrado na lateral
+    ferr({ id:`gaveta-${kk}-corredica-esq`, nome:`Corrediça ${Lc} mm esquerda`, box:[xr0,xg0,yc-meiaC,yc+meiaC,zg0,zg1], ref:kitC });
+    ferr({ id:`gaveta-${kk}-corredica-dir`, nome:`Corrediça ${Lc} mm direita`, box:[xg1,xr1,yc-meiaC,yc+meiaC,zg0,zg1], ref:kitC });
     if (pfI) ferr({ id:`gaveta-${kk}-puxador`, nome:`Perfil puxador da gaveta ${kk}`, forma:{ tipo:'puxador', dir:'h', modelo:'perfil' }, cor:PxG.cor, ref:PxG.ref, comp:wf, larg:PxG.reducao, box:[fx0,fx1,fy1,fy1+PxG.reducao,zF0,zF1], mov, expPai:frente.id, obs:`${PxG.rot}: cortar com ${fmt(wf)} mm.` });
     else ferr({ id:`gaveta-${kk}-puxador`, nome:`Puxador da gaveta ${kk}`, forma:{ tipo:'puxador', dir:'h', modelo:PxG.modelo, furacao:PxG.furacao }, cor:PxG.cor, ref:PxG.ref, box:[xmf-PxG.comp/2,xmf+PxG.comp/2,ymf-PxG.larg/2,ymf+PxG.larg/2,zF1,zF1+PxG.proj], mov, expPai:frente.id });
   }

@@ -67,12 +67,14 @@ function planoDeCorte(pecas) {
 /* Lista de compras: chapas do plano de corte + ferragens, em unidades de compra */
 function listaDeCompras(res, plano, precos, particulares = []) {
   const linhas = [];
-  for (const m of plano.materiais) linhas.push({ ref:m.ref || ('chapa-' + m.mat + '-' + m.esp), grupo:'Chapas', nome:m.nome, marca:'', codigo:'', necessario:`${m.chapas.length} chapa${m.chapas.length>1?'s':''}`, compra:m.chapas.length, unid:'chapa', obs:`Aproveitamento médio ${Math.round(100*m.chapas.reduce((s,c)=>s+c.aproveitamento,0)/m.chapas.length)}%. A loja também pode vender só o corte.` });
+  for (const m of plano.materiais) linhas.push({ ref:m.ref || ('chapa-' + m.mat + '-' + m.esp), refBase:m.ref, grupo:'Chapas', nome:m.nome, marca:'', codigo:'', necessario:`${m.chapas.length} chapa${m.chapas.length>1?'s':''}`, compra:m.chapas.length, unid:'chapa', obs:`Aproveitamento médio ${Math.round(100*m.chapas.reduce((s,c)=>s+c.aproveitamento,0)/m.chapas.length)}%. A loja também pode vender só o corte.` });
   for (const f of res.ferragens) {
     const b = BIBLIOTECA[f.ref], compra = Math.ceil(f.qtd / b.emb);
-    linhas.push({ ref:f.ref + (f.var ? '-' + f.var.replace(/\s/g,'') : ''), grupo:b.grupo, nome:f.nome, marca:b.marca, codigo:b.codigo, necessario: f.unid==='m' ? `${f.qtd} m` : `${f.qtd} ${f.unid}`, compra, unid:b.unid, obs:f.obs });
+    linhas.push({ ref:f.ref + (f.var ? '-' + f.var.replace(/\s/g,'') : ''), refBase:f.ref, grupo:b.grupo, nome:f.nome, marca:b.marca, codigo:b.codigo, necessario: f.unid==='m' ? `${f.qtd} m` : `${f.qtd} ${f.unid}`, compra, unid:b.unid, obs:f.obs });
   }
-  linhas.forEach(l => { const pr = Number(precos[l.ref]); l.preco = pr > 0 ? pr : null; l.total = l.preco != null ? l.preco * l.compra : null; });
+  // preço: o digitado pelo Nathan vale; sem ele, o da biblioteca (com a fonte, ex.: orçamento da loja) — 13/12
+  linhas.forEach(l => { const pr = Number(precos[l.ref]), pd = precoPadrao(l.refBase);
+    l.preco = pr > 0 ? pr : pd ? pd.valor : null; l.precoFonte = !(pr > 0) && pd ? pd.fonte : null; l.total = l.preco != null ? l.preco * l.compra : null; });
   // PARTICULAR (13/12, pedido do Nathan): itens fora do catálogo, comprados só para este projeto; o preço fica no próprio item
   for (const it of particulares || []) { const qtd = Number(it.qtd) > 0 ? Number(it.qtd) : 1, pr = Number(it.preco) > 0 ? Number(it.preco) : null;
     linhas.push({ ref:'particular-' + it.id, particular:it.id, grupo:'Particular', nome:it.nome || 'Item sem nome', marca:'', codigo:'', necessario:`${qtd} ${it.unid || 'un'}`, compra:qtd, unid:it.unid || 'un', obs:it.obs || '', preco:pr, total: pr != null ? pr * qtd : null }); }

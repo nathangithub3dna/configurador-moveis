@@ -112,7 +112,7 @@ function mostrarCompras() {
   grupos.forEach(g => {
     corpo.push(el('tr', { class:'grupo' }, el('td', { colspan:6, text:g })));
     lc.linhas.filter(l => l.grupo === g).forEach(l => {
-      const inp = el('input', { type:'number', min:'0', step:'0.01', inputmode:'decimal', id:'preco-'+l.ref, 'aria-label':'Preço de '+l.nome, value: l.preco ?? '' });
+      const inp = el('input', { type:'number', min:'0', step:'0.01', inputmode:'decimal', id:'preco-'+l.ref, 'aria-label':'Preço de '+l.nome, value: l.precoFonte ? '' : (l.preco ?? ''), placeholder: l.precoFonte ? String(l.preco).replace('.', ',') : '' });   // preço da biblioteca aparece apagado: digitar troca
       inp.addEventListener('change', () => { const v = Number(inp.value);
         if (l.particular) { const it = (estado.projeto.particulares || []).find(x => x.id === l.particular); if (it) it.preco = v > 0 ? v : null; salvarLocal(); mostrarParticulares(); }
         else { if (v > 0) precos[l.ref] = v; else delete precos[l.ref]; salvarPrecos(); }
@@ -123,7 +123,7 @@ function mostrarCompras() {
         el('td', { class:'n', text:`${l.compra} ${l.unid}` }),
         el('td', { class:'n' }, inp),
         el('td', { class:'n', text: l.total != null ? reais(l.total) : '—' }),
-        el('td', { class:'obs', text:l.obs || '' })));
+        el('td', { class:'obs', text:[l.obs, l.precoFonte && `Preço: ${l.precoFonte}.`].filter(Boolean).join(' ') })));
     });
   });
   $('tabCompras').replaceChildren(el('table', {},

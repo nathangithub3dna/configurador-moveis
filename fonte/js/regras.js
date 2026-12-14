@@ -21,9 +21,17 @@ const TEXTURAS = /*@dados:texturas*/null;
    1b. BIBLIOTECA — chapas e ferragens reais (como os catálogos do Promob).
    Cada item: o que é, marca/código, unidade e embalagem de compra, dados técnicos
    que o gerador usa e o nome do modelo 3D na biblioteca do Blender.
-   Preços não vêm daqui: o Nathan preenche na lista de compras.
+   Preço: o que o Nathan digita na lista de compras vale; sem ele, vale o "preco"
+   do item (valor + fonte, ex.: orçamento da loja) — precoPadrao().
    ===================================================================== */
 const BIBLIOTECA = /*@dados:biblioteca*/null;
+const precoPadrao = ref => { const p = BIBLIOTECA[ref]?.preco; return p && p.valor > 0 ? p : null; };
+// CORREDIÇA (13/12): uma regra só para qual kit o móvel usa (Construção › Corrediça das gavetas; sem escolha, R.corredicaPadrao)
+const ehKitCorredica = k => !!BIBLIOTECA[BIBLIOTECA[k]?.componentes?.[0]?.[0]]?.dados?.altura;
+const trilhoCorredica = kit => BIBLIOTECA[kit].componentes[0][0];   // ref do par de corrediças dentro do kit
+const corredicaDe = m => ehKitCorredica(m?.construcao?.corredica) ? m.construcao.corredica : R.corredicaPadrao;
+const opcoesCorredica = () => Object.keys(BIBLIOTECA).filter(ehKitCorredica).sort((a, b) => (b === R.corredicaPadrao) - (a === R.corredicaPadrao)).map(k => { const b = BIBLIOTECA[trilhoCorredica(k)];
+  return [k, (b.rot || b.nome) + (k === R.corredicaPadrao ? ' (padrão)' : '')]; });   // rot = nome curto para o menu
 const METODOS_CONSTRUCAO = /*@dados:metodos-construcao*/null;
 const FIXACAO_PAREDE = /*@dados:fixacao-parede*/null;
 // acabamentos que aparecem nos menus (pedido do Nathan 13/12: só o branco e o Guararapes) — marcados com "acabamento" em dados/materiais.json.

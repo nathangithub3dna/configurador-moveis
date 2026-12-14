@@ -3,7 +3,8 @@
     "borda": "folga das frentes nas bordas externas",
     "entre": "folga entre duas frentes",
     "folgaEmbutida": "frente da gaveta embutida (entre as laterais): folga em volta da frente, contra a caixa",
-    "corredica": "corrediça telescópica 45 mm: desconto de 26 mm na largura da gaveta (13 por lado)",
+    "corredica": "corrediça telescópica: desconto de 26 mm na largura da gaveta (13 por lado)",
+    "corredicaPadrao": "kit de corrediça usado quando o móvel não escolhe outro (Construção › Corrediça das gavetas); 13/12/2026: GMAD TT H35 Light, a do orçamento 728892",
     "canecoDiam": "Blum CLIP top BLUMOTION 71B3550: diâmetro, profundidade e centro do caneco a partir da borda; dobradicaBorda = distância da 1ª e da última dobradiça até a ponta da porta",
     "folgaAltGaveta": "altura da caixa = altura da gaveta − 70 (arredondado a 10)",
     "faixaEsgoto": "± em volta do centro do esgoto",
@@ -27,6 +28,7 @@
   "entre": 3,
   "folgaEmbutida": 2,
   "corredica": 13,
+  "corredicaPadrao": "kit-corredica-gmad-h35",
   "corredicas": [
     250,
     300,

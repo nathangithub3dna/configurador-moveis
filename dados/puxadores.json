@@ -52,8 +52,21 @@
     "conf": "largura e saliência"
   },
   "6": {
+    "ref": "pux-gmad-perfil-light-18",
+    "rot": "Perfil G GMAD Light 18 PGM002 (cava na borda) · alumínio fosco",
+    "modelo": "perfil",
+    "furacao": 0,
+    "comp": 0,
+    "larg": 30,
+    "proj": 0,
+    "reducao": 20,
+    "largExterna": 20.5,
+    "cor": "#c3c7ca",
+    "conf": "mesma seção do perfil G 18 × 30 (encaixe em U por fora, largura externa 20,5, encaixe de 10 mm na borda: a porta fica 20 mm mais curta) — a GMAD não publica as medidas; medir na barra antes de cortar"
+  },
+  "7": {
     "ref": "pux-perfil-g-18x30",
-    "rot": "Perfil G 18 × 30 (cava na borda) · alumínio",
+    "rot": "Perfil G DMA 18 × 30 (cava na borda) · alumínio",
     "modelo": "perfil",
     "furacao": 0,
     "comp": 0,

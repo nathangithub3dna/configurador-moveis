@@ -57,7 +57,7 @@ function apresentarFormulario(tipo, p, r) {
       if (gab && q.papel === 'frente-interna-gaveta') q.obs = 'Entre as laterais da gaveta.' + (q.des.furos.length ? ' Furar o puxador junto com a frente (parafuso M4 longo).' : '');
       if (gab && id.endsWith('-traseira')) q.obs = 'Entre as laterais da gaveta.';
       if (gab && q.papel === 'fundo-gaveta') q.obs = 'Pregado por baixo.';
-      if (q.papel === 'corredica') { q.ref = 'corr-tel45-amort'; q.obs = gab ? 'Telescópica 45 mm com amortecedor, extração total.' : 'Telescópica 45 mm com amortecedor.'; q.nome = `Corrediça ${q.box[5]-q.box[4]} mm ${q.lado === 'esq' ? 'esquerda' : 'direita'}` + (gab ? (Math.round(n('gavetas')) > 1 ? ' '+k : '') : ' da gaveta '+k); }
+      if (q.papel === 'corredica') { q.ref = trilhoCorredica(R.corredicaPadrao); q.obs = BIBLIOTECA[q.ref].nome + '.'; q.nome = `Corrediça ${q.box[5]-q.box[4]} mm ${q.lado === 'esq' ? 'esquerda' : 'direita'}` + (gab ? (Math.round(n('gavetas')) > 1 ? ' '+k : '') : ' da gaveta '+k); }
     }
     if (q.papel === 'prateleira') {
       q.obs = `Topo a ${fmt(y)} mm do chão. Apoiada em 4 pinos.`;

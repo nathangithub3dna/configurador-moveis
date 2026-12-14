@@ -31,9 +31,9 @@ function fazerGavetaExterna(ctx, g) {
   add({ id:`gaveta-${k}-frente-interna`, nome:`Frente interna da gaveta ${k}`, nomeLista:'Frente/traseira da gaveta', cat:'gaveta', a:wInt, b:hb, fita:[1,0], box:[xg0+t,xg1-t,yb,yb+hb,zFr-t,zFr], mov, expPai:frente.id, des:{ w:wInt, h:hb, fita:['t'], vista:'Vista de frente', furos:furosInt } });
   add({ id:`gaveta-${k}-traseira`, nome:`Traseira da gaveta ${k}`, nomeLista:'Frente/traseira da gaveta', cat:'gaveta', a:wInt, b:hb, fita:[1,0], box:[xg0+t,xg1-t,yb,yb+hb,zg0,zg0+t], mov, expPai:frente.id, des:{ w:wInt, h:hb, fita:['t'], vista:'Vista de frente' } });
   add({ id:`gaveta-${k}-fundo`, nome:`Fundo da gaveta ${k}`, nomeLista:'Fundo da gaveta', cat:'gaveta', mat:'mdf-branco', esp:tf, a:Wg, b:Lc, box:[xg0,xg1,yb-tf,yb,zg0,zFr], mov, expPai:frente.id, des:{ w:Wg, h:Lc, vista:'Vista de cima' } });
-  const yc = yb + hb/2;
-  ferr({ id:`gaveta-${k}-corredica-esq`, nome:`Corrediça ${Lc} mm esquerda`, box:[g.ix0,xg0,yc-22.5,yc+22.5,zg0,zFr], ref:'kit-corredica-45' });
-  ferr({ id:`gaveta-${k}-corredica-dir`, nome:`Corrediça ${Lc} mm direita`, box:[xg1,g.ix1,yc-22.5,yc+22.5,zg0,zFr], ref:'kit-corredica-45' });
+  const yc = yb + hb/2, kitC = corredicaDe(m), meiaC = BIBLIOTECA[trilhoCorredica(kitC)].dados.altura/2;   // trilho da corrediça escolhida, centrado na lateral
+  ferr({ id:`gaveta-${k}-corredica-esq`, nome:`Corrediça ${Lc} mm esquerda`, box:[g.ix0,xg0,yc-meiaC,yc+meiaC,zg0,zFr], ref:kitC });
+  ferr({ id:`gaveta-${k}-corredica-dir`, nome:`Corrediça ${Lc} mm direita`, box:[xg1,g.ix1,yc-meiaC,yc+meiaC,zg0,zFr], ref:kitC });
   if (perfil) ferr({ id:`gaveta-${k}-puxador`, nome:`Perfil puxador da gaveta ${k}`, forma:{ tipo:'puxador', dir:'h', modelo:'perfil' }, cor:px.cor, ref:px.ref, comp:wf, larg:px.reducao, box:[fx0,fx1,fy1,fy1+px.reducao,zF0,zF1], mov, expPai:frente.id, obs:`${px.rot}: cortar com ${fmt(wf)} mm.` });
   else if (toque) fazerFechoToque(ctx, { id:`gaveta-${k}-fecho-toque`, nome:`Fecho toque da gaveta ${k}`, x:xm, y:yc, z0:zg0 - 10, z1:zg0 });   // atrás da traseira, no meio
   else ferr({ id:`gaveta-${k}-puxador`, nome:`Puxador da gaveta ${k}`, forma:{ tipo:'puxador', dir:'h', modelo:px.modelo, furacao:px.furacao }, cor:px.cor, ref:px.ref, box:[xm-px.comp/2,xm+px.comp/2,ym-px.larg/2,ym+px.larg/2,P,P+proj], mov, expPai:frente.id });

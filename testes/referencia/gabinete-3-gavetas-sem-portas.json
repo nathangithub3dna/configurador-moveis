@@ -719,8 +719,8 @@
    "box": [
     43,
     56,
-    147.5,
-    192.5,
+    152.5,
+    187.5,
     32,
     432
    ],
@@ -743,8 +743,8 @@
    "box": [
     744,
     757,
-    147.5,
-    192.5,
+    152.5,
+    187.5,
     32,
     432
    ],
@@ -977,8 +977,8 @@
    "box": [
     43,
     56,
-    304.5,
-    349.5,
+    309.5,
+    344.5,
     32,
     432
    ],
@@ -1001,8 +1001,8 @@
    "box": [
     744,
     757,
-    304.5,
-    349.5,
+    309.5,
+    344.5,
     32,
     432
    ],
@@ -1235,8 +1235,8 @@
    "box": [
     43,
     56,
-    529.5,
-    574.5,
+    534.5,
+    569.5,
     32,
     432
    ],
@@ -1259,8 +1259,8 @@
    "box": [
     744,
     757,
-    529.5,
-    574.5,
+    534.5,
+    569.5,
     32,
     432
    ],
@@ -1450,7 +1450,7 @@
  ],
  "listaDeCorte": "LISTA DE CORTE — Gabinete do banheiro\nESTUDO — não fabricar\nMedidas em mm (comprimento × largura). Fita: C = lados do comprimento, L = lados da largura.\n\nMDF RU BRANCO FOSCO 18 MM\n2× Lateral — 800 × 426 — fita 1C\n1× Base — 739 × 426 — fita 1C\n1× Travessa superior frontal — 739 × 100 — fita 1C\n1× Travessa superior traseira — 739 × 100 — fita —\n1× Travessa de fixação — 739 × 100 — fita —\n1× Divisória — 739 × 426 — fita 1C\n1× Prateleira com recorte — 737 × 400 — fita 1C — recorte 300 × 150 no centro de trás\n1× Enchimento frontal — 800 × 25 — fita 1C\n1× Sarrafo do enchimento — 800 × 60 — fita —\n1× Frente da gaveta — 772 × 197 — fita 2C 2L\n2× Frente/traseira da gaveta — 677 × 130 — fita 1C\n2× Lateral da gaveta — 400 × 130 — fita 1C\n\nMDF BRANCO 6 MM\n1× Fundo da gaveta — 713 × 400 — fita —\n1× Fundo do móvel — 800 × 775 — fita —",
  "ferragens": [
-  "3 par Corrediça telescópica 45 mm com amortecedor, extração total 400 mm — FGV / Telescópica (equivalente)",
+  "3 par Corrediça telescópica TT H35 Light, extração total 400 mm — GMAD",
   "3 un Puxador barra, furação 128 mm",
   "4 un Suporte de prateleira, pino 5 mm",
   "100 un Parafuso 4,0 × 50 (montagem da caixa)",

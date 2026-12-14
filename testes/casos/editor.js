@@ -105,6 +105,20 @@ module.exports = { id:'editor', descricao:"Editor do móvel livre", async execut
     const info = { vidro:v.vidro, obs:v.vidroObs, supVidro:v.supVidro, pinoComum:v.pino, oculto:o.oculto, chapas:d.div.length, uniao:d.uniao, erros:[...erros, ...v.erros, ...d.erros] };
     if (!ok) { falhas++; console.log('ITEM 19 (VIDRO, PINO ESCONDIDO, DIVISÓRIA DUPLA) ERRADO  ' + JSON.stringify({ v, o, d, s1, erros })); }
     else console.log('Item 19: prateleira de vidro, pino escondido e divisória dupla OK  ' + JSON.stringify(info));
+    // corrediça escolhida no móvel (13/12): padrão GMAD TT H35; trocar muda o trilho (altura) e a compra; voltar ao padrão não grava nada
+    await page.evaluate(() => { const c = window.__configurador, m = c.estado.projeto.parametros;
+      m.raiz = { tipo:'vao', frente:{ tipo:'gaveta' }, conteudo:[] }; c.atualizar(); });
+    const corr = () => page.evaluate(() => { const c = window.__configurador, r = c.estado.res, p = r.pecas.find(q => q.papel === 'corredica');
+      return { ref: p?.ref, alt: p ? Math.round(p.box[3] - p.box[2]) : null, compra: r.ferragens.filter(f => /corr/.test(f.ref)).map(f => f.ref), gravado: c.estado.projeto.parametros.construcao?.corredica ?? null,
+        opcoes: [...document.querySelectorAll('#form [data-modulo="corredica"] option')].map(o => o.value) }; });
+    const c0 = await corr();
+    await page.evaluate(() => { const b = [...document.querySelectorAll('#form .ed-cat-abrir')].find(x => x.textContent === 'Construção'); if (b?.getAttribute('aria-expanded') === 'false') b.click(); });   // categoria fechada por padrão
+    await page.selectOption('#form [data-modulo="corredica"]', 'kit-corredica-45'); const c1 = await corr();
+    await page.selectOption('#form [data-modulo="corredica"]', 'kit-corredica-gmad-h35'); const c2 = await corr();
+    const okC = c0.ref === 'kit-corredica-gmad-h35' && c0.alt === 35 && c0.compra.join() === 'corr-gmad-tt-h35-light' && c0.opcoes.length >= 2 && c0.gravado === null
+      && c1.ref === 'kit-corredica-45' && c1.alt === 45 && c1.compra.join() === 'corr-tel45-amort' && c1.gravado === 'kit-corredica-45'
+      && c2.ref === 'kit-corredica-gmad-h35' && c2.gravado === null;
+    if (!okC) { falhas++; console.log('CORREDIÇA DO MÓVEL ERRADO  ' + JSON.stringify({ c0, c1, c2 })); } else console.log('CORREDIÇA DO MÓVEL OK  ' + JSON.stringify({ c0, c1 }));
     await page.close();
   }
   // item 13: cabideiro, maleiro + cabideiro e calceiro (pela tela)

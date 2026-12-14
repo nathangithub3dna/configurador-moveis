@@ -14,6 +14,43 @@
     ],
     "obs": "Medida da chapa por fabricante: Guararapes, Arauco e Berneck 2750 × 1850; Duratex 2750 × 1840; formatos maiores (2750 × 2100/2200) só sob encomenda. Confirmar a marca da loja."
   },
+  "chapa-mdf-branco-18": {
+    "grupo": "Chapas",
+    "nome": "Chapa MDF branco 18 mm, duas faces (2F)",
+    "marca": "Guararapes",
+    "codigo": "",
+    "unid": "chapa",
+    "emb": 1,
+    "mat": "mdf-branco",
+    "esp": 18,
+    "dim": [
+      2750,
+      1850
+    ],
+    "preco": {
+      "valor": 299.24,
+      "fonte": "GMAD, orçamento 728892 de 12/12/2026"
+    },
+    "obs": "MDF comum (não é RU): para móvel em lugar seco. Banheiro e cozinha: MDF RU."
+  },
+  "chapa-mdf-guararapes-cipres-18": {
+    "grupo": "Chapas",
+    "nome": "Chapa MDF Guararapes Cipres 18 mm, NT/NT 2F",
+    "marca": "Guararapes",
+    "codigo": "",
+    "unid": "chapa",
+    "emb": 1,
+    "mat": "mdf-guararapes-cipres",
+    "esp": 18,
+    "dim": [
+      2750,
+      1850
+    ],
+    "preco": {
+      "valor": 410.48,
+      "fonte": "GMAD, orçamento 728892 de 12/12/2026"
+    }
+  },
   "chapa-mdf-ru-branco-15": {
     "grupo": "Chapas",
     "nome": "Chapa MDF RU branco fosco 15 mm",
@@ -166,6 +203,7 @@
   "corr-tel45-amort": {
     "grupo": "Ferragens",
     "nome": "Corrediça telescópica 45 mm com amortecedor, extração total",
+    "rot": "Telescópica 45 com amortecedor",
     "marca": "FGV / Telescópica (equivalente)",
     "codigo": "",
     "unid": "par",
@@ -184,6 +222,33 @@
       ]
     },
     "modelo3d": "Corredica_Telescopica_45"
+  },
+  "corr-gmad-tt-h35-light": {
+    "grupo": "Ferragens",
+    "nome": "Corrediça telescópica TT H35 Light, extração total",
+    "rot": "GMAD TT H35 Light",
+    "marca": "GMAD",
+    "codigo": "",
+    "unid": "par",
+    "emb": 1,
+    "dados": {
+      "folgaLado": 13,
+      "altura": 35,
+      "comprimentos": [
+        250,
+        300,
+        350,
+        400,
+        450,
+        500,
+        550
+      ]
+    },
+    "preco": {
+      "valor": 14.8,
+      "fonte": "GMAD, orçamento 728892 de 12/12/2026 (par de 45 cm; outro comprimento pode ter outro preço)"
+    },
+    "obs": "[Suposição] folga de 13 mm por lado e comprimentos de 25 a 55 cm, iguais à telescópica 45: a GMAD não publica a ficha; conferir na peça. Linha Light: sem amortecedor (fecha sem freio)."
   },
   "pux-barra-128": {
     "grupo": "Ferragens",
@@ -629,6 +694,26 @@
     "contaPor": 2,
     "obs": "As duas corrediças (esquerda e direita) formam 1 kit."
   },
+  "kit-corredica-gmad-h35": {
+    "grupo": "Kits",
+    "nome": "Kit corrediça GMAD TT H35 Light: par + 12 parafusos 3,5 × 14",
+    "marca": "",
+    "codigo": "",
+    "unid": "kit",
+    "emb": 1,
+    "componentes": [
+      [
+        "corr-gmad-tt-h35-light",
+        1
+      ],
+      [
+        "paraf-35x14",
+        12
+      ]
+    ],
+    "contaPor": 2,
+    "obs": "As duas corrediças (esquerda e direita) formam 1 kit."
+  },
   "kit-minifix-15": {
     "grupo": "Kits",
     "nome": "Kit minifix: minifix 15 + cavilha 8 × 30",
@@ -652,6 +737,20 @@
     "emb": 3,
     "metro": true,
     "obs": "Cortado no tamanho de cada porta e gaveta; preço de referência R$ 273,73 o par de barras (Mark Ferragens, 11/2026)."
+  },
+  "pux-gmad-perfil-light-18": {
+    "grupo": "Ferragens",
+    "nome": "Perfil puxador Light 18 mm PGM002 sem espiga, alumínio fosco",
+    "marca": "GMAD",
+    "codigo": "PGM002",
+    "unid": "barra 3 m",
+    "emb": 3,
+    "metro": true,
+    "preco": {
+      "valor": 60.8,
+      "fonte": "GMAD, orçamento 728892 de 12/12/2026 (barra de 3 m)"
+    },
+    "obs": "Cortado no tamanho de cada porta e gaveta. [Suposição] mesmo encaixe do perfil G 18 × 30: medir na barra antes de cortar."
   },
   "fecho-toque": {
     "grupo": "Ferragens",
