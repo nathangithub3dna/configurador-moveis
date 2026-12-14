@@ -4,7 +4,16 @@
 Link do Claude na **versão 96** (artifact 1797208419-465e, último commit 8dfd500). Feitos hoje à tarde/noite: perfil G como a peça real (104, 104b, 104c), conferência automática de peças e furos no núcleo (92), uso do móvel suspenso decidindo altura e carga (105), tela do Montar no celular revista (106), 3D sempre do móvel aberto (107) e botão Tela cheia (108). Todos os testes iguais à referência; nenhuma referência atualizada hoje à noite.
 
 ## Próximo passo
-1. Bloco 0 do plano mestre: item **86** (tabela de junções no lugar do contato; resolve as "entradas cobertas" da auditoria).
+1. Bloco 0: **87** (furo de topo e furo das cavilhas; depende da peça de teste da loja) ou **88** (face visível). Perguntar ao Nathan qual (múltipla escolha).
+
+## Atualização 14/12 00:05 — item 86 (v98, commit a0b3404)
+- Fila reordenada pelo Nathan: Bloco 0 → item 35 → Blocos 5, 3, 4, 7 → 2b, 6, 8, 9; Blocos 1 e 2a fora do plano.
+- 86: `dados/juncoes.json` (regras por contato e função + ordem de montagem); `fixacoes.js` lê a tabela (`regraJuncao`, `chaveMontagem`, `antesDe`); só a troca deu referência idêntica (conferido antes do resto).
+- Entrada tapada por peça montada antes: anda pela linha de 10 em 10 mm; sem lugar, vira cavilha 8 × 30 [Suposição] (`noLugarDe`). Caso real: duas travessas de fixação dos dois lados da divisória.
+- Fundo da gaveta: 3,5 × 25 a cada 150 (era 4 × 50) [Suposição].
+- Furo de montagem em toda peça atravessada; folha ↔ 3D por `pontoNaFolha`/`pontoDaFolha` (regras.js, pela ORIENTACAO do Inventor). Conferência, auditoria e teste `conferencias` usam as mesmas funções.
+- Auditoria (`node ferramentas/auditoria-fixacoes.js`): sem ENTRADA COBERTA; resta PARAFUSO SEM FURO só no formulário Armário (sem furação nenhuma) e PONTA FORA de bucha/pino (esperado).
+- Referência atualizada com explicação ao Nathan.
 
 ## Atualização 13/12 22:30 — item 109 (v97, commit 53ea287)
 - Nathan respondeu: itens GMAD como opção e padrão, com preço gravado no programa; MDF branco comum na biblioteca.

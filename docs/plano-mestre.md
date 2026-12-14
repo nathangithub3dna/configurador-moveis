@@ -11,7 +11,7 @@ Aprovado pelo Nathan em 10/11/2026; reorganizado em 13/12/2026 (pedido dele: "re
 - Todo bloco fecha com um caso real saindo completo em todas as saídas, não só com o teste.
 
 ## Onde estamos (13/12/2026)
-Link do Claude na versão 97. Último trabalho (13/12): 104–109 (perfil G real, conferência de peças e furos, uso do móvel suspenso, celular, tela cheia, itens GMAD com preço). Fila reordenada pelo Nathan. **Próximo: Bloco 0, item 87 (furo de topo; depende da peça de teste da loja) ou 88 (face visível).**
+Link do Claude na versão 98. Último trabalho (13/12): 104–109 (perfil G real, conferência de peças e furos, uso do móvel suspenso, celular, tela cheia, itens GMAD com preço). Fila reordenada pelo Nathan. **Próximo: Bloco 0, item 87 (furo de topo; depende da peça de teste da loja) ou 88 (face visível).**
 
 ## Fila
 
@@ -143,7 +143,7 @@ Guardados para não perder; só voltam à fila se o Nathan pedir.
 ## Feito (desde a aprovação do plano)
 | Item | O quê | Quando |
 |---|---|---|
-| 86 | Tabela de junções (`dados/juncoes.json`): o contato acha o par, a tabela decide ferragem, posições, furo e o que fazer com entrada tapada. Ordem de montagem: peça montada depois só esconde a cabeça; montada antes faz o parafuso andar pela linha ou virar cavilha 8 × 30 [Suposição] (duas travessas de fixação na mesma divisória). Fundo da gaveta com 3,5 × 25 a cada 150 (era 4 × 50). Furo de montagem em toda peça atravessada (divisória, prateleira fixa, travessas, enchimento, lateral da gaveta), folha ↔ 3D pela ORIENTACAO; conferência e auditoria usam as mesmas regras; teste `conferencias` confere entradas tapadas | 14/12 |
+| 86 | Tabela de junções (`dados/juncoes.json`): o contato acha o par, a tabela decide ferragem, posições, furo e o que fazer com entrada tapada. Ordem de montagem: peça montada depois só esconde a cabeça; montada antes faz o parafuso andar pela linha ou virar cavilha 8 × 30 [Suposição] (duas travessas de fixação na mesma divisória). Fundo da gaveta com 3,5 × 25 a cada 150 (era 4 × 50). Furo de montagem em toda peça atravessada (divisória, prateleira fixa, travessas, enchimento, lateral da gaveta), folha ↔ 3D pela ORIENTACAO; conferência e auditoria usam as mesmas regras; teste `conferencias` confere entradas tapadas | 14/12 · a0b3404 · v98 |
 | 109 | Itens do orçamento GMAD 728892 na biblioteca, com preço e origem: corrediça TT H35 Light (padrão; escolha por móvel em Construção › Corrediça das gavetas; trilho 35 mm), Perfil G Light 18 PGM002 (perfil G da lista; o DMA continua como opção), MDF branco comum 18 e Guararapes Cipres 18. Preço da biblioteca vale quando nada foi digitado na lista de compras (aparece apagado no campo; digitar troca). Folga e encaixe da GMAD [Suposição] | 13/12 · 53ea287 · v97 |
 | 108 | Botão "Tela cheia" no topo do trilho do 3D (celular): some topo, etapas e "Editar o móvel"; "Sair" volta. Pede tela cheia ao navegador quando ele deixa | 13/12 |
 | 107 | 3D mostra sempre o móvel aberto, mesmo com erro (antes ficava o último móvel sem erro: abrir a mesa sem uso mostrava o armário padrão). Exportações continuam usando o último sem erro | 13/12 |
