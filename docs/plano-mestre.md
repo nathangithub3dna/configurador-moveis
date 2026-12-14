@@ -5,7 +5,7 @@ Aprovado pelo Nathan em 10/11/2026; reorganizado em 13/12/2026 (pedido dele: "re
 ## Como usar
 - Começo de cada conversa: ler este plano e a passagem (`docs/PASSAGEM_CONVERSA.md`).
 - O trabalho sai da **Fila**, um bloco por vez; o Nathan aprova antes do próximo.
-- Pedido novo: se já está na fila, citar o número; se não, ganha número novo (o próximo livre é **116**) e entra no bloco certo. Defeito ou perda de dados passa na frente.
+- Pedido novo: se já está na fila, citar o número; se não, ganha número novo (o próximo livre é **117**) e entra no bloco certo. Defeito ou perda de dados passa na frente.
 - Item feito: sai da Fila e ganha uma linha em **Feito** (data, commit, versão do link). O detalhe fica no GitHub e no `docs/HISTORICO.md`.
 - Conversa saindo do plano com muitos pedidos soltos: o Claude avisa e mostra onde a Fila parou.
 - Todo bloco fecha com um caso real saindo completo em todas as saídas, não só com o teste.
