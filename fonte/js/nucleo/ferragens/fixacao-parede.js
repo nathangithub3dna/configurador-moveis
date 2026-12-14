@@ -11,16 +11,20 @@ function usoSuspenso(m) { const u = m.construcao?.fixacaoParede?.uso; return FIX
 // PARAFUSOS NA PAREDE DO MÓVEL SUSPENSO (regra do Nathan, 14/12): uma função só distribui n parafusos pelas travessas de fixação,
 // na proporção da largura e pelo menos 2 em cada, nunca menos que FIXACAO_PAREDE.minimoParafusos no total (só fica abaixo se não
 // couber: aviso). Usada pelo cálculo pela carga e pelo modo manual. Móvel apoiado no chão não passa aqui (fica com os furos de complementos.js).
-const cabeNaTravessa = q => Math.max(2, Math.floor((q.box[1] - q.box[0] - 100) / FIXACAO_PAREDE.espacamentoMin) + 1);
+// fileiras: 1 (no meio da altura, a 50 das pontas) ou 2 (a FIXACAO_PAREDE.margemFileiras das pontas e das bordas, item 112)
+let fileirasParede = 1;
+const cabeNaTravessa = q => fileirasParede * Math.max(2, Math.floor((q.box[1] - q.box[0] - 100) / FIXACAO_PAREDE.espacamentoMin) + 1);
 function distribuirParafusosParede(trav, n, bucha, A) {
   const maxTotal = trav.reduce((s, q) => s + cabeNaTravessa(q), 0), alvo = Math.min(maxTotal, Math.max(n, FIXACAO_PAREDE.minimoParafusos, 2*trav.length));
   if (alvo < FIXACAO_PAREDE.minimoParafusos && A) A.push(`Fixação na parede: só cabem ${alvo} parafusos nas travessas (mínimo pedido: ${FIXACAO_PAREDE.minimoParafusos}). Use travessa mais larga ou confira com a obra.`);
   const larg = trav.map(q => q.box[1] - q.box[0]), soma = larg.reduce((s, w) => s + w, 0);
   const ns = trav.map((q, i) => Math.min(cabeNaTravessa(q), Math.max(2, Math.round(alvo * larg[i] / soma))));
   for (let i = 0; ns.reduce((s, x) => s + x, 0) < alvo; i = (i + 1) % trav.length) if (ns[i] < cabeNaTravessa(trav[i])) ns[i]++;
-  trav.forEach((q, i) => { const w = q.box[1] - q.box[0], y = (q.box[3] - q.box[2]) / 2, k = ns[i];
-    const xs = k === 1 ? [w/2] : Array.from({ length:k }, (_, j) => 50 + j*(w - 100)/(k - 1));
-    q.des.furos = [...(q.des.furos || []).filter(f => f.tipo !== 'parede'), ...xs.map(x => ({ x, y, d:bucha?.broca ?? 6, prof:0, tipo:'parede', ...(bucha ? { ref:bucha.ref } : {}) }))]; });
+  trav.forEach((q, i) => { const w = q.box[1] - q.box[0], h = q.box[3] - q.box[2], k = ns[i], f = fileirasParede, mg = f > 1 ? FIXACAO_PAREDE.margemFileiras : 50;
+    const ys = f > 1 ? Array.from({ length:f }, (_, j) => mg + j*(h - 2*mg)/(f - 1)) : [h/2];
+    const pts = ys.flatMap((y, j) => { const kj = Math.ceil((k - j) / f);   // parafusos desta fileira (a de baixo leva o que sobrar)
+      const xs = kj === 1 ? [w/2] : Array.from({ length:kj }, (_, c) => mg + c*(w - 2*mg)/(kj - 1)); return xs.map(x => ({ x, y })); });
+    q.des.furos = [...(q.des.furos || []).filter(f => f.tipo !== 'parede'), ...pts.map(({ x, y }) => ({ x, y, d:bucha?.broca ?? 6, prof:0, tipo:'parede', ...(bucha ? { ref:bucha.ref } : {}) }))]; });
   return ns;
 }
 
@@ -31,6 +35,7 @@ function fazerFixacaoParede(ctx) {
   const trav = pecas.filter(q => q.papel === 'travessa-fixacao' && q.box);
   if (!trav.length) { E.push('Móvel suspenso sem travessa de fixação na parede.'); return; }
   const cfg = c.fixacaoParede || {};
+  fileirasParede = Number(cfg.fileiras) === 2 ? 2 : 1;
   // SEM CÁLCULO (escolha do Nathan, por conta dele): quantidade digitada ou a de sempre
   if (cfg.modo === 'manual') {
     const n = Number(cfg.parafusos) >= 2 ? Math.round(Number(cfg.parafusos)) : null;   // parafusos por travessa, como digitado

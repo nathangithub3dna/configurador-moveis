@@ -27,11 +27,14 @@ module.exports = { id:'fixacao', descricao:'Fixação na parede pela carga', asy
     const com = fx => { const m = JSON.parse(JSON.stringify(base)); m.construcao.fixacaoParede = fx; return c.gerarModuloV3(m); };
     const furos = r => r.pecas.filter(q => q.papel === 'travessa-fixacao').map(q => q.des.furos.filter(f => f.tipo === 'parede').map(f => [Math.round(f.x), f.d, f.ref || '']));
     const mesa = com({ uso:'mesa' }), nicho = com({ uso:'nicho' }), leve = com({ uso:'mesa', cargaKg:10 }), manual = com({ modo:'manual', parafusos:4 });
+    // item 112 (mesa do Nathan): 6 parafusos em 2 fileiras, travessa na altura toda por dentro (base ao topo)
+    const duas = com({ modo:'manual', parafusos:6, fileiras:2, travessa:'inteira' }), trDuas = duas.pecas.find(q => q.papel === 'travessa-fixacao');
+    const duasFuros = trDuas.des.furos.filter(f => f.tipo === 'parede').map(f => [Math.round(f.x), Math.round(f.y)]), duasAltura = Math.round(trDuas.box[3] - trDuas.box[2]), duasErros = duas.erros;
     const noChao = (() => { const m = JSON.parse(JSON.stringify(base)); m.metodoAjustes = { apoio:'rodape' }; return c.gerarModuloV3(m); })();
     return { mesaErro: mesa.erros.some(e => /NÃO SEGURA/.test(e)), mesaT: +mesa.fixacaoParede.T.toFixed(2),
       nicho: nicho.fixacaoParede.escolha, nichoFuros: furos(nicho), leve: leve.fixacaoParede.escolha?.n, leveErros: leve.erros,
       manualFuros: furos(manual), manualAviso: manual.avisos.some(a => /SEM CÁLCULO/.test(a)), manualErros: manual.erros,
-      noChao: !!noChao.fixacaoParede, noChaoFuros: furos(noChao) };
+      noChao: !!noChao.fixacaoParede, noChaoFuros: furos(noChao), duasFuros, duasAltura, duasErros };
   });
   // pela tela: a escolha fica na construção do módulo e a nota mostra o resultado
   await page.evaluate(() => { const c = window.__configurador, m = c.estado.projeto.parametros;
@@ -45,7 +48,8 @@ module.exports = { id:'fixacao', descricao:'Fixação na parede pela carga', asy
   // regra do Nathan (14/12): pelo menos 5 parafusos na parede no móvel SUSPENSO (calculado e manual); móvel no chão fica com os 2 de sempre; empate de quantidade: a bucha mais forte
   const ok = t.mesaErro && t.mesaT > 4 && t.nicho?.ref === 'fischer-sx-12x60' && t.nicho.n === 5 && t.nichoFuros[0].length === 5 && t.nichoFuros[0].every(f => f[1] === 12 && f[2] === 'fischer-sx-12x60')
     && t.leve >= 5 && !t.leveErros.length && t.manualFuros[0].length === 5 && t.manualAviso && !t.manualErros.length
-    && !t.noChao && t.noChaoFuros[0].length === 2 && t.noChaoFuros[0].every(f => f[1] === 6 && f[2] === '')
+    && !t.noChao && t.noChaoFuros[0].length === 2
+    && t.duasAltura === 134 && !t.duasErros.length && JSON.stringify(t.duasFuros) === JSON.stringify([[40,40],[582,40],[1124,40],[40,94],[582,94],[1124,94]]) && t.noChaoFuros[0].every(f => f[1] === 6 && f[2] === '')
     && t.tela.cfg?.uso === 'nicho' && /5 × Bucha fischer SX 12/.test(t.tela.nota || '') && t.tela.compras.some(([r, q]) => r === 'fischer-sx-12x60' && q === 5) && !erros.length;
   if (!ok) { falhas++; console.log('FIXAÇÃO NA PAREDE PELA CARGA (82) ERRADO  ' + JSON.stringify({ ...t, paginaErros: erros })); }
   else console.log('FIXAÇÃO NA PAREDE PELA CARGA (82) OK  ' + JSON.stringify({ mesaT: t.mesaT, nicho: t.nicho?.n, leve: t.leve }));

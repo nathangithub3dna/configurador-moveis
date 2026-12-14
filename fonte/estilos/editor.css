@@ -72,6 +72,8 @@
 .conf-lista li{padding:8px 12px;border-radius:var(--raio-p);box-shadow:var(--sombra-dentro);font-size:13px}
 .conf-lista li[data-ok="sim"]::before{content:"✓ ";color:#1e6b3a;font-weight:800}
 .conf-lista li[data-ok="nao"]::before{content:"✗ ";color:#b00020;font-weight:800}
+.conf-lista .conf-detalhes{list-style:disc;margin:6px 0 0;padding:0 0 0 18px;display:flex;flex-direction:column;gap:4px}
+.conf-lista .conf-detalhes li{padding:0;box-shadow:none;border-radius:0;font-size:12px;line-height:1.35}
 .conf-lista li[data-opcional]{opacity:.85}
 .conf-check{display:flex;gap:8px;align-items:flex-start;font-size:13px;margin:4px 0}
 .conf-furacao .linha{display:flex;flex-wrap:wrap;gap:8px}

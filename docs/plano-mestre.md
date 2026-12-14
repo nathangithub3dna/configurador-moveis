@@ -5,7 +5,7 @@ Aprovado pelo Nathan em 10/11/2026; reorganizado em 13/12/2026 (pedido dele: "re
 ## Como usar
 - Começo de cada conversa: ler este plano e a passagem (`docs/PASSAGEM_CONVERSA.md`).
 - O trabalho sai da **Fila**, um bloco por vez; o Nathan aprova antes do próximo.
-- Pedido novo: se já está na fila, citar o número; se não, ganha número novo (o próximo livre é **112**) e entra no bloco certo. Defeito ou perda de dados passa na frente.
+- Pedido novo: se já está na fila, citar o número; se não, ganha número novo (o próximo livre é **114**) e entra no bloco certo. Defeito ou perda de dados passa na frente.
 - Item feito: sai da Fila e ganha uma linha em **Feito** (data, commit, versão do link). O detalhe fica no GitHub e no `docs/HISTORICO.md`.
 - Conversa saindo do plano com muitos pedidos soltos: o Claude avisa e mostra onde a Fila parou.
 - Todo bloco fecha com um caso real saindo completo em todas as saídas, não só com o teste.
@@ -115,6 +115,7 @@ Guardados para não perder; só voltam à fila se o Nathan pedir.
 - Mesa suspensa: carga de uso 7 kg (3 buchas) ou 30 kg (6 buchas).
 - Ângulo da mão-francesa: 50° medido da horizontal [Suposição]; confirmar.
 - Junção padrão (item 89), com a loja.
+- A loja NÃO fura (Nathan, 14/12): a furação é feita na oficina, à mão. Na Conferência, marcar "A loja só corta". Itens 87 e 89 deixam de depender da peça de teste da loja; furo manual pede folha legível e, talvez, gabarito.
 
 ## Defeitos conhecidos
 - Corrediça GMAD TT H35 Light: folga de 13 mm por lado [Suposição] (a GMAD não publica a ficha); linha Light sem amortecedor; o orçamento cotou 45 cm e a mesa pede 40 cm.
@@ -143,6 +144,8 @@ Guardados para não perder; só voltam à fila se o Nathan pedir.
 ## Feito (desde a aprovação do plano)
 | Item | O quê | Quando |
 |---|---|---|
+| 113 | Conferência mostra o texto de cada erro e aviso embaixo do item (antes só "1 erro(s)") | 14/12 |
+| 112 | Fixação na parede por móvel (Construção): "Fileiras de parafusos" 1 ou 2 (2 = pontas a 40 mm da ponta e da borda, meio no meio; `margemFileiras` em dados/fixacao-parede.json) e "Travessa de fixação" 80 mm ou altura toda por dentro (base ao topo). Mesa do Nathan: sem cálculo, 6 parafusos, 2 fileiras, travessa inteira (134 mm). Pela conta com 100 kg e sem a mão-francesa (item 90) seriam 18 | 14/12 |
 | 111 | Parede do móvel SUSPENSO: pelo menos 5 parafusos com bucha (regra do Nathan; 14/12 manhã: só suspenso, móvel no chão volta aos 2 por travessa / 3 no gabinete; `minimoParafusos` em dados/fixacao-parede.json); o cálculo pela carga só aumenta; empate de quantidade = bucha mais forte; uma função só distribui (`distribuirParafusosParede`) para o calculado e o manual; compras do Gabinete contam os furos da travessa. Travessa estreita que não comporta 5 (espaçamento 100): aviso | 14/12 · 859b63c · v99 |
 | 110 | Frente da gaveta presa com 4,0 × 30 + cola (era 3,5 × 25, que entrava 7 mm na frente) e mais parafusos conforme a largura: coluna a cada 250 mm, 2 filas (3 acima de 360 mm) [Suposição]; compras do Gabinete pela contagem das ligações | 14/12 · 859b63c · v99 |
 | 86 | Tabela de junções (`dados/juncoes.json`): o contato acha o par, a tabela decide ferragem, posições, furo e o que fazer com entrada tapada. Ordem de montagem: peça montada depois só esconde a cabeça; montada antes faz o parafuso andar pela linha ou virar cavilha 8 × 30 [Suposição] (duas travessas de fixação na mesma divisória). Fundo da gaveta com 3,5 × 25 a cada 150 (era 4 × 50). Furo de montagem em toda peça atravessada (divisória, prateleira fixa, travessas, enchimento, lateral da gaveta), folha ↔ 3D pela ORIENTACAO; conferência e auditoria usam as mesmas regras; teste `conferencias` confere entradas tapadas | 14/12 · a0b3404 · v98 |

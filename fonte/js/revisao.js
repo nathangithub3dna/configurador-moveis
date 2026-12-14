@@ -63,9 +63,9 @@ function conferenciaFabricacao(projeto, res, compras) {
     : cfg.furacao === 'soCorte' ? 'A loja só corta; a furação é feita na oficina' : 'Furação da loja ainda não conferida (mande a peça de teste)';
   return [
     { ok: s.estado === 'aprovado' || s.estado === 'liberado', obrigatorio: true, texto: s.estado === 'estudo' ? 'Revisão aprovada pelo cliente: falta (congele uma revisão e registre o aceite)' : `Revisão ${s.rev} aprovada pelo cliente` },
-    { ok: !!res && !res.erros.length, obrigatorio: true, texto: res?.erros.length ? `${res.erros.length} erro(s) no projeto` : 'Projeto sem erros' },
+    { ok: !!res && !res.erros.length, obrigatorio: true, texto: res?.erros.length ? `${res.erros.length} erro(s) no projeto:` : 'Projeto sem erros', detalhes: res?.erros || [] },   // o texto de cada erro aparece embaixo (Nathan, 14/12)
     { ok: !!res && res.pecas.every(p => p.papel), obrigatorio: true, texto: 'Toda peça com função definida (orientação no Inventor e etiquetas)' },
-    { ok: !avisos.length || projeto.conferencia?.avisosVistos === textoAvisos(res), obrigatorio: true, texto: avisos.length ? `${avisos.length} aviso(s): conferir abertura de portas, gavetas, canto, pontos` : 'Sem avisos', chave: 'avisos' },
+    { ok: !avisos.length || projeto.conferencia?.avisosVistos === textoAvisos(res), obrigatorio: true, texto: avisos.length ? `${avisos.length} aviso(s): conferir abertura de portas, gavetas, canto, pontos` : 'Sem avisos', chave: 'avisos', detalhes: avisos },
     { ok: cfg.furacao === 'validada' || cfg.furacao === 'soCorte', obrigatorio: true, texto: furacao, chave: 'furacao' },
     { ok: !compras || !compras.semPreco, obrigatorio: false, texto: compras?.semPreco ? `${compras.semPreco} item(ns) sem preço na lista de compras (o orçamento fica incompleto)` : 'Lista de compras com todos os preços' },
   ];

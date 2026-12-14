@@ -21,7 +21,9 @@ mostrarSituacao();
 /* ---------- Conferência antes de liberar (aba Lista de corte) ---------- */
 function mostrarConferencia() {
   const p = estado.projeto, itens = conferenciaFabricacao(p, estado.res, estado.compras), cfg = furacaoDoProjeto(p) || {};
-  $('confLista').replaceChildren(...itens.map(i => { const li = el('li', { text: i.texto + (i.obrigatorio ? '' : ' (não impede liberar)') }); li.dataset.ok = i.ok ? 'sim' : 'nao'; if (!i.obrigatorio) li.dataset.opcional = '1'; return li; }));
+  $('confLista').replaceChildren(...itens.map(i => { const li = el('li', { text: i.texto + (i.obrigatorio ? '' : ' (não impede liberar)') });
+    if (i.detalhes?.length) li.append(el('ul', { class:'conf-detalhes' }, i.detalhes.map(t => el('li', { text:t }))));
+    li.dataset.ok = i.ok ? 'sim' : 'nao'; if (!i.obrigatorio) li.dataset.opcional = '1'; return li; }));   // cada erro e aviso aparece por extenso embaixo do item
   $('confAvisos').checked = !!estado.res && p.conferencia?.avisosVistos === textoAvisos(estado.res) && !!estado.res.avisos.length;
   $('confAvisos').disabled = !estado.res?.avisos.length;
   document.querySelectorAll('input[name="confFur"]').forEach(r => { r.checked = r.value === (cfg.furacao || ''); });

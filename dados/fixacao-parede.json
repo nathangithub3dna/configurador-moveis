@@ -6,7 +6,8 @@
     "fatorParede": "[Suposição] A tabela da fischer é para tijolo maciço ≥ Mz 12 (12 MPa). O tijolo maciço comum no Brasil costuma ser bem mais fraco (classe C da antiga NBR 7170: 4 MPa). Sem ensaio, o app usa metade da carga da tabela. Confirmar com um teste de arrancamento na obra.",
     "espacamentoMin": "[Suposição] distância mínima entre duas buchas na mesma travessa, em mm.",
     "cargasUso": "Carga de uso padrão por tipo de móvel, editável no projeto. [Suposição] valores de partida: mesa = uma pessoa apoiando na borda da frente; armário = kg por metro de largura, no meio da profundidade; nicho = kg por metro.",
-    "minimoParafusos": "Regra do Nathan (14/12/2026): todo móvel SUSPENSO (preso só na parede) tem pelo menos 5 parafusos com bucha, somando todas as travessas de fixação. O cálculo pela carga só pode AUMENTAR a partir daqui, nunca diminuir. Só fica abaixo se não couber na travessa (espaçamento mínimo), com aviso. Móvel apoiado no chão (pés ou rodapé) não entra nesta regra: a parede só segura o tombamento."
+    "minimoParafusos": "Regra do Nathan (14/12/2026): todo móvel SUSPENSO (preso só na parede) tem pelo menos 5 parafusos com bucha, somando todas as travessas de fixação. O cálculo pela carga só pode AUMENTAR a partir daqui, nunca diminuir. Só fica abaixo se não couber na travessa (espaçamento mínimo), com aviso. Móvel apoiado no chão (pés ou rodapé) não entra nesta regra: a parede só segura o tombamento.",
+    "margemFileiras": "Com 2 fileiras de parafusos na travessa (Construção › Fileiras de parafusos), cada parafuso das pontas fica a 40 mm da ponta e a 40 mm da borda de cima ou de baixo, e o do meio no meio (pedido do Nathan para a mesa suspensa, 14/12: 6 parafusos = 4 nas pontas + 2 no meio). [Suposição] 54 mm entre as fileiras numa travessa de 134 mm: a fischer pede distância entre buchas; conferir na obra."
   },
   "paredes": {
     "tijolo-macico": {
@@ -48,6 +49,7 @@
   ],
   "espacamentoMin": 100,
   "minimoParafusos": 5,
+  "margemFileiras": 40,
   "cargasUso": {
     "mesa": {
       "nome": "Mesa / bancada suspensa (pessoa apoiando na borda)",

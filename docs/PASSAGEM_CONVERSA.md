@@ -6,6 +6,11 @@ Link do Claude na **versão 96** (artifact 1797208419-465e, último commit 8dfd5
 ## Próximo passo
 1. Bloco 0: **87** (furo de topo e furo das cavilhas; depende da peça de teste da loja) ou **88** (face visível). Perguntar ao Nathan qual (múltipla escolha).
 
+## Atualização 14/12 10:50 — itens 112 e 113
+- O erro da mesa é a fixação na parede (uso mesa, 100 kg → NÃO SEGURA; a mão-francesa não entra na conta, item 90). Nathan pediu: 6 parafusos em 2 fileiras, 4 nas pontas a 40 mm da borda + 2 no meio, travessa na altura toda por dentro, SÓ nesta mesa. Feito como opção do móvel (Construção › Fileiras de parafusos / Travessa de fixação); ele precisa escolher na mesa: Fixação "Sem cálculo", Parafusos 6, Fileiras 2, Travessa altura toda.
+- 113: Conferência lista cada erro e aviso por extenso.
+- A loja não fura: furação manual na oficina (marcar "A loja só corta" na Conferência).
+
 ## Atualização 14/12 00:45 — itens 110 e 111 (v99, commit 859b63c)
 - 110 (pedido do Nathan: "4 parafusos não são suficientes" na frente da gaveta): regra da tabela de junções → 4,0 × 30 + cola, grade u passo 250 / v passo 300. Gaveta estreita continua com 4; o Nathan pode pedir passo menor.
 - 111 (Nathan: "já pedi umas 5 vezes… pelo menos 5 parafusos na parede"): `minimoParafusos: 5` em dados/fixacao-parede.json, SÓ para móvel suspenso (Nathan corrigiu em 14/12 08:15: "estamos colocando a mais por ser um móvel suspenso"); `distribuirParafusosParede` usada pelo calculado e pelo manual. Móvel no chão: 2 por travessa (3 no gabinete), como antes. Empate → bucha mais forte. Armário de 1 vão (travessa 464) só comporta 4 com espaçamento 100: aviso. NUNCA baixar desse mínimo sem o Nathan pedir.
