@@ -472,21 +472,7 @@
      "parede"
     ],
     [
-     159.8,
-     50,
-     6,
-     0,
-     "parede"
-    ],
-    [
      269.5,
-     50,
-     6,
-     0,
-     "parede"
-    ],
-    [
-     379.3,
      50,
      6,
      0,
@@ -1167,7 +1153,7 @@
   "60 un Parafuso 4,0 × 50 (montagem da caixa)",
   "70 un Parafuso 3,5 × 14 (dobradiças, corrediças, fundos)",
   "6 un Parafuso 4,0 × 30 (frente da gaveta, espaçador das corrediças)",
-  "5 un Parafuso 5,0 × 60 + bucha S8 (parede)",
+  "3 un Parafuso 5,0 × 60 + bucha S8 (parede)",
   "12 m Fita de borda PVC 22 mm branca",
   "1 un Silicone neutro"
  ],
@@ -1195,7 +1181,7 @@
   "    \"03 - Base|Base|GB-03|539|426|18|1C|1|MDF RU branco fosco|||Entre as laterais.|\", _",
   "    \"04 - Travessa superior frontal|Travessa superior frontal|GB-04|539|100|18|1C|1|MDF RU branco fosco|||Apoia o tampo. Confira a folga da cuba.|\", _",
   "    \"05 - Travessa superior traseira|Travessa superior traseira|GB-05|539|100|18|—|1|MDF RU branco fosco|50:91:4:0;269.5:91:4:0;489:91:4:0||Apoia o tampo.|\", _",
-  "    \"06 - Travessa de fixação na parede|Travessa de fixação na parede|GB-06|539|100|18|—|1|MDF RU branco fosco|50:50:6:0;159.75:50:6:0;269.5:50:6:0;379.25:50:6:0;489:50:6:0||Vertical, atrás. Recebe os parafusos da parede.|\", _",
+  "    \"06 - Travessa de fixação na parede|Travessa de fixação na parede|GB-06|539|100|18|—|1|MDF RU branco fosco|50:50:6:0;269.5:50:6:0;489:50:6:0||Vertical, atrás. Recebe os parafusos da parede.|\", _",
   "    \"07 - Divisória (piso das portas)|Divisória (piso das portas)|GB-07|539|426|18|1C|1|MDF RU branco fosco|||Topo a 200 mm do chão. Separa gavetas e portas.|\", _",
   "    \"08 - Prateleira 1|Prateleira 1|GB-08|537|400|18|1C|1|MDF RU branco fosco|||Topo a 400 mm do chão. Apoiada em 4 pinos.|\", _",
   "    \"09 - Prateleira 2|Prateleira 2|GB-09|537|400|18|1C|1|MDF RU branco fosco||118.5:300:150|Recorte traseiro 300 × 150 mm no centro, para o sifão. Topo a 600 mm do chão. Apoiada em 4 pinos.|\", _",

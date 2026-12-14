@@ -406,21 +406,7 @@
      "parede"
     ],
     [
-     209.8,
-     50,
-     6,
-     0,
-     "parede"
-    ],
-    [
      369.5,
-     50,
-     6,
-     0,
-     "parede"
-    ],
-    [
-     529.3,
      50,
      6,
      0,
@@ -858,7 +844,7 @@
   "4 un Suporte de prateleira, pino 5 mm",
   "40 un Parafuso 4,0 × 50 (montagem da caixa)",
   "50 un Parafuso 3,5 × 14 (dobradiças, corrediças, fundos)",
-  "5 un Parafuso 5,0 × 60 + bucha S8 (parede)",
+  "3 un Parafuso 5,0 × 60 + bucha S8 (parede)",
   "11 m Fita de borda PVC 22 mm branca",
   "1 un Silicone neutro"
  ],
@@ -886,7 +872,7 @@
   "    \"03 - Base|Base|GB-03|739|426|18|1C|1|MDF RU branco fosco|||Entre as laterais.|\", _",
   "    \"04 - Travessa superior frontal|Travessa superior frontal|GB-04|739|100|18|1C|1|MDF RU branco fosco|||Apoia o tampo. Confira a folga da cuba.|\", _",
   "    \"05 - Travessa superior traseira|Travessa superior traseira|GB-05|739|100|18|—|1|MDF RU branco fosco|50:91:4:0;263:91:4:0;476:91:4:0;689:91:4:0||Apoia o tampo.|\", _",
-  "    \"06 - Travessa de fixação na parede|Travessa de fixação na parede|GB-06|739|100|18|—|1|MDF RU branco fosco|50:50:6:0;209.75:50:6:0;369.5:50:6:0;529.25:50:6:0;689:50:6:0||Vertical, atrás. Recebe os parafusos da parede.|\", _",
+  "    \"06 - Travessa de fixação na parede|Travessa de fixação na parede|GB-06|739|100|18|—|1|MDF RU branco fosco|50:50:6:0;369.5:50:6:0;689:50:6:0||Vertical, atrás. Recebe os parafusos da parede.|\", _",
   "    \"07 - Prateleira|Prateleira|GB-07|737|400|18|1C|1|MDF RU branco fosco|||Topo a 409 mm do chão. Apoiada em 4 pinos.|\", _",
   "    \"08 - Enchimento esquerdo (frontal)|Enchimento esquerdo (frontal)|GB-08|25|800|18|1C|1|MDF RU branco fosco|16:50:4:0;16:283.333:4:0;16:516.667:4:0;16:750:4:0||Fecha a folga de 25 mm entre a caixa e a parede.|\", _",
   "    \"09 - Sarrafo do enchimento esquerdo|Sarrafo do enchimento esquerdo|GB-09|60|800|18|—|1|MDF RU branco fosco|||Parafusado na lateral; segura o enchimento.|\", _",

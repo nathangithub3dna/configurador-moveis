@@ -194,13 +194,6 @@
      "parede"
     ],
     [
-     211.5,
-     40,
-     6,
-     0,
-     "parede"
-    ],
-    [
      373,
      40,
      6,
@@ -236,13 +229,6 @@
    "furos": [
     [
      50,
-     40,
-     6,
-     0,
-     "parede"
-    ],
-    [
-     211.5,
      40,
      6,
      0,
@@ -1830,7 +1816,7 @@
   "180 un Parafuso 3,5 × 14 (dobradiças, corrediças, fundos)",
   "48 un Parafuso 3,5 × 25 (fundo da gaveta, divisória dupla)",
   "3 un Cavilha de madeira 8 × 30 mm + cola",
-  "6 un Parafuso 5,0 × 60 + bucha S8 (parede)",
+  "4 un Parafuso 5,0 × 60 + bucha S8 (parede)",
   "35 m Fita de borda PVC 22 mm branca"
  ],
  "plano": [
@@ -1858,7 +1844,7 @@
   "    \"03 - Topo|Topo|AAS-03|864|376|18|1C|1|MDF RU branco fosco|||Entre as laterais.|\", _",
   "    \"04 - Base|Base|AAS-04|864|376|18|1C|1|MDF RU branco fosco|||Apoiada no rodapé, a 0 mm do chão.|\", _",
   "    \"05 - Divisória vertical 1|Divisória vertical 1|AAS-05|376|2064|18|1C|1|MDF RU branco fosco|||Entre base e topo. Recebe dobradiças dos dois lados.|\", _",
-  "    \"06 - Travessa de fixação|Travessa de fixação|AAS-06|423|80|18|—|2|MDF RU branco fosco|50:40:6:0;211.5:40:6:0;373:40:6:0||Atrás, sob o topo. 3 parafusos na parede.|\", _",
+  "    \"06 - Travessa de fixação|Travessa de fixação|AAS-06|423|80|18|—|2|MDF RU branco fosco|50:40:6:0;373:40:6:0||Atrás, sob o topo. 2 parafusos na parede.|\", _",
   "    \"07 - Espaçador das corrediças (vão 1)|Espaçador das corrediças (vão 1)|AAS-07|331|760|18|—|1|MDF RU branco fosco|||Afasta as corrediças das dobradiças. Parafusado na lateral/divisória.|\", _",
   "    \"08 - Tampo das gavetas (vão 1)|Tampo das gavetas (vão 1)|AAS-08|423|376|18|1C|1|MDF RU branco fosco|||Fixa (parafusada), logo acima da última gaveta; topo a 796 mm do chão.|\", _",
   "    \"09 - Prateleira|Prateleira|AAS-09|421|350|18|1C|6|MDF RU branco fosco|||Topo a 1448 mm do chão. Apoiada em 4 pinos.|\", _",
@@ -1918,7 +1904,7 @@
   "cavilha-8x30": 2,
   "paraf-40x30": 24,
   "paraf-35x25": 48,
-  "paraf-50x60-bucha": 6,
+  "paraf-50x60-bucha": 4,
   "pino-5": 24
  }
 }

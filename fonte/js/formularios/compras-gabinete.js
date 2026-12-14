@@ -32,7 +32,7 @@ function comprasGabineteFormulario(p, pecas, E, A) {
   F('paraf-40x50', red10(((2 + (temDiv?2:0) + 6) * 3) + nGv*12 + nEnch*6));
   F('paraf-35x14', red10(nDob*4 + nGv*12 + fundos.reduce((s,pc)=>s+Math.ceil(perim(pc)/150),0)));
   F('paraf-40x30', calcularFixacoes(pecas).filter(f => f.tipo === 'paraf-40x30').length, 'Frente da gaveta: cola + parafusos pela frente interna (tabela de junções).');   // item 110: a quantidade sai das ligações, não mais 4 por gaveta
-  F('paraf-50x60-bucha', pecas.reduce((s, pc) => s + (pc.des?.furos || []).filter(f => f.tipo === 'parede').length, 0), 'Na travessa de fixação.');   // quantos furos de parede a travessa tem (mínimo 5, regra do Nathan)
+  F('paraf-50x60-bucha', pecas.reduce((s, pc) => s + (pc.des?.furos || []).filter(f => f.tipo === 'parede').length, 0), 'Na travessa de fixação.');   // quantos furos de parede a travessa tem (uma regra só: a da peça)
   if (pes > 0) F('sapata', L > 1000 ? 6 : 4, `Altura ${fmt(pes)} mm.`);
   F(fitaLarg === 22 ? 'fita-pvc-22' : 'fita-pvc-35', Math.ceil(fitaMm*R.perdaFita/1000));
   if (pecas.some(pc=>pc.cat==='tampo')) F('silicone', 1, 'Colar o tampo e vedar.');

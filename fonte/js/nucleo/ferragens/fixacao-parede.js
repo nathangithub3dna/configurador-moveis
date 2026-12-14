@@ -8,9 +8,9 @@ function moduloSuspenso(c) { return c.apoio === 'pes' && !(Number(c.pes) > 0) &&
 // Sem escolha não há padrão escondido (antes a carga caía em "armário" e a mesa ficava no chão): vira erro até escolher.
 function usoSuspenso(m) { const u = m.construcao?.fixacaoParede?.uso; return FIXACAO_PAREDE.cargasUso[u] ? u : null; }
 
-// PARAFUSOS NA PAREDE (regra do Nathan, 14/12): uma função só distribui n parafusos pelas travessas de fixação, na proporção
-// da largura e pelo menos 2 em cada, nunca menos que FIXACAO_PAREDE.minimoParafusos no total (só fica abaixo se não couber: aviso).
-// Usada pelo cálculo pela carga (abaixo) e pela fixação padrão do móvel apoiado no chão (complementos.js).
+// PARAFUSOS NA PAREDE DO MÓVEL SUSPENSO (regra do Nathan, 14/12): uma função só distribui n parafusos pelas travessas de fixação,
+// na proporção da largura e pelo menos 2 em cada, nunca menos que FIXACAO_PAREDE.minimoParafusos no total (só fica abaixo se não
+// couber: aviso). Usada pelo cálculo pela carga e pelo modo manual. Móvel apoiado no chão não passa aqui (fica com os furos de complementos.js).
 const cabeNaTravessa = q => Math.max(2, Math.floor((q.box[1] - q.box[0] - 100) / FIXACAO_PAREDE.espacamentoMin) + 1);
 function distribuirParafusosParede(trav, n, bucha, A) {
   const maxTotal = trav.reduce((s, q) => s + cabeNaTravessa(q), 0), alvo = Math.min(maxTotal, Math.max(n, FIXACAO_PAREDE.minimoParafusos, 2*trav.length));

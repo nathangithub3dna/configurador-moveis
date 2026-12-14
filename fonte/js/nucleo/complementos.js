@@ -13,8 +13,6 @@ function fazerComplementos(ctx) {
     cols.forEach(([x0, x1], i) => { const w = x1 - x0;
       add({ id:`travessa-fixacao-${i+1}`, nome:`Travessa de fixação ${i+1}`, nomeLista:'Travessa de fixação', cat:'caixa', a:w, b:80, box:[x0,x1,H-t-80,H-t,zf,zf+t], des:{ w, h:80, vista:'Vista de frente', furos:[50, w-50].map(x => ({ x, y:40, d:6, prof:0, tipo:'parede' })) } }); });
   }
-  // parafusos na parede: pelo menos o mínimo do Nathan (5) somando as travessas — mesma função do cálculo pela carga
-  { const trav = pecas.filter(q => q.papel === 'travessa-fixacao'); if (trav.length) distribuirParafusosParede(trav, 0, null, ctx.A); }
   // divisória interna (atrás da porta) que vai até o alto passa onde está a travessa de fixação: ganha um recorte
   // no canto de trás, de cima, do tamanho da travessa (as duas não podem se atravessar — item 92)
   for (const tr of pecas.filter(q => q.papel === 'travessa-fixacao')) for (const dv of pecas.filter(q => /^divisoria-int-/.test(q.id))) {

@@ -42,10 +42,10 @@ module.exports = { id:'fixacao', descricao:'Fixação na parede pela carga', asy
   await page.selectOption('#form [data-modulo="fixUso"]', 'nicho'); await page.waitForTimeout(400);
   t.tela = await page.evaluate(() => ({ cfg:window.__configurador.estado.projeto.parametros.construcao.fixacaoParede, nota:document.querySelector('#form [data-texto="notaFixacao"]')?.textContent,
     compras:(window.__configurador.estado.res.ferragens || []).filter(f => /fischer/.test(f.ref)).map(f => [f.ref, f.qtd]) }));
-  // regra do Nathan (14/12): pelo menos 5 parafusos na parede em qualquer caso (calculado, manual, móvel no chão); empate de quantidade: a bucha mais forte
+  // regra do Nathan (14/12): pelo menos 5 parafusos na parede no móvel SUSPENSO (calculado e manual); móvel no chão fica com os 2 de sempre; empate de quantidade: a bucha mais forte
   const ok = t.mesaErro && t.mesaT > 4 && t.nicho?.ref === 'fischer-sx-12x60' && t.nicho.n === 5 && t.nichoFuros[0].length === 5 && t.nichoFuros[0].every(f => f[1] === 12 && f[2] === 'fischer-sx-12x60')
     && t.leve >= 5 && !t.leveErros.length && t.manualFuros[0].length === 5 && t.manualAviso && !t.manualErros.length
-    && !t.noChao && t.noChaoFuros[0].length === 5 && t.noChaoFuros[0].every(f => f[1] === 6 && f[2] === '')
+    && !t.noChao && t.noChaoFuros[0].length === 2 && t.noChaoFuros[0].every(f => f[1] === 6 && f[2] === '')
     && t.tela.cfg?.uso === 'nicho' && /5 × Bucha fischer SX 12/.test(t.tela.nota || '') && t.tela.compras.some(([r, q]) => r === 'fischer-sx-12x60' && q === 5) && !erros.length;
   if (!ok) { falhas++; console.log('FIXAÇÃO NA PAREDE PELA CARGA (82) ERRADO  ' + JSON.stringify({ ...t, paginaErros: erros })); }
   else console.log('FIXAÇÃO NA PAREDE PELA CARGA (82) OK  ' + JSON.stringify({ mesaT: t.mesaT, nicho: t.nicho?.n, leve: t.leve }));

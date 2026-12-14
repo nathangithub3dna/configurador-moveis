@@ -295,20 +295,6 @@
      "parede"
     ],
     [
-     171.3,
-     40,
-     6,
-     0,
-     "parede"
-    ],
-    [
-     292.7,
-     40,
-     6,
-     0,
-     "parede"
-    ],
-    [
      414,
      40,
      6,
@@ -507,7 +493,7 @@
   "50 un Parafuso 4,0 × 50 (montagem da caixa)",
   "40 un Parafuso 3,5 × 14 (dobradiças, corrediças, fundos)",
   "12 un Cavilha de madeira 8 × 30 mm + cola",
-  "4 un Parafuso 5,0 × 60 + bucha S8 (parede)",
+  "2 un Parafuso 5,0 × 60 + bucha S8 (parede)",
   "9 m Fita de borda PVC 22 mm branca"
  ],
  "plano": [
@@ -536,7 +522,7 @@
   "    \"05 - Rodapé|Rodapé|AAS-05|464|100|18|—|2|MDF RU branco fosco|||Recuado 40 mm da frente da caixa.|\", _",
   "    \"06 - Beiral frontal|Beiral frontal|AAS-06|500|80|18|1C 2L|1|MDF RU branco fosco|||Em cima do topo, alinhado com a frente da caixa. Parafusado por baixo do topo; cavilhas nas laterais.|\", _",
   "    \"07 - Beiral lateral|Beiral lateral|AAS-07|358|80|18|1C|2|MDF RU branco fosco|||Sobre a lateral: 2 cavilhas Ø8 × 30 com cola no topo da lateral e 2 no beiral frontal.|\", _",
-  "    \"08 - Travessa de fixação 1|Travessa de fixação 1|AAS-08|464|80|18|—|1|MDF RU branco fosco|50:40:6:0;171.333:40:6:0;292.667:40:6:0;414:40:6:0||Atrás, sob o topo. 4 parafusos na parede.|\", _",
+  "    \"08 - Travessa de fixação 1|Travessa de fixação 1|AAS-08|464|80|18|—|1|MDF RU branco fosco|50:40:6:0;414:40:6:0||Atrás, sob o topo. 2 parafusos na parede.|\", _",
   "    \"09 - Prateleira|Prateleira|AAS-09|462|350|18|1C|2|MDF RU branco fosco|||Topo a 352 mm do chão. Apoiada em 4 pinos.|\", _",
   "    \"10 - Porta 1|Porta 1|AAS-10|497|717|18|2C 2L|1|MDF RU branco fosco|475:100:35:13;475:617:35:13;35:371:5:0;35:691:5:0||2 dobradiças do lado esquerdo. Caneco Ø35 × 13 com centro a 22 mm da borda, a 100 / 617 mm da base da porta.|\", _",
   "    \"11 - Fundo do móvel|Fundo do móvel|AAS-11|500|720|6|—|1|MDF branco|||Parafusado atrás em todo o contorno e nas divisórias.|\" }",
@@ -559,7 +545,7 @@
   "paraf-40x50": 36,
   "cavilha-8x30": 10,
   "paraf-35x14": 20,
-  "paraf-50x60-bucha": 4,
+  "paraf-50x60-bucha": 2,
   "pino-5": 8
  }
 }

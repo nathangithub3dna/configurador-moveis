@@ -34,7 +34,7 @@ function comprasArmarioFormulario(p, pecas, E, A) {
   F('paraf-35x14', red10(nF('paraf-35x14') + nDob*4 + nGavTotal*12 + nSup*2 + nGancho*2), 'Fundos, dobradiças, corrediças e suportes.');
   F('paraf-35x25', nF('paraf-35x25'));
   F('cavilha-8x30', Math.ceil(nF('cavilha-8x30')*1.2), 'Com cola PVA.');
-  F('paraf-50x60-bucha', nF('paraf-50x60-bucha'), 'Nas travessas de fixação (mínimo 5 no móvel).');
+  F('paraf-50x60-bucha', nF('paraf-50x60-bucha'), 'Nas travessas de fixação, 2 por vão.');
   F(fitaLarg === 22 ? 'fita-pvc-22' : 'fita-pvc-35', Math.ceil(fitaMm*R.perdaFita/1000));
   if (H > 1800) A.push('Móvel alto: fixe na parede antes de colocar peso (risco de tombar).');
   return { pecas, erros:E, avisos:A, ferragens, fixacoes:fx, dims:{ L, H:H0, P, t, top:H0, faixaEsgoto:null, paredeEsq:!!p.paredeEsq, paredeDir:!!p.paredeDir, alturaTampo:H0 } };
