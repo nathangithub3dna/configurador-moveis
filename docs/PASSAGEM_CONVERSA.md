@@ -1,60 +1,71 @@
-# Passagem — Configurador de Móveis — 12/12/2026 22:55
+# Passagem — Configurador de Móveis — 13/12/2026 21:40
 
 ## Onde paramos
-Itens 80 a 84 publicados; o link do Claude está na **versão 79** (artifact 1797102575-3f1c, último commit 0dd31c8). A conversa terminou com dois defeitos da fixação/furação apontados pelo Nathan e **ainda não corrigidos** (ele pediu "não corrija, só responda"): (1) quando a fixação na parede não passa na conta, o app ainda desenha 2 furos na travessa; (2) os parafusos do 3D/compras não batem com os furos das folhas, e não há conferência automática disso.
+Link do Claude na **versão 96** (artifact 1797208419-465e, último commit 8dfd500). Feitos hoje à tarde/noite: perfil G como a peça real (104, 104b, 104c), conferência automática de peças e furos no núcleo (92), uso do móvel suspenso decidindo altura e carga (105), tela do Montar no celular revista (106), 3D sempre do móvel aberto (107) e botão Tela cheia (108). Todos os testes iguais à referência; nenhuma referência atualizada hoje à noite.
 
 ## Próximo passo
-**Atualizado 13/12 11:40 (v89):** Nathan viu no celular (foto): perfil G "ao contrário" (item 104, esperando ele dizer o lado da cava) e MDF branco cinza no tema escuro — corrigido (item 103: chapas na cor do material). Próximo: corrigir o 104 conforme a resposta; depois Bloco 0, item 86.
-
-**Atualizado 13/12 05:35 (v88):** feitos 98–102 (mesa na altura 750 com 2 mãos-francesas a 50°, só acabamentos branco e Guararapes, modo renderizado simples, ferragens do 3D como a peça real, celular em tela cheia), 3D com endereço reserva e conferência automática da página. Plano mestre reorganizado (fila única; próximo livre 103). Decisões abertas no plano (Bloco 0 antes do Bloco 1? cor das sombras — Nathan disse que o Claude entendeu errado, perguntar de novo com exemplo grande; ângulo da mão-francesa medido da horizontal [Suposição]). Nada visto no celular do Nathan. Próximo: Bloco 0, item 86.
-
-**Atualizado 13/12 03:15:** item 85 feito em grande parte (v80, commits 23f621b/2bec35a): furos de montagem nascem das ligações dos parafusos (uma regra), minifix/cavilha sem parafuso duplicado, parede sem furo quando a conta não fecha, travessa única cortada por vão, conferência automática ("Furação diverge das fixações") e teste `furacao`. Referência `nucleo-armario-misto` atualizada de propósito (lateral com minifix ganhou furo para rodapé/travessa, que continuam parafusados). Nathan pediu (02:55) para não responder a pergunta "que conhecimento técnico nos trava" e sim usá-la: virou `docs/conhecimento-tecnico.md` (regras que o Claude segue + lacunas), CLAUDE.md manda ler, e itens 86–93 no plano. **03:40:** Nathan decidiu 85h = A (furar todas: topo e base entre as laterais ganharam furo) e 85k = A (pé 0 = sempre suspenso, sem mudança). Auditoria ganhou a checagem "entrada coberta" (85l, problemas antigos fora da mesa). **03:50:** item 95 feito (v82): Corte → Conferência; Plano + Desenhos → Materiais (abas MDF, Acabamento, Fita, Furos e fixadores, Puxadores). Item 94: quadro com 3 opções das ferramentas do 3D no celular (https://claude.ai/artifact/SHCRnKCaroufjpd55szTG2), esperando a escolha. Perguntado ao Nathan o que é a aba "Particular". **04:05:** Nathan escolheu B (trilho) e C (Particular = itens fora do catálogo com preço) e pediu topo com cara de app: feitos (v83, itens 94/95/96, teste `celular`). Nada visto no celular do Nathan ainda. **04:30:** item 97 (v84): sombras/raios menores, limpeza de gambiarras (regra 6 em conhecimento-tecnico.md). Mostradas 4 opções de cor de "luz" das sombras (branco atual; fundo 70%, 50%, 30% mais claro) — esperando a escolha. Próximo: aplicar a cor escolhida; depois 85l junto com 86 (tabela de junções; furo nas divisórias — aba Furos mostra 88 furos × 220 parafusos) (tabela de junções) e 90 (parafusos da travessa na conta do móvel suspenso). Nada visto no celular do Nathan.
-
-Texto anterior:
-Perguntar ao Nathan, em múltipla escolha, se corrige agora os dois defeitos (item 82 reaberto). Proposta já explicada a ele:
-1. Fixação que não passa na conta: não desenhar furo nenhum na travessa (nota "fixação não resolvida") em vez dos 2 furos de marcador — `fonte/js/nucleo/ferragens/fixacao-parede.js`, trecho `if (!ok) {`.
-2. Fixações (parafusos do 3D e da lista de compras) nascerem dos furos, como já acontece na parede: hoje `nucleo/ferragens/fixacoes.js` (contato entre peças, 50 mm da ponta, a cada ≤ 250 mm) e `nucleo/ferragens/furacao-laterais.js` (furos de montagem) são duas regras separadas. Com o tampo passante a ligação topo-lateral diverge.
-3. Conferência automática (erro no projeto e no teste) quando um parafuso não tem furo ou um furo fica sem parafuso.
+1. Perguntar ao Nathan (múltipla escolha) se cadastra os preços da GMAD (orçamento 728892 de 12/12, abaixo) e troca na biblioteca o perfil DMA pelo **GMAD Perfil Puxador Light 18 mm PGM002 sem espiga** e a corrediça pela **GMAD TT H35 Light**. Ele ainda não respondeu.
+2. Depois, Bloco 0 do plano mestre: item **86** (tabela de junções no lugar do contato; resolve as "entradas cobertas" da auditoria).
 
 ## Feito nesta conversa
-- Item 80 (v75): Construção → "Tampo" (passante: cobre as laterais e vai rente até a face da frente) e "Frente da gaveta" (sobreposta / embutida, folga 2 mm). Ficam em `construcao` do módulo. Embutida com porta/basculante dá erro. Teste `tampo`.
-- Item 81 (v76): Salvar/Abrir do Drive com escolha de nome e pasta (dentro de "Projetos de móveis"), "Nova pasta", versões do mesmo nome numa linha, lembra a última pasta; cópias de hora em hora na pasta "Cópias automáticas". Ao abrir, o nome do projeto vira o nome do arquivo. Teste `drive` (Drive de mentira).
-- Item 82 (v77): fixação do móvel suspenso (pés 0, sem rodapé) calculada pela carga — Construção → Fixação na parede (calculada / sem cálculo), Parede (tijolo maciço), Uso (mesa 100 kg na borda, armário 60 kg/m, nicho 30 kg/m) e Carga de uso editável. Dados e fontes em `dados/fixacao-parede.json`; conta em `nucleo/ferragens/fixacao-parede.js`. Teste `fixacao`. Gabinete do formulário fica "sem cálculo" (conversor).
-- Itens 83 e 84 (v78, correção v79): folhas A3 refeitas para o vendedor — capa com o móvel montado e a lista de peças (Nº, código, qtd, C × L × E, material, fita, veio); peça desenhada como fica montada; "Onde fica no móvel" (peça em laranja); carimbo sem LOGO/[NOME DA EMPRESA]; quantidade real; fita da lista de corte; sem a marca grande "NÃO FABRICAR" (fica a faixa vermelha). Instrutivo de montagem no fim do PDF com balões, em partes: `fonte/js/montagem/` (explodir, baloes, passos, folha-montagem). v79: a altura de todos os furos volta à coluna "a partir da base". Teste `documentos`.
-- Ensinado (sem código): Perfil G em Construção → "Puxador das portas".
-- PDF da mesa entregue ao Nathan (`Mesa suspensa - folhas A3.pdf`, gerado fora do app com faixa "ESTUDO — para orçamento, não cortar" e uso "Mesa").
+- Documentos do projeto atualizados (visão geral, biblioteca, regras de marcenaria, tela do celular, arquitetura, plano de execução) — pedido do Nathan.
+- 104 (v90): perfil G com a cava para a frente (o dedo entra de frente, por baixo da aba de cima) — o Nathan viu "ao contrário" e pediu "para onde sempre abre na vida real".
+- 104b (v91): perfil abraça a borda da porta por fora (U, nada entra no MDF); largura externa 20,5 (Rometal RM-086, catálogo) — o Nathan viu o puxador "entrando na madeira".
+- 104c (v92): frente com perfil G fecha afastada da caixa pela parede do perfil (≈1,25 mm), com a gaveta junto; regra única `paredePerfil` em `regras.js` usada pelo núcleo e pelo 3D — o Nathan viu a parte de trás "enfiada no móvel".
+- 92 (v93): `nucleo/ferragens/conferencia-pecas.js` — erro "Peças se atravessando" (inclui perfil dentro do MDF; aceita fundo no rasgo e recorte declarado) e "Furação com problema" (furo fora da peça, encostado na borda, furos que se cruzam). Não roda em móvel que já tem erro de medida. Teste novo `conferencias` (20 móveis + um defeito de propósito). Defeitos achados e corrigidos: caixa da gaveta entrando no perfil G (tampo passante/embutida: caixa fica 2 mm abaixo do encaixe); base com 2 parafusos no mesmo ponto (rodapé embaixo e divisória em cima: o segundo anda 30 mm, `fixacoes.js`); divisória interna × travessa de fixação (recorte na folha, `complementos.js`); furo do puxador de 320 acima da porta nos balcões do Ambiente (`giro.js`, puxador sempre dentro da porta).
+- 105 (v94): móvel suspenso — "Uso do móvel" (mesa / armário-aéreo / nicho) decide altura do chão E carga; sem escolha é erro (antes a carga caía em armário sem avisar e a mesa ficava no chão). Aéreo topo 2,10 m e nicho 1,60 m [Suposição] em `dados/fixacao-parede.json`. No Ambiente, altura = posição do módulo na parede.
+- Situação numa linha no celular ("ESTUDO — não fabricar" junto do Pronto), pedido do Nathan.
+- 106 (v94): Montar no celular — topo em 2 linhas baixas; informação chapada × botão em relevo; tipo do móvel em botão quadrado; Esquema/3D segmentado; trilho do 3D com botões menores que cabem todos acima de "Editar o móvel" (rola se a tela for baixa). Teste `celular` confere que todo botão do trilho recebe o toque — o Nathan não conseguia tocar em todas as ferramentas.
+- 107 (v95): o 3D mostra sempre o móvel aberto, mesmo com erro (antes mostrava o último sem erro: a mesa sem uso aparecia como o armário padrão). Exportações continuam usando o último sem erro (`ciclo.js`).
+- 108 (v96): botão "Tela cheia" no topo do trilho: some topo, etapas e "Editar o móvel"; "Sair" volta; pede tela cheia ao navegador quando ele deixa.
+- Análise do orçamento GMAD 728892 (12/12, válido 3 dias): chapa MDF branco 18 2F 2,75×1,85 Guararapes R$ 299,24 (R$ 58,82/m²); MDF Cipres 18 NT/NT 2F (Grupo 1) R$ 410,48 (R$ 80,68/m²); corte R$ 10,00 a unidade (31 un = R$ 310, 28% do total); corrediça GMAD TT H35 Light 45 cm R$ 14,80 o par; perfil puxador Light 18 mm PGM002 sem espiga fosco 3 m R$ 60,80. Mesa usa ≈ R$ 116 de chapa (16% de cada); faltam no orçamento: chapa 6 mm/HDF, ~11 m de fita, parafusos, buchas, mãos-francesas.
 
 ## Decisões tomadas
-- Frente embutida: a caixa do móvel vai até a face e a gaveta/corrediça ficam iguais às da sobreposta (sugestão do Claude; mudou o que o plano dizia, Nathan não contestou).
-- Fixação na parede: calculada pela carga, padrão por tipo editável, tabela de fabricante, erro que bloqueia liberar, opção "sem cálculo" por conta dele (Nathan, por múltipla escolha). Parede: só tijolo maciço por enquanto (Nathan).
-- Uso real da mesa suspensa (Nathan): ninguém senta; no máximo 5 kg em cima e 2 kg de papel na gaveta. Conta do Claude: 3 buchas SX 12 sem margem, 6 com margem para alguém apoiar a mão (~30 kg na borda); Claude recomendou 6. No app: Uso "Mesa" e carga 7 (3 buchas) ou 30 (6 buchas). Nathan ainda não disse qual usa.
-- Instrutivo de montagem em partes separadas, sem virar monólito (Nathan).
-- Marca grande "NÃO FABRICAR" retirada das folhas; faixa vermelha fica até liberar (Claude, depois da reclamação do Nathan).
+- Perfil G abre para a frente, como na vida real (Nathan).
+- Seguir o plano até finalizar (Nathan: "Faça as próximas alterações do plano até finalizar"); começou pelo 92 por sugestão do Claude aceita ("Próxima alteração").
+- "Não fabricar" na mesma linha da situação (Nathan).
+- Uso do móvel suspenso sem padrão escondido: vira erro até escolher (Claude; Nathan não comentou).
+- Tela cheia pelo botão no trilho (Claude, atendendo "onde está o modo tela cheia?").
 
 ## Tentado e descartado
-- Escolher 2 a 6 parafusos na parede à mão como solução — descartado pelo Nathan ("não é um valor padrão… de acordo com o peso"); virou o modo "sem cálculo".
-- Chumbador químico/bucha maior para a mesa — em tijolo quem limita é o tijolo (SX 8/10/12 = 0,60/0,65/0,70 kN; FIS V M8 0,43–0,71 kN).
+- Primeira versão do perfil G com as paredes do U dentro da espessura do MDF e encostado na caixa — atravessava a madeira; corrigido em duas rodadas (104b, 104c). Lição: conferir sobreposição com o resto do móvel antes de publicar (agora é o teste `conferencias`).
+- Pesquisa da profundidade do encaixe do perfil G: nenhum fabricante (DMA, Rometal, DMT) publica; um marceneiro desconta a altura inteira do perfil (35). Continua [Suposição] 10 mm de encaixe / 20 mm de desconto.
 
 ## Sem testar / riscos
-- Nada disso foi visto no celular do Nathan além da textura Cipres (apareceu) e do tampo passante (deu certo). Testar: Drive (salvar em "Quero ver", nova pasta, abrir), Construção da fixação, PDF das folhas pelo app.
-- Com erro no projeto (ex.: fixação "Mesa" com 100 kg) a aba das folhas não gera o PDF — confirmar no app.
-- O fator 0,5 do tijolo comum é [Suposição]; teste de arrancamento na obra.
-- Peso da mesa (~26 kg) estimado de cabeça nas contas da conversa [Provável]; o app calcula o real.
-- O app põe a carga de uso da mesa na borda do tampo; gaveta aberta não entra na conta.
-- O texto da faixa no app continua "ESTUDO — não fabricar" (só o PDF entregue dizia "para orçamento").
+- O projeto da mesa do Nathan (no aparelho dele) está sem "Uso do móvel": dá erro e fica no chão até ele escolher **Mesa** (Construção › Uso do móvel). Com Mesa e carga padrão 100 kg a fixação dá "NÃO SEGURA" (a mão-francesa não entra na conta — item 90); carga 7 ou 30 kg ainda é decisão aberta.
+- Corrediça: o orçamento tem 45 cm, mas a caixa da mesa tem 426 mm e o programa pede 40 cm — avisado ao Nathan.
+- Perfil da GMAD (Light, sem espiga) pode ter encaixe diferente do DMA da biblioteca; desconto de 20 mm na frente não confirmado — medir na barra antes de cortar.
+- Recorte da divisória interna para a travessa aparece na folha, não no 3D.
+- Tela cheia pede ao navegador; dentro do app do Claude pode ser recusada (a página esconde o resto mesmo assim). Não testado no app do Claude, só em navegador 390 × 844.
+- Tema escuro das mudanças de tela (106, 108) não conferido em print; só o claro.
+- Altura padrão do aéreo (2,10 m) e do nicho (1,60 m) são [Suposição].
 
 ## Pendências
-- Item 82 reaberto: os 3 pontos do Próximo passo.
-- Fixação: outras paredes (bloco furado, concreto, drywall), parafusos da travessa nas laterais fora da conta, peso da pedra no gabinete do formulário.
-- Folhas: cotas das peças deitadas ficaram mais apertadas (escala 1:5 nas laterais); perspectiva da peça com furos saiu (Claude ofereceu colocar as duas).
-- Montagem (item 84): ferragem por passo, um desenho por passo.
-- Dados da empresa (nome, logo, cidade) para o carimbo.
+- Resposta do Nathan: cadastrar preços GMAD e trocar perfil/corrediça na biblioteca.
+- Medida real do encaixe do perfil (altura da barra acima da porta).
+- Item 92 (resto): "peça encostada sem ligação"; recorte da divisória no 3D.
+- Bloco 0: 86 (junções), 87 (furo de topo, depende da loja), 88 (face visível), 89 (junção padrão, depende da loja), 90 (caminho da carga: mão-francesa e travessa na conta).
+- Decisões abertas antigas: cor das sombras (perguntar com exemplo grande), ângulo da mão-francesa (da horizontal?), carga da mesa 7 × 30 kg.
+- Perguntar à GMAD como contam o "corte" (por passada de serra ou por peça).
 
 ## Arquivos tocados
-- `fonte/js/nucleo/gerar-modulo.js`, `caixa.js`, `frentes/gaveta.js`, `ferragens/furacao-laterais.js` — tampo passante e frente embutida.
-- `fonte/js/nucleo/ferragens/fixacao-parede.js` (novo), `fixacoes.js`, `modulo-livre.js`, `conversores.js`, `dados/fixacao-parede.json` (novo), `dados/biblioteca.json` (buchas fischer SX), `fonte/js/regras.js` — fixação pela carga.
-- `fonte/js/tela/salvar/drive.js` (reescrito), `nuvem.js`, `fonte/telas/dialogos.html`, `fonte/estilos/componentes.css` — Drive.
-- `fonte/js/folha-peca.js`, `fonte/js/montagem/*.js` (novos), `fonte/js/tela/paineis/loja.js`, `tela/salvar/exportar.js`, `fonte/pagina.html`, `tela/inicio.js` — documentos e montagem.
-- `fonte/telas/editor.html`, `fonte/js/tela/paineis/modulo.js`, `tela/3d/cena.js`, `dados/regras.json` (folgaEmbutida).
-- Testes novos: `testes/casos/tampo.js`, `drive.js`, `fixacao.js`, `documentos.js`; ajustes em `ambiente.js`, `livres.js`, `testes/apoio/selecao.js`.
-- `docs/plano-mestre.md` — itens 80 a 84.
+- `fonte/js/tela/3d/pecas-reais.js` — seção do perfil G (U por fora, cava para a frente).
+- `fonte/js/regras.js` — `paredePerfil`.
+- `fonte/js/nucleo/frentes/perfil-afastamento.js` (novo) — frente com perfil afastada da caixa.
+- `fonte/js/nucleo/frentes/gaveta.js` — caixa da gaveta abaixo do encaixe do perfil.
+- `fonte/js/nucleo/frentes/giro.js` — puxador sempre dentro da porta.
+- `fonte/js/nucleo/ferragens/conferencia-pecas.js` (novo) — conferência 92.
+- `fonte/js/nucleo/ferragens/fixacoes.js` — parafusos no mesmo ponto se afastam 30 mm.
+- `fonte/js/nucleo/ferragens/fixacao-parede.js` — `usoSuspenso`; sem uso = erro.
+- `fonte/js/nucleo/complementos.js` — recorte da divisória interna para a travessa.
+- `fonte/js/nucleo/modulo-livre.js` — altura do chão pelo uso.
+- `fonte/js/nucleo/gerar-modulo.js` — chama afastamento do perfil e conferência 92.
+- `fonte/js/ambiente.js` — módulo suspenso no Ambiente: uso armário e altura pela posição.
+- `fonte/js/tela/ciclo.js` — 3D sempre do móvel aberto.
+- `fonte/js/tela/paineis/modulo.js` — "— escolha o uso —".
+- `fonte/js/tela/paineis/trilho-3d.js`, `fonte/pagina.html` — botão Tela cheia.
+- `fonte/js/tela/salvar/nuvem.js` — texto da nuvem no title.
+- `fonte/estilos/topo.css` — topo do celular, informação × botão, segmentado, trilho, tela cheia.
+- `dados/puxadores.json` (largExterna 20,5), `dados/fixacao-parede.json` (alturaTopo do armário e nicho).
+- `testes/casos/conferencias.js` (novo), `testes/casos/celular.js` (alcance do trilho), `testes/casos/tampo.js` (uso mesa 30 kg), `testes/apoio/selecao.js`, `testes/README.md`.
+- `docs/plano-mestre.md` (itens 92, 104, 104b, 104c, 105–108), `docs/arquitetura.md`, `docs/plano-execucao.md`, `docs/HISTORICO.md`, esta passagem.
