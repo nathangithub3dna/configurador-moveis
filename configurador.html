@@ -9004,6 +9004,8 @@ function distribuirParafusosParede(trav, n, bucha, A) {
   const larg = trav.map(q => q.box[1] - q.box[0]), soma = larg.reduce((s, w) => s + w, 0);
   const ns = trav.map((q, i) => Math.min(cabeNaTravessa(q), Math.max(2, Math.round(alvo * larg[i] / soma))));
   for (let i = 0; ns.reduce((s, x) => s + x, 0) < alvo; i = (i + 1) % trav.length) if (ns[i] < cabeNaTravessa(trav[i])) ns[i]++;
+  // 2 fileiras: as duas com o mesmo número (5 viraria 3 em cima e 2 embaixo; fica 6 = 4 nas pontas + 2 no meio, pedido do Nathan)
+  if (fileirasParede > 1) ns.forEach((k, i) => { ns[i] = Math.min(cabeNaTravessa(trav[i]), Math.ceil(k / fileirasParede) * fileirasParede); });
   trav.forEach((q, i) => { const w = q.box[1] - q.box[0], h = q.box[3] - q.box[2], k = ns[i], f = fileirasParede, mg = f > 1 ? FIXACAO_PAREDE.margemFileiras : 50;
     const ys = f > 1 ? Array.from({ length:f }, (_, j) => mg + j*(h - 2*mg)/(f - 1)) : [h/2];
     const pts = ys.flatMap((y, j) => { const kj = Math.ceil((k - j) / f);   // parafusos desta fileira (a de baixo leva o que sobrar)
