@@ -11,7 +11,7 @@ Aprovado pelo Nathan em 10/11/2026; reorganizado em 13/12/2026 (pedido dele: "re
 - Todo bloco fecha com um caso real saindo completo em todas as saídas, não só com o teste.
 
 ## Onde estamos (14/12/2026)
-Link do Claude na versão 103. Último trabalho (13–14/12): 109, 86, 110–115 (GMAD, tabela de junções, frente da gaveta, parafusos da parede do suspenso, erros por extenso na Conferência). **Próximo: Bloco 0, item 87 ou 88 (o Nathan escolhe).**
+Link do Claude na versão 103. Último trabalho (13–14/12): 109, 86, 110–115 (GMAD, tabela de junções, frente da gaveta, parafusos da parede do suspenso, erros por extenso na Conferência). 116 (abertura com limite de espera, v104). **Próximo: Bloco 0, item 88 (escolha do Nathan em 14/12).**
 
 ## Fila
 
@@ -145,6 +145,7 @@ Guardados para não perder; só voltam à fila se o Nathan pedir.
 | Item | O quê | Quando |
 |---|---|---|
 | 115 | 2 fileiras sempre com o mesmo número de parafusos (o mínimo 5 virava 3 em cima + 2 embaixo; agora 6 = 4 nas pontas + 2 no meio) | 14/12 |
+| 116 | Abertura: se um endereço do 3D não responde em 4 s, o programa tenta o próximo sem esperar para sempre (Opera do Nathan travou no jsdelivr) | 14/12 ✅ v104 |
 | 114 | Móvel suspenso nunca abaixo de 5 parafusos na parede em NENHUM caminho: sem "Uso do móvel" (erro + 5), modo manual sem número (5), conta que não fecha (erro + todos os que cabem, bucha mais forte; antes, item 85c, ficava sem furo), gabinete suspenso do formulário (3 → 5). 2 fileiras levam a travessa para a altura toda sozinhas (antes, numa travessa de 80, as duas fileiras caíam na mesma linha) | 14/12 |
 | 113 | Conferência mostra o texto de cada erro e aviso embaixo do item (antes só "1 erro(s)") | 14/12 |
 | 112 | Fixação na parede por móvel (Construção): "Fileiras de parafusos" 1 ou 2 (2 = pontas a 40 mm da ponta e da borda, meio no meio; `margemFileiras` em dados/fixacao-parede.json) e "Travessa de fixação" 80 mm ou altura toda por dentro (base ao topo). Mesa do Nathan: sem cálculo, 6 parafusos, 2 fileiras, travessa inteira (134 mm). Pela conta com 100 kg e sem a mão-francesa (item 90) seriam 18 | 14/12 |

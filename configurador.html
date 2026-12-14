@@ -1501,10 +1501,15 @@ body{padding-left:calc(var(--trilho) + 28px)}
 /* 3D: three.js principal por endereço completo + controle da câmera, rótulos, exportar GLB e juntar formas embutidos
    (ferramentas/three-embutido.js). Sem importmap: o app do Claude no celular rejeita importmap. */
 const THREE = await (async () => {
+  const anota = window.__diagAnota || console.warn, tentativas = [], esgotou = {};
   for (const u of ['https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js', 'https://unpkg.com/three@0.160.0/build/three.module.js', 'https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.module.min.js']) {
-    try { return await import(u); } catch (e) { (window.__diagAnota || console.warn)('3D não carregou de ' + u.slice(0, 60) + ' — tentando o próximo'); }
+    tentativas.push(import(u).catch(e => { anota('3D não carregou de ' + u.slice(0, 60) + ' — tentando o próximo'); throw e; }));
+    const r = await Promise.race([Promise.any(tentativas), new Promise(ok => setTimeout(() => ok(esgotou), 4000))]).catch(() => null);
+    if (r === esgotou) anota('3D: ' + u.slice(0, 60) + ' não respondeu em 4 s — tentando o próximo também');
+    else if (r) return r;
   }
-  throw new Error('O 3D (three.js) não carregou de nenhum endereço: sem internet ou endereços bloqueados neste aparelho.');
+  try { return await Promise.any(tentativas); }
+  catch (e) { throw new Error('O 3D (three.js) não carregou de nenhum endereço: sem internet ou endereços bloqueados neste aparelho.'); }
 })();
 // --- three/examples/jsm/utils/TextureUtils.js (embutido) ---
 const __TextureUtils = (() => {

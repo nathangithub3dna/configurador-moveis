@@ -31,7 +31,7 @@ for (const m of s.matchAll(/<(?:script|link)[^>]*(?:src|href)="(https?:\/\/[^"]+
   const host = new URL(m[1]).host; if (!HOSTS.includes(host)) erros.push(`biblioteca de endereço fora da lista (${HOSTS.join(', ')}): ${m[1]}`);
 }
 if (!/configurador-offline/.test(arq)) {
-  const tres = s.match(/const THREE = await \(async \(\) => \{\s*for \(const u of \[([^\]]*)\]/);
+  const tres = s.match(/const THREE = await \(async \(\) => \{[\s\S]{0,200}?for \(const u of \[([^\]]*)\]/);
   if (!tres) erros.push('3D: carregamento do three.js sem a lista de endereços (ferramentas/three-embutido.js)');
   else if (tres[1].split(',').length < 2) erros.push('3D: three.js com um endereço só; precisa de pelo menos um reserva');
 }
