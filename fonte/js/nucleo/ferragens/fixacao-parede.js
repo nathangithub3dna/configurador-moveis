@@ -8,6 +8,22 @@ function moduloSuspenso(c) { return c.apoio === 'pes' && !(Number(c.pes) > 0) &&
 // Sem escolha não há padrão escondido (antes a carga caía em "armário" e a mesa ficava no chão): vira erro até escolher.
 function usoSuspenso(m) { const u = m.construcao?.fixacaoParede?.uso; return FIXACAO_PAREDE.cargasUso[u] ? u : null; }
 
+// PARAFUSOS NA PAREDE (regra do Nathan, 14/12): uma função só distribui n parafusos pelas travessas de fixação, na proporção
+// da largura e pelo menos 2 em cada, nunca menos que FIXACAO_PAREDE.minimoParafusos no total (só fica abaixo se não couber: aviso).
+// Usada pelo cálculo pela carga (abaixo) e pela fixação padrão do móvel apoiado no chão (complementos.js).
+const cabeNaTravessa = q => Math.max(2, Math.floor((q.box[1] - q.box[0] - 100) / FIXACAO_PAREDE.espacamentoMin) + 1);
+function distribuirParafusosParede(trav, n, bucha, A) {
+  const maxTotal = trav.reduce((s, q) => s + cabeNaTravessa(q), 0), alvo = Math.min(maxTotal, Math.max(n, FIXACAO_PAREDE.minimoParafusos, 2*trav.length));
+  if (alvo < FIXACAO_PAREDE.minimoParafusos && A) A.push(`Fixação na parede: só cabem ${alvo} parafusos nas travessas (mínimo pedido: ${FIXACAO_PAREDE.minimoParafusos}). Use travessa mais larga ou confira com a obra.`);
+  const larg = trav.map(q => q.box[1] - q.box[0]), soma = larg.reduce((s, w) => s + w, 0);
+  const ns = trav.map((q, i) => Math.min(cabeNaTravessa(q), Math.max(2, Math.round(alvo * larg[i] / soma))));
+  for (let i = 0; ns.reduce((s, x) => s + x, 0) < alvo; i = (i + 1) % trav.length) if (ns[i] < cabeNaTravessa(trav[i])) ns[i]++;
+  trav.forEach((q, i) => { const w = q.box[1] - q.box[0], y = (q.box[3] - q.box[2]) / 2, k = ns[i];
+    const xs = k === 1 ? [w/2] : Array.from({ length:k }, (_, j) => 50 + j*(w - 100)/(k - 1));
+    q.des.furos = [...(q.des.furos || []).filter(f => f.tipo !== 'parede'), ...xs.map(x => ({ x, y, d:bucha?.broca ?? 6, prof:0, tipo:'parede', ...(bucha ? { ref:bucha.ref } : {}) }))]; });
+  return ns;
+}
+
 function fazerFixacaoParede(ctx) {
   const { A, E, P, c, m, pecas } = ctx, F = FIXACAO_PAREDE;
   // formulários (Gabinete/Armário) têm compras próprias e ficam como estão por enquanto (pendência do item 82)
@@ -15,15 +31,10 @@ function fazerFixacaoParede(ctx) {
   const trav = pecas.filter(q => q.papel === 'travessa-fixacao' && q.box);
   if (!trav.length) { E.push('Móvel suspenso sem travessa de fixação na parede.'); return; }
   const cfg = c.fixacaoParede || {};
-  const furosEm = (q, n, bucha) => {
-    const w = q.box[1] - q.box[0], y = (q.box[3] - q.box[2]) / 2;
-    const xs = n === 1 ? [w/2] : Array.from({ length:n }, (_, i) => 50 + i*(w - 100)/(n - 1));
-    q.des.furos = [...(q.des.furos || []).filter(f => f.tipo !== 'parede'), ...xs.map(x => ({ x, y, d:bucha?.broca ?? 6, prof:0, tipo:'parede', ...(bucha ? { ref:bucha.ref } : {}) }))];
-  };
   // SEM CÁLCULO (escolha do Nathan, por conta dele): quantidade digitada ou a de sempre
   if (cfg.modo === 'manual') {
-    const n = Number(cfg.parafusos) >= 2 ? Math.round(Number(cfg.parafusos)) : null;
-    if (n) trav.forEach(q => furosEm(q, n, null));
+    const n = Number(cfg.parafusos) >= 2 ? Math.round(Number(cfg.parafusos)) : null;   // parafusos por travessa, como digitado
+    if (n) { trav.forEach(q => q.des.furos = (q.des.furos || []).filter(f => f.tipo !== 'parede')); distribuirParafusosParede(trav, n * trav.length, null, A); }
     A.push('Fixação na parede SEM CÁLCULO: a quantidade de parafusos não foi conferida com a carga.');
     return;
   }
@@ -38,11 +49,10 @@ function fazerFixacaoParede(ctx) {
   const yLinha = Math.min(...trav.map(q => (q.box[2] + q.box[3]) / 2)), h = yLinha - yPivo;   // a linha mais baixa é a que tem menos braço
   const eQ = U.braco === 'frente' ? P : P / 2, g = 9.81 / 1000;                                 // kgf → kN
   const T = (G * g * P/2 + Q * g * eQ) / Math.max(h, 1), V = (G + Q) * g, R0 = Math.hypot(T, V);  // kN
-  // BUCHA: a que precisa de menos unidades (empate: a menor); respeita o espaçamento mínimo em cada travessa
-  const cabe = q => Math.max(2, Math.floor((q.box[1] - q.box[0] - 100) / F.espacamentoMin) + 1);
-  const maxTotal = trav.reduce((s, q) => s + cabe(q), 0);
-  const opcoes = F.buchas.filter(b => b.carga[parede]).map(b => { const cap = b.carga[parede] * fator; return { b, cap, n:Math.max(2*trav.length, Math.ceil(R0 / cap)) }; });
-  const ok = opcoes.filter(o => o.n <= maxTotal).sort((a, b) => a.n - b.n || a.b.broca - b.b.broca)[0];
+  // BUCHA: a que precisa de menos unidades (empate: a mais forte); respeita o espaçamento mínimo em cada travessa e o mínimo de 5 do Nathan
+  const maxTotal = trav.reduce((s, q) => s + cabeNaTravessa(q), 0);
+  const opcoes = F.buchas.filter(b => b.carga[parede]).map(b => { const cap = b.carga[parede] * fator; return { b, cap, n:Math.max(2*trav.length, Math.min(F.minimoParafusos, maxTotal), Math.ceil(R0 / cap)) }; });   // nunca menos que o mínimo do Nathan
+  const ok = opcoes.filter(o => o.n <= maxTotal).sort((a, b) => a.n - b.n || b.cap - a.cap)[0];   // menos buchas; empate (ex.: todas no mínimo de 5): a mais forte, para sobrar folga
   const resumo = `peso do móvel ${Math.round(G)} kg + uso ${Math.round(Q)} kg (${U.nome}); tração ${T.toFixed(2)} kN e corte ${V.toFixed(2)} kN na linha dos parafusos (${Math.round(h)} mm acima da borda de baixo)`;
   ctx.fixacaoParede = { parede, uso, G, Q, T, V, h, resumo };
   if (!ok) {
@@ -53,11 +63,8 @@ function fazerFixacaoParede(ctx) {
     trav.forEach(q => { q.des.furos = (q.des.furos || []).filter(f => f.tipo !== 'parede'); q.obs = 'Fixação na parede NÃO resolvida: veja o erro do projeto.'; });
     return;
   }
-  // distribui pelas travessas na proporção da largura, pelo menos 2 em cada
-  const larg = trav.map(q => q.box[1] - q.box[0]), soma = larg.reduce((s, w) => s + w, 0);
-  const ns = trav.map((q, i) => Math.min(cabe(q), Math.max(2, Math.round(ok.n * larg[i] / soma))));
-  for (let i = 0; ns.reduce((s, n) => s + n, 0) < ok.n; i = (i + 1) % trav.length) if (ns[i] < cabe(trav[i])) ns[i]++;
-  trav.forEach((q, i) => { furosEm(q, ns[i], ok.b);
+  const ns = distribuirParafusosParede(trav, ok.n, ok.b, A);
+  trav.forEach((q, i) => {
     q.obs = `${ns[i]} × ${ok.b.nome}. Bucha inteira dentro do tijolo (depois do reboco): parafuso ≥ ${fmt(q.esp)} mm da travessa + reboco + ${ok.b.comprimentoBucha} mm.`; });
   ctx.fixacaoParede.escolha = { ref:ok.b.ref, nome:ok.b.nome, n:ns.reduce((s, n) => s + n, 0), porBucha:R0 / ns.reduce((s, n) => s + n, 0), cap:ok.cap };
   A.push(`Fixação na parede calculada: ${ctx.fixacaoParede.escolha.n} × ${ok.b.nome} (${resumo}; cada bucha ${ctx.fixacaoParede.escolha.porBucha.toFixed(2)} de ${ok.cap.toFixed(2)} kN). ` +

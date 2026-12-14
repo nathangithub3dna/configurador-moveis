@@ -158,21 +158,22 @@
         ]
       },
       "ferragem": {
-        "ref": "paraf-35x25",
-        "comp": 25,
-        "d": 3.5
+        "ref": "paraf-40x30",
+        "comp": 30,
+        "d": 4
       },
       "grade": {
         "u": {
           "margem": 60,
-          "passo": null
+          "passo": 250
         },
         "v": {
           "margem": 30,
-          "passo": null
+          "passo": 300
         }
       },
-      "ponto": "entrada"
+      "ponto": "entrada",
+      "obs": "[Suposição] 4,0 × 30 + cola, colunas a cada 250 mm no máximo (2 filas; 3 se a caixa passar de 360 mm de altura): a frente é puxada a cada abertura. Atravessa a frente interna (15–18 mm) e entra 12–15 mm na frente de 18 sem furar a face. Antes: 4 parafusos 3,5 × 25 em qualquer largura (entravam só 7 mm na frente)."
     },
     {
       "nome": "divisória dupla: as duas chapas unidas",

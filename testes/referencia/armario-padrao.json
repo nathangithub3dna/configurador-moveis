@@ -2809,9 +2809,9 @@
   "3 un Suporte para vassoura/rodo (garra de pressão)",
   "1 un Gancho duplo para aspirador e mangueira",
   "170 un Parafuso 4,0 × 50 (montagem da caixa)",
-  "10 un Parafuso 4,0 × 30 (espaçador das corrediças)",
+  "30 un Parafuso 4,0 × 30 (frente da gaveta, espaçador das corrediças)",
   "280 un Parafuso 3,5 × 14 (dobradiças, corrediças, fundos)",
-  "64 un Parafuso 3,5 × 25 (frente e fundo da gaveta, divisória dupla)",
+  "48 un Parafuso 3,5 × 25 (fundo da gaveta, divisória dupla)",
   "20 un Cavilha de madeira 8 × 30 mm + cola",
   "8 un Parafuso 5,0 × 60 + bucha S8 (parede)",
   "56 m Fita de borda PVC 22 mm branca"
@@ -2925,8 +2925,8 @@
   "paraf-40x50": 140,
   "cavilha-8x30": 16,
   "paraf-35x14": 110,
-  "paraf-40x30": 8,
-  "paraf-35x25": 64,
+  "paraf-40x30": 24,
+  "paraf-35x25": 48,
   "paraf-50x60-bucha": 8,
   "pino-5": 48
  }

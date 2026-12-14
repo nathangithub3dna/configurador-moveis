@@ -34,7 +34,7 @@ function apresentarFormulario(tipo, p, r) {
       tampo:'Não entra na lista de corte. Colar com silicone neutro.'
     };
     if (obs[id]) q.obs = obs[id];
-    if (q.papel === 'travessa-fixacao') q.obs = gab ? 'Vertical, atrás. Recebe os parafusos da parede.' : 'Atrás, sob o topo. 2 parafusos na parede.';
+    if (q.papel === 'travessa-fixacao') q.obs = gab ? 'Vertical, atrás. Recebe os parafusos da parede.' : `Atrás, sob o topo. ${(q.des?.furos || []).filter(f => f.tipo === 'parede').length} parafusos na parede.`;
     if (id === 'divisoria') { q.nome = 'Divisória (piso das portas)'; q.obs = `Topo a ${fmt(y)} mm do chão. Separa gavetas e portas.`; }
     if (id.startsWith('divisoria-v-')) q.obs = 'Entre base e topo. Recebe dobradiças dos dois lados.';
     if (q.papel === 'porta') {
@@ -53,7 +53,7 @@ function apresentarFormulario(tipo, p, r) {
     }
     if (id.startsWith('gaveta-')) {
       if (gab && Math.round(n('gavetas')) === 1) q.nome = q.nome.replace(/ 1$/, '');
-      if (q.papel === 'frente-gaveta') q.obs = gab ? 'Presa à caixa da gaveta por dentro (parafuso 3,5 × 25).' : 'Gaveta interna, atrás da porta (frente recuada 45 mm).';
+      if (q.papel === 'frente-gaveta') q.obs = gab ? 'Presa à caixa da gaveta por dentro: cola + parafusos 4,0 × 30 pela frente interna.' : 'Gaveta interna, atrás da porta (frente recuada 45 mm).';
       if (gab && q.papel === 'frente-interna-gaveta') q.obs = 'Entre as laterais da gaveta.' + (q.des.furos.length ? ' Furar o puxador junto com a frente (parafuso M4 longo).' : '');
       if (gab && id.endsWith('-traseira')) q.obs = 'Entre as laterais da gaveta.';
       if (gab && q.papel === 'fundo-gaveta') q.obs = 'Pregado por baixo.';

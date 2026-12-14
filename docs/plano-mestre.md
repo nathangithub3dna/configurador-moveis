@@ -5,7 +5,7 @@ Aprovado pelo Nathan em 10/11/2026; reorganizado em 13/12/2026 (pedido dele: "re
 ## Como usar
 - Começo de cada conversa: ler este plano e a passagem (`docs/PASSAGEM_CONVERSA.md`).
 - O trabalho sai da **Fila**, um bloco por vez; o Nathan aprova antes do próximo.
-- Pedido novo: se já está na fila, citar o número; se não, ganha número novo (o próximo livre é **110**) e entra no bloco certo. Defeito ou perda de dados passa na frente.
+- Pedido novo: se já está na fila, citar o número; se não, ganha número novo (o próximo livre é **112**) e entra no bloco certo. Defeito ou perda de dados passa na frente.
 - Item feito: sai da Fila e ganha uma linha em **Feito** (data, commit, versão do link). O detalhe fica no GitHub e no `docs/HISTORICO.md`.
 - Conversa saindo do plano com muitos pedidos soltos: o Claude avisa e mostra onde a Fila parou.
 - Todo bloco fecha com um caso real saindo completo em todas as saídas, não só com o teste.
@@ -143,6 +143,8 @@ Guardados para não perder; só voltam à fila se o Nathan pedir.
 ## Feito (desde a aprovação do plano)
 | Item | O quê | Quando |
 |---|---|---|
+| 111 | Parede: pelo menos 5 parafusos com bucha em todo móvel (regra do Nathan, `minimoParafusos` em dados/fixacao-parede.json); o cálculo pela carga só aumenta; empate de quantidade = bucha mais forte; uma função só distribui (`distribuirParafusosParede`) para o calculado, o manual, o móvel no chão e as compras do Gabinete. Travessa estreita que não comporta 5 (espaçamento 100): aviso | 14/12 |
+| 110 | Frente da gaveta presa com 4,0 × 30 + cola (era 3,5 × 25, que entrava 7 mm na frente) e mais parafusos conforme a largura: coluna a cada 250 mm, 2 filas (3 acima de 360 mm) [Suposição]; compras do Gabinete pela contagem das ligações | 14/12 |
 | 86 | Tabela de junções (`dados/juncoes.json`): o contato acha o par, a tabela decide ferragem, posições, furo e o que fazer com entrada tapada. Ordem de montagem: peça montada depois só esconde a cabeça; montada antes faz o parafuso andar pela linha ou virar cavilha 8 × 30 [Suposição] (duas travessas de fixação na mesma divisória). Fundo da gaveta com 3,5 × 25 a cada 150 (era 4 × 50). Furo de montagem em toda peça atravessada (divisória, prateleira fixa, travessas, enchimento, lateral da gaveta), folha ↔ 3D pela ORIENTACAO; conferência e auditoria usam as mesmas regras; teste `conferencias` confere entradas tapadas | 14/12 · a0b3404 · v98 |
 | 109 | Itens do orçamento GMAD 728892 na biblioteca, com preço e origem: corrediça TT H35 Light (padrão; escolha por móvel em Construção › Corrediça das gavetas; trilho 35 mm), Perfil G Light 18 PGM002 (perfil G da lista; o DMA continua como opção), MDF branco comum 18 e Guararapes Cipres 18. Preço da biblioteca vale quando nada foi digitado na lista de compras (aparece apagado no campo; digitar troca). Folga e encaixe da GMAD [Suposição] | 13/12 · 53ea287 · v97 |
 | 108 | Botão "Tela cheia" no topo do trilho do 3D (celular): some topo, etapas e "Editar o móvel"; "Sair" volta. Pede tela cheia ao navegador quando ele deixa | 13/12 |

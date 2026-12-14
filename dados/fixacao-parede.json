@@ -5,7 +5,8 @@
     "cargaRecomendada": "Carga recomendada por bucha (kN), com os coeficientes de segurança do fabricante já aplicados, válida para tração, corte e carga inclinada; vale com parafuso para madeira do diâmetro indicado. Fonte: fischer, ficha técnica da bucha SX, tabela 'Recommended loads', linha 'Solid brick ≥ Mz 12' (SX 8 = 0,60; SX 10 = 0,65; SX 12 = 0,70 kN); mesmos valores no catálogo fischer Brasil 2024 (61, 66, 71 kgf).",
     "fatorParede": "[Suposição] A tabela da fischer é para tijolo maciço ≥ Mz 12 (12 MPa). O tijolo maciço comum no Brasil costuma ser bem mais fraco (classe C da antiga NBR 7170: 4 MPa). Sem ensaio, o app usa metade da carga da tabela. Confirmar com um teste de arrancamento na obra.",
     "espacamentoMin": "[Suposição] distância mínima entre duas buchas na mesma travessa, em mm.",
-    "cargasUso": "Carga de uso padrão por tipo de móvel, editável no projeto. [Suposição] valores de partida: mesa = uma pessoa apoiando na borda da frente; armário = kg por metro de largura, no meio da profundidade; nicho = kg por metro."
+    "cargasUso": "Carga de uso padrão por tipo de móvel, editável no projeto. [Suposição] valores de partida: mesa = uma pessoa apoiando na borda da frente; armário = kg por metro de largura, no meio da profundidade; nicho = kg por metro.",
+    "minimoParafusos": "Regra do Nathan (14/12/2026): todo móvel preso na parede tem pelo menos 5 parafusos com bucha, somando todas as travessas de fixação. O cálculo pela carga só pode AUMENTAR a partir daqui, nunca diminuir. Só fica abaixo se não couber na travessa (espaçamento mínimo), com aviso."
   },
   "paredes": {
     "tijolo-macico": {
@@ -46,6 +47,7 @@
     }
   ],
   "espacamentoMin": 100,
+  "minimoParafusos": 5,
   "cargasUso": {
     "mesa": {
       "nome": "Mesa / bancada suspensa (pessoa apoiando na borda)",
