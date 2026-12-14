@@ -6,6 +6,10 @@ Link do Claude na **versão 96** (artifact 1797208419-465e, último commit 8dfd5
 ## Próximo passo
 1. Bloco 0: **87** (furo de topo e furo das cavilhas; depende da peça de teste da loja) ou **88** (face visível). Perguntar ao Nathan qual (múltipla escolha).
 
+## Atualização 14/12 12:40 — item 114 (causa do "sempre diminuem")
+- O Nathan via 2 parafusos porque 3 caminhos ignoravam o mínimo: sem uso (erro → ficavam os 2 do complementos), manual sem número (2 por vão), NÃO SEGURA (0 furos, decisão antiga 85c). Agora todos passam por `distribuirParafusosParede`. Formulário do gabinete suspenso também (3 → 5).
+- "2 fileiras" sozinho já põe a travessa na altura toda (complementos.js).
+
 ## Atualização 14/12 10:50 — itens 112 e 113
 - O erro da mesa é a fixação na parede (uso mesa, 100 kg → NÃO SEGURA; a mão-francesa não entra na conta, item 90). Nathan pediu: 6 parafusos em 2 fileiras, 4 nas pontas a 40 mm da borda + 2 no meio, travessa na altura toda por dentro, SÓ nesta mesa. Feito como opção do móvel (Construção › Fileiras de parafusos / Travessa de fixação); ele precisa escolher na mesa: Fixação "Sem cálculo", Parafusos 6, Fileiras 2, Travessa altura toda.
 - 113: Conferência lista cada erro e aviso por extenso.

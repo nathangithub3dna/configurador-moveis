@@ -5,7 +5,7 @@ Aprovado pelo Nathan em 10/11/2026; reorganizado em 13/12/2026 (pedido dele: "re
 ## Como usar
 - Começo de cada conversa: ler este plano e a passagem (`docs/PASSAGEM_CONVERSA.md`).
 - O trabalho sai da **Fila**, um bloco por vez; o Nathan aprova antes do próximo.
-- Pedido novo: se já está na fila, citar o número; se não, ganha número novo (o próximo livre é **114**) e entra no bloco certo. Defeito ou perda de dados passa na frente.
+- Pedido novo: se já está na fila, citar o número; se não, ganha número novo (o próximo livre é **115**) e entra no bloco certo. Defeito ou perda de dados passa na frente.
 - Item feito: sai da Fila e ganha uma linha em **Feito** (data, commit, versão do link). O detalhe fica no GitHub e no `docs/HISTORICO.md`.
 - Conversa saindo do plano com muitos pedidos soltos: o Claude avisa e mostra onde a Fila parou.
 - Todo bloco fecha com um caso real saindo completo em todas as saídas, não só com o teste.
@@ -144,6 +144,7 @@ Guardados para não perder; só voltam à fila se o Nathan pedir.
 ## Feito (desde a aprovação do plano)
 | Item | O quê | Quando |
 |---|---|---|
+| 114 | Móvel suspenso nunca abaixo de 5 parafusos na parede em NENHUM caminho: sem "Uso do móvel" (erro + 5), modo manual sem número (5), conta que não fecha (erro + todos os que cabem, bucha mais forte; antes, item 85c, ficava sem furo), gabinete suspenso do formulário (3 → 5). 2 fileiras levam a travessa para a altura toda sozinhas (antes, numa travessa de 80, as duas fileiras caíam na mesma linha) | 14/12 |
 | 113 | Conferência mostra o texto de cada erro e aviso embaixo do item (antes só "1 erro(s)") | 14/12 |
 | 112 | Fixação na parede por móvel (Construção): "Fileiras de parafusos" 1 ou 2 (2 = pontas a 40 mm da ponta e da borda, meio no meio; `margemFileiras` em dados/fixacao-parede.json) e "Travessa de fixação" 80 mm ou altura toda por dentro (base ao topo). Mesa do Nathan: sem cálculo, 6 parafusos, 2 fileiras, travessa inteira (134 mm). Pela conta com 100 kg e sem a mão-francesa (item 90) seriam 18 | 14/12 |
 | 111 | Parede do móvel SUSPENSO: pelo menos 5 parafusos com bucha (regra do Nathan; 14/12 manhã: só suspenso, móvel no chão volta aos 2 por travessa / 3 no gabinete; `minimoParafusos` em dados/fixacao-parede.json); o cálculo pela carga só aumenta; empate de quantidade = bucha mais forte; uma função só distribui (`distribuirParafusosParede`) para o calculado e o manual; compras do Gabinete contam os furos da travessa. Travessa estreita que não comporta 5 (espaçamento 100): aviso | 14/12 · 859b63c · v99 |

@@ -31,7 +31,7 @@ function distribuirParafusosParede(trav, n, bucha, A) {
 function fazerFixacaoParede(ctx) {
   const { A, E, P, c, m, pecas } = ctx, F = FIXACAO_PAREDE;
   // formulários (Gabinete/Armário) têm compras próprias e ficam como estão por enquanto (pendência do item 82)
-  if (!moduloSuspenso(c) || ctx.contrato.finalizar === false) return;
+  if (!moduloSuspenso(c)) return;   // formulário também (Nathan 14/12: móvel suspenso nunca abaixo do mínimo, inclusive o gabinete do formulário)
   const trav = pecas.filter(q => q.papel === 'travessa-fixacao' && q.box);
   if (!trav.length) { E.push('Móvel suspenso sem travessa de fixação na parede.'); return; }
   const cfg = c.fixacaoParede || {};
@@ -39,14 +39,15 @@ function fazerFixacaoParede(ctx) {
   // SEM CÁLCULO (escolha do Nathan, por conta dele): quantidade digitada ou a de sempre
   if (cfg.modo === 'manual') {
     const n = Number(cfg.parafusos) >= 2 ? Math.round(Number(cfg.parafusos)) : null;   // parafusos por travessa, como digitado
-    if (n) { trav.forEach(q => q.des.furos = (q.des.furos || []).filter(f => f.tipo !== 'parede')); distribuirParafusosParede(trav, n * trav.length, null, A); }
+    distribuirParafusosParede(trav, (n || 0) * trav.length, null, A);   // sem número digitado: o mínimo (5) — nunca os 2 antigos
     A.push('Fixação na parede SEM CÁLCULO: a quantidade de parafusos não foi conferida com a carga.');
     return;
   }
   // CARGA: peso próprio (peças da lista) + carga de uso do tipo escolhido (editável)
   const parede = F.paredes[cfg.parede] ? cfg.parede : 'tijolo-macico', fator = F.paredes[parede].fator;
   const uso = usoSuspenso(m), U = F.cargasUso[uso];
-  if (!uso) { E.push('Móvel suspenso sem uso escolhido: em Construção › Uso do móvel, escolha mesa, armário/aéreo ou nicho. A altura do chão e os parafusos na parede dependem disso.'); return; }
+  if (!uso) { E.push('Móvel suspenso sem uso escolhido: em Construção › Uso do móvel, escolha mesa, armário/aéreo ou nicho. A altura do chão e os parafusos na parede dependem disso.');
+    distribuirParafusosParede(trav, 0, null, A); return; }   // mesmo com o erro, nunca abaixo do mínimo do Nathan (o projeto não fica com 2)
   const Lm = m.largura / 1000;
   const Q = Number(cfg.cargaKg) >= 0 && cfg.cargaKg !== '' && cfg.cargaKg != null ? Number(cfg.cargaKg) : (U.kg ?? U.kgPorMetro * Lm);
   const G = pecas.filter(q => q.lista && q.comp && q.larg && q.esp && !['ferragem','tampo'].includes(q.cat)).reduce((s, q) => s + pesoPeca(q), 0);
@@ -64,8 +65,10 @@ function fazerFixacaoParede(ctx) {
     const melhor = opcoes.sort((a, b) => b.cap - a.cap)[0];
     E.push(`Fixação na parede NÃO SEGURA: ${resumo}. Precisaria de ${melhor?.n ?? '?'} buchas ${melhor?.b.nome ?? ''} e só cabem ${maxTotal}. ` +
       'Saídas: mão-francesa ou suporte metálico embaixo (dá braço contra a parede), menos carga de uso, móvel mais alto (mais distância até os parafusos) ou parede de concreto. Chumbador químico não resolve em tijolo: quem limita é o tijolo. Ou escolha "sem cálculo" em Construção, por sua conta.');
-    // sem furo e sem bucha na compra (item 85c): não há fixação que segure; fica só o erro
-    trav.forEach(q => { q.des.furos = (q.des.furos || []).filter(f => f.tipo !== 'parede'); q.obs = 'Fixação na parede NÃO resolvida: veja o erro do projeto.'; });
+    // não fecha a conta: fica o erro E todos os parafusos que cabem, com a bucha mais forte (Nathan 14/12: nunca menos que o mínimo;
+    // antes, item 85c, a travessa ficava sem furo nenhum)
+    distribuirParafusosParede(trav, maxTotal, melhor?.b, A);
+    trav.forEach(q => { q.obs = 'Fixação na parede NÃO fecha a conta: veja o erro do projeto.'; });
     return;
   }
   const ns = distribuirParafusosParede(trav, ok.n, ok.b, A);

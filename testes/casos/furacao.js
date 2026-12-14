@@ -50,7 +50,8 @@ module.exports = { id:'furacao', descricao:'Furos das folhas iguais aos parafuso
   for (const [k, v] of Object.entries(r)) { if (v.diverge.length) prob.push(`${k}: ${v.diverge.join(' / ')}`); if (v.sobre.length) prob.push(`${k}: peças se atravessam ${v.sobre.join(', ')}`); }
   if (!(r.minifix.p4050 < r.livre.p4050 && r.minifix.minifix > 0)) prob.push(`minifix ainda leva parafuso 4 × 50 nas mesmas ligações (${r.minifix.p4050} × ${r.livre.p4050})`);
   if (!(r.cavilha.p4050 < r.livre.p4050)) prob.push('cavilha ainda leva parafuso 4 × 50 nas mesmas ligações');
-  if (r.mesa100.buchas !== 0) prob.push(`fixação que não fecha a conta ainda tem ${r.mesa100.buchas} furo(s) de parede`);
+  // Nathan 14/12: móvel suspenso nunca fica abaixo do mínimo; sem fechar a conta, ficam todos os que cabem (+ o erro)
+  if (r.mesa100.buchas < 5) prob.push(`fixação que não fecha a conta ficou com ${r.mesa100.buchas} furo(s) de parede (mínimo 5)`);
   if (!(r.mesa.buchas > 0 && r.mesa.montagem > 0 && r.mesaPassante.montagem > 0)) prob.push('mesa suspensa sem furos de parede ou de montagem');
   if (erros.length) prob.push('erro na página: ' + erros.join(' | '));
   if (prob.length) { falhas++; console.log('FURAÇÃO × FIXAÇÕES (85) ERRADO\n  ' + prob.join('\n  ')); }

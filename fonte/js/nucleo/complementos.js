@@ -7,7 +7,8 @@ function fazerComplementos(ctx) {
   const unica = c.fixacao === 'unica' && colunas.length <= 1;
   if (c.fixacao === 'unica' && !unica) ctx.A.push('Fixação na parede única: com divisórias, a travessa foi cortada em uma por vão (inteira ela atravessaria as divisórias).');
   // altura da travessa: 80 (100 na única), ou a altura toda por dentro, da base ao topo (Construção › Travessa de fixação, item 112)
-  const inteira = c.fixacaoParede?.travessa === 'inteira', hTrav = padrao => inteira ? (H - t) - (yBase + t) : padrao;
+  // 2 fileiras de parafusos não cabem em 80 mm (as duas ficariam na mesma linha): a travessa vai para a altura toda sozinha
+  const inteira = c.fixacaoParede?.travessa === 'inteira' || Number(c.fixacaoParede?.fileiras) === 2, hTrav = padrao => inteira ? (H - t) - (yBase + t) : padrao;
   if (unica) {
     add({ id:'travessa-fixacao', nome:'Travessa de fixação na parede', nomeLista:'Travessa de fixação', cat:'caixa', a:Wi, b:hTrav(R.travessa), box:[xa+t,xb-t,H-t-hTrav(R.travessa),H-t,zf,zf+t], des:{ w:Wi, h:hTrav(R.travessa), vista:'Vista de frente', furos:[50, Wi/2, Wi-50].map(x => ({ x, y:hTrav(R.travessa)/2, d:6, prof:0, tipo:'parede' })) } });
   } else {
