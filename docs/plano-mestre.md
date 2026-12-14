@@ -5,19 +5,21 @@ Aprovado pelo Nathan em 10/11/2026; reorganizado em 13/12/2026 (pedido dele: "re
 ## Como usar
 - Começo de cada conversa: ler este plano e a passagem (`docs/PASSAGEM_CONVERSA.md`).
 - O trabalho sai da **Fila**, um bloco por vez; o Nathan aprova antes do próximo.
-- Pedido novo: se já está na fila, citar o número; se não, ganha número novo (o próximo livre é **105**) e entra no bloco certo. Defeito ou perda de dados passa na frente.
+- Pedido novo: se já está na fila, citar o número; se não, ganha número novo (o próximo livre é **110**) e entra no bloco certo. Defeito ou perda de dados passa na frente.
 - Item feito: sai da Fila e ganha uma linha em **Feito** (data, commit, versão do link). O detalhe fica no GitHub e no `docs/HISTORICO.md`.
 - Conversa saindo do plano com muitos pedidos soltos: o Claude avisa e mostra onde a Fila parou.
 - Todo bloco fecha com um caso real saindo completo em todas as saídas, não só com o teste.
 
 ## Onde estamos (13/12/2026)
-Link do Claude na versão 89. Último trabalho (13/12): 85 (furos = parafusos), 94–102 (celular, Materiais, topo de app, limpeza, mesa na altura com mão-francesa, acabamentos, renderizado, ferragens reais, tela cheia) e o 3D com endereço reserva. **Próximo: Bloco 0, começando pelo 86.**
+Link do Claude na versão 97. Último trabalho (13/12): 104–109 (perfil G real, conferência de peças e furos, uso do móvel suspenso, celular, tela cheia, itens GMAD com preço). Fila reordenada pelo Nathan. **Próximo: Bloco 0, começando pelo 86.**
 
 ## Fila
 
+Ordem definida pelo Nathan em 13/12: Bloco 0 → item 35 → Blocos 5, 3, 4, 7 → depois 2b, 6, 8, 9 (ordem destes ainda não escolhida). Blocos 1 e 2a fora do plano.
+
 Custo: P pequeno · M médio · G grande · GG muito grande. ★ = destrava trabalho real (guarda-roupa ou cozinha).
 
-### Bloco 0 — Base técnica (novo, 13/12; vem antes por segurança da fabricação) [sugestão do Claude: confirmar com o Nathan]
+### Bloco 0 — Base técnica (novo, 13/12; vem antes por segurança da fabricação)
 - **86** Ligação como coisa própria: tabela de junções por par de funções (quem passa por cima de quem, junção, ferragem, posições, furo de face e de topo) no lugar do contato geométrico. Absorve o antigo **32** (ligação editável e meia-esquadria 45°) e o achado **85l** (parafusos com a entrada coberta por outra peça: base × divisória sob o rodapé, travessas de fixação vizinhas, tampo passante × beiral, lateral × sarrafo no gabinete). Resolve também os parafusos que entram por divisórias sem furo (aba Furos: 88 furos × 220 parafusos no móvel padrão). G
 - **87** Furo de topo: pré-furo na peça que recebe o parafuso, cavilha ou minifix, com Ø, profundidade e distância da borda da ficha do fabricante. Depende da peça de teste da loja. M
 - **88** Face visível: cada face marcada como aparente, parede, outro módulo ou interna; a junção segue a face (sem cabeça de parafuso em face aparente). Absorve o **39** (tapa-furo na compra). M
@@ -25,29 +27,17 @@ Custo: P pequeno · M médio · G grande · GG muito grande. ★ = destrava trab
 - **90** Caminho da carga: no móvel suspenso, conferir também os parafusos da travessa de fixação nas laterais (hoje fora da conta do item 82); flecha de prateleira e de tampo pelo vão e pela carga; outras paredes (bloco furado, concreto, drywall); peso da pedra no gabinete do formulário. M–G
 - **92** (resto) Conferências que faltam: peça encostada sem ligação; recorte da divisória interna também no 3D. M
 
-### Bloco 1 — Guarda-roupa
-- **30** ★ Corrediça oculta e gaveta metálica tipo Tandembox. M
-- **25** ★ Recobrimento total, parcial ou embutido, com dobradiça reta, curva ou supercurva e o calço certo (inclui porta embutida, que ficou do item 80). M–G
-- **14** ★ Modelos prontos e "salvar o meu como modelo". M
-- Aceite: um guarda-roupa real saindo completo.
+### Item 35 — passa na frente (Nathan, 13/12)
+- **35** ★ Acabamentos reais com textura e preço (começou com Guararapes Cipres; faltam Duratex, Berneck, Arauco, preço e fita que combina). M–G
 
-### Bloco 2a — Cozinha: dentro e em volta do módulo
-- **7** Interruptor e registro nos pontos. P
-- **17** Medida mínima e máxima por módulo. P
-- **16** Copiar, espelhar e girar 90°. P–M
-- **9** Rodapé corrido, rodateto, lateral de acabamento e tamponamento automáticos. M
-- **10** ★ Bancada: recorte de cuba e cooktop, rodabanca, cascata. M
-- **8** ★ Vão de eletro de piso (geladeira, fogão, lava-louças). M
-- **21** ★ Eletro embutido (forno, micro-ondas, cooktop, coifa). M
-- **15** Canto em L com dobradiça 165°, torre de canto 45°. M–G
-
-### Bloco 2b — Cozinha: forma do ambiente
-- **3** ★ Portas e janelas na parede · **4** ★ pilar, viga e cano. M + M
-- **5** Medição real (3 alturas, prumo, esquadro) · **6** planta de fundo em escala. M + M
-- **1c-ii** Caixa solta ou afastada · **1c-iii** giro livre (detalhe em `peca-caixa-livre.md`). G + G
-- **1** ★ Formato em U e ângulo real · **2** ★ ilha e península. GG
-- **11** Vários ambientes no projeto. G
-- Aceite (**1d**): a cozinha do Nathan saindo completa.
+### Bloco 5 — Documentos
+- **48** ★ Carimbo com logo, empresa e cidade (faltam os dados). P
+- **47** ★ Folha A4 para peças pequenas. P–M
+- **50** Prancha por módulo com tabela de peças. M
+- **45** DXF por peça. M
+- **52** STEP (caixas retas). M
+- **49** ★ Planta e elevações cotadas para o cliente. G
+- **53** Cotas e notas manuais no desenho. G
 
 ### Bloco 3 — Frentes e acessórios
 - **26** Painel fixo e frente falsa (o fecho toque já existe). P–M
@@ -63,24 +53,7 @@ Custo: P pequeno · M médio · G grande · GG muito grande. ★ = destrava trab
 - **37** Material por grupo (portas, gavetas, prateleiras, tamponamentos; caixa já existe). P–M
 - **36** Fita por lado (espessura, altura, PVC/ABS, desconto configurável). M
 - **34** Tampo engrossado e peça dupla. M
-- **35** ★ Acabamentos reais com textura e preço (começou com Guararapes Cipres; faltam Duratex, Berneck, Arauco, preço e fita que combina). M–G
 - **33** Fórmulas e parâmetros próprios, mostrando de onde vem cada valor. G
-
-### Bloco 5 — Documentos
-- **48** ★ Carimbo com logo, empresa e cidade (faltam os dados). P
-- **47** ★ Folha A4 para peças pequenas. P–M
-- **50** Prancha por módulo com tabela de peças. M
-- **45** DXF por peça. M
-- **52** STEP (caixas retas). M
-- **49** ★ Planta e elevações cotadas para o cliente. G
-- **53** Cotas e notas manuais no desenho. G
-
-### Bloco 6 — Obra e montagem
-- **65** Pedido de peça de reposição. P
-- **64** Volumes de transporte do ambiente. M
-- **63** Acompanhar peça por peça; checklist de carregamento. M
-- **12** Levantamento completo da obra. G
-- **51** Manual de montagem completo (começou no 84: falta ferragem por passo e um desenho por passo). GG
 
 ### Bloco 7 — Comercial
 - **57** Descontos e comissão · **61** pedido de compra por fornecedor. P + P–M
@@ -89,6 +62,21 @@ Custo: P pequeno · M médio · G grande · GG muito grande. ★ = destrava trab
 - **54** Clientes e situação do projeto. M
 - **55** Contrato com garantia. M
 - **60** Página do cliente · **62** robô de briefing. G + G
+
+### Bloco 2b — Cozinha: forma do ambiente
+- **3** ★ Portas e janelas na parede · **4** ★ pilar, viga e cano. M + M
+- **5** Medição real (3 alturas, prumo, esquadro) · **6** planta de fundo em escala. M + M
+- **1c-ii** Caixa solta ou afastada · **1c-iii** giro livre (detalhe em `peca-caixa-livre.md`). G + G
+- **1** ★ Formato em U e ângulo real · **2** ★ ilha e península. GG
+- **11** Vários ambientes no projeto. G
+- Aceite (**1d**): a cozinha do Nathan saindo completa.
+
+### Bloco 6 — Obra e montagem
+- **65** Pedido de peça de reposição. P
+- **64** Volumes de transporte do ambiente. M
+- **63** Acompanhar peça por peça; checklist de carregamento. M
+- **12** Levantamento completo da obra. G
+- **51** Manual de montagem completo (começou no 84: falta ferragem por passo e um desenho por passo). GG
 
 ### Bloco 8 — Loja (depois das respostas das lojas)
 - **46** Etiqueta editável · **44** CorteCloud com recortes. M + M
@@ -104,8 +92,26 @@ Custo: P pequeno · M médio · G grande · GG muito grande. ★ = destrava trab
 - **22** Cama com gaveteiro. G
 - **18** Módulo chanfrado, curvo ou inclinado. GG
 
+## Fora do plano (Nathan, 13/12: "ignore B1 e B2a")
+Guardados para não perder; só voltam à fila se o Nathan pedir.
+
+### Ex-Bloco 1 — Guarda-roupa
+- **30** ★ Corrediça oculta e gaveta metálica tipo Tandembox. M
+- **25** ★ Recobrimento total, parcial ou embutido, com dobradiça reta, curva ou supercurva e o calço certo (inclui porta embutida, que ficou do item 80). M–G
+- **14** ★ Modelos prontos e "salvar o meu como modelo". M
+- Aceite: um guarda-roupa real saindo completo.
+
+### Ex-Bloco 2a — Cozinha: dentro e em volta do módulo
+- **7** Interruptor e registro nos pontos. P
+- **17** Medida mínima e máxima por módulo. P
+- **16** Copiar, espelhar e girar 90°. P–M
+- **9** Rodapé corrido, rodateto, lateral de acabamento e tamponamento automáticos. M
+- **10** ★ Bancada: recorte de cuba e cooktop, rodabanca, cascata. M
+- **8** ★ Vão de eletro de piso (geladeira, fogão, lava-louças). M
+- **21** ★ Eletro embutido (forno, micro-ondas, cooktop, coifa). M
+- **15** Canto em L com dobradiça 165°, torre de canto 45°. M–G
+
 ## Decisões que esperam o Nathan
-- Bloco 0 antes do Bloco 1? (sugestão do Claude, 13/12)
 - Cor das sombras (13/12: "em vez do branco como luz, usar a cor de fundo mais clara"): o Claude mostrou 4 tons da luz do relevo e o Nathan disse que não era isso. Perguntar de novo, com exemplo grande, antes de mexer.
 - Mesa suspensa: carga de uso 7 kg (3 buchas) ou 30 kg (6 buchas).
 - Ângulo da mão-francesa: 50° medido da horizontal [Suposição]; confirmar.
