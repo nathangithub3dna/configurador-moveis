@@ -21,6 +21,12 @@
 - **Antes de mexer em peças, ligações, furação ou ferragens: ler `docs/conhecimento-tecnico.md` (seção 1) e seguir as regras dele** — uma coisa, uma regra; invariantes; `npm run testar -- furacao` e `node ferramentas/auditoria-fixacoes.js`; face visível antes da ferragem; número sem fonte vira [Suposição] no dados/*.json.
 - Toda peça nova precisa ter uma função na tabela `PAPEIS` (fonte/js/regras.js); orientação no Inventor vem de `ORIENTACAO` por função. O teste falha com "SEM FUNÇÃO" se faltar.
 
+## Regras do Nathan que não podem voltar atrás (cada uma travada por teste)
+- Parede do móvel SUSPENSO: nunca menos de 5 parafusos, em qualquer caminho (calculado, manual, com erro, formulário). Móvel no chão fica como era. Teste `fixacao` e `furacao`.
+- 2 fileiras de parafusos na parede: as duas com o mesmo número; padrão 6 = 4 nas pontas a 40 mm da borda + 2 no meio; travessa na altura toda. Teste `fixacao` (duasMin, duasFuros).
+- Antes de dizer "pronto" num pedido sobre um móvel do Nathan: abrir o projeto real dele (pedir para salvar no Drive ou mandar o .json) e conferir o que ELE vai ver, não só o caso de teste. Se a mudança depende de ele escolher algo na tela, dizer isso antes, não depois.
+- Regra nova ou mudada por ele: procurar TODOS os lugares que decidem a mesma coisa (grep) antes de mexer, e travar com teste. Decisão antiga que contrarie a regra dele cai (ex.: 85c, "sem furo quando a conta não fecha").
+
 ## Estrutura atual (Fase 0)
 
 - Fonte em fonte/, telas em fonte/telas, núcleo com registro em fonte/js/nucleo, adaptadores dos formulários em fonte/js/formularios. Não existe mais geradores.js.
