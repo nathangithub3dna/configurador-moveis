@@ -125,3 +125,40 @@ body{padding-left:calc(var(--trilho) + 28px)}
   .lado-puxar [data-texto="resumo"]{font-size:12px;color:var(--muted)}
   .lado-puxar.com-erro [data-texto="resumo"]{color:var(--danger);font-weight:700}
 }
+
+/* ---------- celular, etapa Montar — revisão de 13/12 (pedido do Nathan: tela cheia, botões revisados,
+   "separe o que é clicável do que não é", "não consigo selecionar todas as opções da barra de ferramentas") ----------
+   Regra visual única: o que se toca tem relevo (sombra para fora) e ícone; o que só informa é texto chapado, sem fundo
+   nem sombra. O topo fica com duas linhas baixas para sobrar tela para o móvel. */
+@media (max-width:900px){
+  body[data-etapa="montar"] .topo{padding:6px 10px 8px}
+  body[data-etapa="montar"] .topo-linha{grid-template-columns:auto minmax(0,1fr) auto;gap:4px 8px}
+  body[data-etapa="montar"] #nomeProjeto{grid-column:1 / 3;height:40px;font-size:18px}
+  body[data-etapa="montar"] .topo .acoes{grid-column:3}
+  body[data-etapa="montar"] .topo .acoes .btn,body[data-etapa="montar"] .topo .acoes summary.btn,body[data-etapa="montar"] #btnDriveSalvar,
+  body[data-etapa="montar"] #menuArquivo>summary,body[data-etapa="montar"] #menuExportar>summary{width:40px;height:40px}
+  /* tipo do móvel: botão quadrado (ícone + seta); a lista abre do próprio select */
+  body[data-etapa="montar"] .tipo-caixa{grid-column:1;grid-row:2;width:44px;height:32px;padding:0 0 0 8px;overflow:hidden;border-radius:10px}
+  body[data-etapa="montar"] .tipo-caixa #tipoMovel.sel-tipo{width:100%;color:transparent;padding:0}
+  body[data-etapa="montar"] .tipo-caixa #tipoMovel.sel-tipo option{color:var(--fg)}
+  body[data-etapa="montar"] .topo-estado{grid-column:2 / -1;grid-row:2;gap:2px 10px;align-items:center}
+  /* informação: chapada */
+  body[data-etapa="montar"] .topo-estado .status,body[data-etapa="montar"] .estado-nuvem,body[data-etapa="montar"] .sit-rotulo{
+    box-shadow:none;background:transparent;padding:0;border-radius:0;font-size:12px;font-weight:700}
+  body[data-etapa="montar"] .topo-estado .btn.nao-salvo{padding:4px 10px;box-shadow:var(--sombra-fora-p);font-size:12px}
+  /* Esquema | 3D: um controle segmentado (fundo afundado, a escolhida em relevo) */
+  body[data-etapa="montar"] .troca-vista{gap:0;padding:3px;border-radius:12px;background:var(--surface);box-shadow:var(--sombra-dentro)}
+  body[data-etapa="montar"] .troca-vista .btn{min-height:32px;padding:0 14px;font-size:13px;box-shadow:none;background:transparent;border-radius:9px}
+  body[data-etapa="montar"] .troca-vista .btn[aria-pressed="true"]{background:var(--surface);color:var(--accent);box-shadow:var(--sombra-fora-p)}
+  /* trilho de ferramentas: botões menores que cabem todos entre o topo e a barra "Editar o móvel"; se a tela for baixa, rola */
+  body[data-etapa="montar"] .trilho3d{top:calc(var(--topo-h,110px) + 52px);bottom:calc(var(--etapas-h,72px) + 76px);gap:6px;
+    overflow-y:auto;overscroll-behavior:contain;padding:2px 4px 6px 2px;scrollbar-width:none}
+  body[data-etapa="montar"] .trilho3d::-webkit-scrollbar{display:none}
+  body[data-etapa="montar"] .trilho3d button{width:58px;min-height:52px;flex:none;font-size:10.5px;gap:2px;transition:transform .12s ease,box-shadow .12s ease}
+  body[data-etapa="montar"] .trilho3d svg{width:20px;height:20px}
+  body[data-etapa="montar"] .trilho3d button:active{transform:scale(.94)}
+  body[data-etapa="montar"] .troca-vista{top:calc(var(--topo-h,110px) + 8px)}
+  body[data-etapa="montar"] .cubo{top:calc(var(--topo-h,110px) + 8px)}
+}
+/* nuvem: no celular só o ícone (verde = salvo, vermelho = problema); o texto inteiro fica no title */
+@media (max-width:900px){ body[data-etapa="montar"] .estado-nuvem{flex:none;width:18px;min-width:18px;overflow:hidden} }
