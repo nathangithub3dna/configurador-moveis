@@ -144,8 +144,8 @@ Guardados para não perder; só voltam à fila se o Nathan pedir.
 ## Feito (desde a aprovação do plano)
 | Item | O quê | Quando |
 |---|---|---|
+| 116 | Abertura: se um endereço do 3D não responde em 4 s, o programa tenta o próximo sem esperar para sempre (Opera do Nathan travou no jsdelivr) | 14/12 ✅ v104 (6848614) |
 | 115 | 2 fileiras sempre com o mesmo número de parafusos (o mínimo 5 virava 3 em cima + 2 embaixo; agora 6 = 4 nas pontas + 2 no meio) | 14/12 |
-| 116 | Abertura: se um endereço do 3D não responde em 4 s, o programa tenta o próximo sem esperar para sempre (Opera do Nathan travou no jsdelivr) | 14/12 ✅ v104 |
 | 114 | Móvel suspenso nunca abaixo de 5 parafusos na parede em NENHUM caminho: sem "Uso do móvel" (erro + 5), modo manual sem número (5), conta que não fecha (erro + todos os que cabem, bucha mais forte; antes, item 85c, ficava sem furo), gabinete suspenso do formulário (3 → 5). 2 fileiras levam a travessa para a altura toda sozinhas (antes, numa travessa de 80, as duas fileiras caíam na mesma linha) | 14/12 |
 | 113 | Conferência mostra o texto de cada erro e aviso embaixo do item (antes só "1 erro(s)") | 14/12 |
 | 112 | Fixação na parede por móvel (Construção): "Fileiras de parafusos" 1 ou 2 (2 = pontas a 40 mm da ponta e da borda, meio no meio; `margemFileiras` em dados/fixacao-parede.json) e "Travessa de fixação" 80 mm ou altura toda por dentro (base ao topo). Mesa do Nathan: sem cálculo, 6 parafusos, 2 fileiras, travessa inteira (134 mm). Pela conta com 100 kg e sem a mão-francesa (item 90) seriam 18 | 14/12 |
