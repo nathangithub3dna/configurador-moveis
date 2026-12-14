@@ -162,3 +162,12 @@ body{padding-left:calc(var(--trilho) + 28px)}
 }
 /* nuvem: no celular só o ícone (verde = salvo, vermelho = problema); o texto inteiro fica no title */
 @media (max-width:900px){ body[data-etapa="montar"] .estado-nuvem{flex:none;width:18px;min-width:18px;overflow:hidden} }
+/* tela cheia (botão no trilho): só o móvel e as ferramentas */
+@media (max-width:900px){
+  body.foco[data-etapa="montar"] header.topo,body.foco[data-etapa="montar"] #etapas,body.foco[data-etapa="montar"] .lado{display:none}
+  body.foco[data-etapa="montar"]{--topo-h:0px;--etapas-h:0px}
+  body.foco[data-etapa="montar"] .trilho3d{top:calc(env(safe-area-inset-top,0px) + 56px);bottom:calc(env(safe-area-inset-bottom,0px) + 12px)}
+  body.foco[data-etapa="montar"] .troca-vista,body.foco[data-etapa="montar"] .cubo{top:calc(env(safe-area-inset-top,0px) + 8px)}
+  body.foco[data-etapa="montar"] .faixa3d:not([hidden]),body.foco[data-etapa="montar"] .leg-fix{bottom:calc(env(safe-area-inset-bottom,0px) + 12px)}
+  body.foco #bTelaCheia{color:var(--accent);box-shadow:var(--sombra-dentro)}
+}

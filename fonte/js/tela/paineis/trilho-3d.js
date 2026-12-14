@@ -13,4 +13,18 @@
   $('trilho3d').addEventListener('click', e => { const b = e.target.closest('[data-faixa-abre]'); if (!b) return; aberta = aberta === b.dataset.faixaAbre ? '' : b.dataset.faixaAbre; mostrarFaixa(); });
   $('faixa3dFechar').addEventListener('click', () => { aberta = ''; mostrarFaixa(); });
   mostrarFaixa();
+  // TELA CHEIA (13/12, pedido do Nathan): some o topo, as etapas e a barra "Editar o móvel"; fica só o móvel e as ferramentas.
+  // Também pede tela cheia ao navegador; dentro do Claude o navegador pode recusar, e o modo continua valendo dentro da página.
+  const bCheia = $('bTelaCheia');
+  function telaCheia(liga) {
+    document.body.classList.toggle('foco', liga);
+    bCheia.setAttribute('aria-pressed', String(liga));
+    bCheia.querySelector('[data-texto="telaCheia"]').textContent = liga ? 'Sair' : 'Tela cheia';
+    try {
+      if (liga && !document.fullscreenElement) document.documentElement.requestFullscreen?.()?.catch(() => {});
+      if (!liga && document.fullscreenElement) document.exitFullscreen?.()?.catch(() => {});
+    } catch (e) { /* navegador sem tela cheia: o modo da página já resolve */ }
+  }
+  bCheia.addEventListener('click', () => telaCheia(!document.body.classList.contains('foco')));
+  document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && document.body.classList.contains('foco')) telaCheia(false); });
 })();

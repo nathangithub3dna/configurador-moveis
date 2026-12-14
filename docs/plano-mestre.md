@@ -136,6 +136,7 @@ Custo: P pequeno · M médio · G grande · GG muito grande. ★ = destrava trab
 ## Feito (desde a aprovação do plano)
 | Item | O quê | Quando |
 |---|---|---|
+| 108 | Botão "Tela cheia" no topo do trilho do 3D (celular): some topo, etapas e "Editar o móvel"; "Sair" volta. Pede tela cheia ao navegador quando ele deixa | 13/12 |
 | 107 | 3D mostra sempre o móvel aberto, mesmo com erro (antes ficava o último móvel sem erro: abrir a mesa sem uso mostrava o armário padrão). Exportações continuam usando o último sem erro | 13/12 |
 | 105 | Móvel suspenso: o "Uso do móvel" (mesa, armário/aéreo, nicho) decide a altura do chão E a carga na parede; sem escolha é erro (antes a carga caía em armário sem avisar e a mesa ficava no chão). Aéreo 2,10 m e nicho 1,60 m de topo [Suposição]; no Ambiente a altura vem da posição na parede | 13/12 |
 | 106 | Celular, Montar: topo em 2 linhas baixas; situação numa linha ("não fabricar" junto); informação chapada × botão em relevo; tipo do móvel em botão quadrado; Esquema/3D segmentado; trilho do 3D com botões menores que cabem todos acima da barra (e rola se a tela for baixa). Teste: todo botão do trilho recebe o toque | 13/12 |
