@@ -22,6 +22,7 @@ Custo: P pequeno · M médio · G grande · GG muito grande. ★ = destrava trab
 ### Bloco 0 — Base técnica (novo, 13/12; vem antes por segurança da fabricação)
 - **87** Furo de topo: pré-furo na peça que recebe o parafuso, cavilha ou minifix, com Ø, profundidade e distância da borda da ficha do fabricante. Depende da peça de teste da loja. M
 - **88** Face visível: cada face marcada como aparente, parede, outro módulo ou interna; a junção segue a face (sem cabeça de parafuso em face aparente). Absorve o **39** (tapa-furo na compra). M
+  - Decisões do Nathan (14/12): o programa marca as faces sozinho (frente, tampo de cima e lateral sem nada ao lado = aparente; encostada na parede ou em outro módulo = interna) e ele corrige por peça no Ajuste. Cabeça de parafuso em face aparente: escolha por móvel em Construção — ferragem escondida (cavilha + cola ou minifix por dentro; padrão) ou tapa-furo na cor (vai para a compra).
 - **89** Junção padrão: decidir com a loja entre parafuso 4 × 50 no topo do MDF (hoje), confirmat ou minifix + cavilha. Absorve a parte de junção do **31**. P–M
 - **90** Caminho da carga: no móvel suspenso, conferir também os parafusos da travessa de fixação nas laterais (hoje fora da conta do item 82); flecha de prateleira e de tampo pelo vão e pela carga; outras paredes (bloco furado, concreto, drywall); peso da pedra no gabinete do formulário. M–G
 - **92** (resto) Conferências que faltam: peça encostada sem ligação; recorte da divisória interna também no 3D. M
