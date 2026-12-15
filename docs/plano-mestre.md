@@ -25,9 +25,9 @@ Custo: P pequeno · M médio · G grande · GG muito grande. ★ = destrava trab
   - Decisões do Nathan (14–15/12, depois do desenho comparando as quatro):
     - Faces: o programa marca sozinho (frente, tampo de cima e lateral sem nada ao lado = aparente; lateral encostada na parede ou em outro módulo = interna; no Móvel livre sem ambiente ele marca o lado que encosta) e ele corrige por peça no Ajuste.
     - Face de BAIXO do móvel suspenso: decisão dele por móvel (o programa não decide pela altura).
-    - Cabeça de parafuso em face aparente: escolha por móvel em Construção entre 4 opções — parafuso (como hoje) / tapa-furo na cor (vai para a compra) / minifix + cavilha (tambor por dentro, desmonta) / cavilha + cola (não desmonta).
+    - Cabeça de parafuso em face aparente: escolha por móvel em Construção entre 5 opções — parafuso (como hoje) / parafuso escareado rente + tapa-furo adesivo na cor / rebaixo Ø10–12 + tampão de encaixe na cor (segura um pouco menos [Provável]) / minifix + cavilha (tambor por dentro, desmonta) / cavilha + cola (não desmonta). Tapa-furo e tampão vão para a compra.
     - Projeto já salvo não muda sozinho: continua com parafuso até ele escolher outra opção.
-    - Em aberto: qual das 4 é o padrão do móvel NOVO.
+    - Móvel NOVO nasce com parafuso escareado + tapa-furo adesivo (Nathan, 15/12).
     - Levantamento na mesa dele (salva em 14/12 12h17): 12 cabeças no tampo de cima, 10 nas laterais, 6 na face de baixo; armário padrão: 30 nas laterais.
 - **89** Junção padrão: decidir com a loja entre parafuso 4 × 50 no topo do MDF (hoje), confirmat ou minifix + cavilha. Absorve a parte de junção do **31**. P–M
 - **90** Caminho da carga: no móvel suspenso, conferir também os parafusos da travessa de fixação nas laterais (hoje fora da conta do item 82); flecha de prateleira e de tampo pelo vão e pela carga; outras paredes (bloco furado, concreto, drywall); peso da pedra no gabinete do formulário. M–G
