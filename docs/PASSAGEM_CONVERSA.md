@@ -1,63 +1,41 @@
-# Passagem — Configurador de Móveis — 14/12/2026 18:05
+# Passagem — Configurador de Móveis — 15/12/2026
 
 ## Onde paramos
-Link do Claude na **versão 103** (artifact 1797281727-a48e, último commit 57d5dc4). Todos os testes iguais à referência. Esta conversa fez os itens 109, 86, 110–115 e reordenou a fila. O Nathan ficou de confirmar que a mesa suspensa mostra os 6 parafusos atrás (2 fileiras).
+Link do Claude na **versão 104** (artifact 1797288866-aeb7, commit do código 6848614). Todos os testes iguais à referência. O item 88 (face visível) está todo decidido pelo Nathan, mas **nenhum código dele foi escrito**.
 
 ## Próximo passo
-1. Perguntar ao Nathan (múltipla escolha) qual é a próxima alteração. Pela fila dele: Bloco 0 → **87** (furo de topo e furo das cavilhas; a loja NÃO fura, então a furação é manual na oficina e não depende mais da peça de teste) ou **88** (face visível: sem cabeça de parafuso em face aparente, ex.: enchimento frontal). Depois 89, 90 (mão-francesa na conta da parede), 92 (resto), item 35, Blocos 5, 3, 4, 7.
-2. Se o Nathan disser que a mesa não mostra 6 parafusos: pedir que salve no Drive (botão Salvar) e conferir o arquivo DELE antes de mexer (regra no CLAUDE.md).
+1. Implementar o item 88 seguindo as decisões gravadas em `docs/plano-mestre.md`, Bloco 0, item 88. Antes de começar: ler `docs/conhecimento-tecnico.md` (seções 1 e 2.4), `dados/juncoes.json` e `fonte/js/nucleo/ferragens/fixacoes.js`, onde a ferragem de cada ligação é escolhida. Conferir na mesa real do Nathan (Drive, "mesa-suspensa-passante — 2026-12-14 12h17.json").
+2. Preços de tapa-furo adesivo, tampão de encaixe e minifix não estão na biblioteca: perguntar ao Nathan ou marcar [Suposição].
 
 ## Feito nesta conversa
-- 109 (v97): itens do orçamento GMAD 728892 na biblioteca com preço e fonte — corrediça TT H35 Light (padrão; escolha por móvel em Construção › Corrediça das gavetas; trilho 35 mm), Perfil G GMAD Light PGM002 (opção 6; DMA virou 7), MDF branco comum 18 e Cipres 18. Preço da biblioteca vale quando nada foi digitado (aparece apagado no campo) — pedido do Nathan.
-- Fila reordenada pelo Nathan: Bloco 0 → item 35 → Blocos 5, 3, 4, 7 → 2b, 6, 8, 9; Blocos 1 (guarda-roupa) e 2a (cozinha por dentro) fora do plano.
-- 86 (v98): tabela de junções `dados/juncoes.json` (regras por função e contato + ordem de montagem); entrada tapada por peça montada antes anda pela linha ou vira cavilha 8 × 30 [Suposição]; fundo da gaveta 3,5 × 25 a cada 150 [Suposição]; furo de montagem em toda peça atravessada (folha ↔ 3D por `pontoNaFolha`/`pontoDaFolha`).
-- 110 (v99): frente da gaveta com 4,0 × 30 + cola e colunas a cada 250 mm — Nathan achou 4 parafusos pouco.
-- 111 (v100): mínimo de 5 parafusos na parede só no móvel SUSPENSO — Nathan corrigiu ("estamos colocando a mais por ser suspenso").
-- 112/113 (v101): opções "Fileiras de parafusos" (1/2) e "Travessa de fixação" (80 mm / altura toda); Conferência mostra o texto de cada erro e aviso.
-- 114 (v102): nenhum caminho fica abaixo de 5 no suspenso (sem uso, manual sem número, conta que não fecha, gabinete do formulário 3 → 5); 2 fileiras já levam a travessa à altura toda.
-- 115 (v103): 2 fileiras sempre com o mesmo número (5 virava 3 + 2; agora 6 = 4 nas pontas a 40 mm + 2 no meio).
-- CLAUDE.md: seção "Regras do Nathan que não podem voltar atrás", travadas por teste, e obrigação de conferir o projeto real dele antes de dizer "pronto".
+- Conferida a mesa do Nathan (arquivo do Drive salvo em 14/12 às 12h17) na v103: 6 parafusos na parede, em 2 fileiras (40/582/1124 × 40/94), travessa de 134 mm na altura toda, sem erros. A confirmação que estava pendente ficou resolvida.
+- 116 (v104): o Opera do Nathan não abriu o programa, porque o jsdelivr não respondeu e o programa esperava esse endereço para sempre. Agora cada endereço do 3D tem 4 s; depois disso o próximo começa também, e vale o primeiro que chegar (`ferramentas/three-embutido.js`). Teste feito na nuvem com o jsdelivr mudo: abriu em 4,7 s. O `ferramentas/conferir-pagina.js` aceita o formato novo.
+- Enviado o `configurador-offline.html` (v103) ao Nathan para abrir sem internet.
+- Item 88: levantamento de onde cai cabeça de parafuso em face de fora. Mesa: 12 no tampo de cima, 10 nas laterais, 6 na face de baixo. Armário padrão: 30 nas laterais. Também foi feito um desenho em corte comparando parafuso, tapa-furo, minifix + cavilha e cavilha + cola.
 
-## Decisões tomadas
-- Itens GMAD como opção e padrão, com preço gravado no programa (Nathan).
-- B1 e B2a fora do plano; item 35 logo depois do Bloco 0 (Nathan).
-- Mínimo de 5 parafusos na parede só no móvel suspenso (Nathan). 6 parafusos em 2 fileiras, travessa altura toda, só na mesa (Nathan); as opções valem para qualquer móvel em que forem escolhidas.
-- A loja não fura: furação manual na oficina (Nathan) — marcar "A loja só corta" na Conferência.
-- Conferência mostra todos os erros por extenso (Nathan).
-- Seguir o 86 na mesma conversa em vez de abrir outra (Nathan).
+## Decisões tomadas (todas do Nathan)
+- Faces: o programa marca sozinho. Frente, tampo de cima e lateral sem nada ao lado = aparente; lateral encostada na parede ou em outro módulo = interna. No Móvel livre sem ambiente, ele marca o lado que encosta. Ele corrige por peça no Ajuste.
+- Face de baixo do móvel suspenso: decisão dele por móvel. O programa não decide pela altura.
+- 5 opções por móvel em Construção para cabeça em face aparente: parafuso (como hoje), escareado rente + tapa-furo adesivo, rebaixo Ø10–12 + tampão de encaixe, minifix + cavilha, cavilha + cola. Tapa-furo e tampão vão para a compra.
+- Móvel novo nasce com escareado + tapa-furo adesivo. Projeto já salvo fica com parafuso até ele escolher outra opção.
+- Fazer o 88 numa conversa nova.
 
 ## Tentado e descartado
-- Mínimo de 5 em TODO móvel (inclusive no chão) — Nathan disse que foi precipitado.
-- Corrigir os parafusos da parede um caminho por vez — deixou o número "diminuindo do nada" (sem uso, manual vazio, NÃO SEGURA, formulário). Lição gravada no CLAUDE.md: procurar todos os lugares que decidem a mesma coisa e travar com teste.
-- Decisão antiga 85c (sem furo quando a conta não fecha) — caiu, contrariava a regra do Nathan.
+- Sugestão do Claude "face de baixo aparente só acima de 1,20 m": o Nathan preferiu decidir ele mesmo.
 
 ## Sem testar / riscos
-- Mesa do Nathan no aparelho dele: não confirmado que mostra 6 parafusos — ele abre e olha atrás (fechar e abrir o programa para pegar a v103).
-- Com 100 kg de uso, a conta da parede não fecha (pede 18 buchas) porque a mão-francesa não entra no cálculo — item 90.
-- Cavilhas (beiral e as que substituem parafuso tapado) sem furo na folha — item 87.
-- Enchimento frontal com furo de montagem em face aparente — item 88.
-- Formulário do Armário sem furação nenhuma (140 parafusos sem furo).
-- [Suposição]: folga/encaixe GMAD, cavilha no lugar do parafuso, 3,5 × 25 no fundo da gaveta, 54 mm entre fileiras de bucha, travessa de 464 mm só comporta 4 buchas (aviso).
+- v104 no Opera do Nathan: não confirmado que abre. Ele fecha e abre o programa; se aparecer o diagnóstico, manda o texto.
+- O svg2pdf (folhas A3) e o JSZip (pacote .zip) vêm de fora e não têm reserva. Se falharem, o programa abre, mas esses dois botões ficam desligados.
+- [Provável] O rebaixo com tampão deixa o parafuso segurar um pouco menos no MDF de 18.
+- Os riscos da passagem anterior continuam: item 90 (mão-francesa fora da conta), 87 (cavilhas sem furo), formulário do Armário sem furação.
 
 ## Pendências
-- Confirmação do Nathan sobre a mesa (6 parafusos).
-- Bloco 0: 87, 88, 89, 90, 92 (resto).
-- Decisões antigas abertas: cor das sombras; ângulo da mão-francesa; carga da mesa.
-- Corte da GMAD (R$ 10 por peça) fora do programa: o Nathan põe no orçamento.
+- Item 88 inteiro (código, tela, compras, folha, 3D, testes).
+- Depois do 88: 87, 89, 90 (mão-francesa na conta da parede), 92 (resto), item 35, Blocos 5, 3, 4, 7.
+- Decisões antigas abertas: cor das sombras, ângulo da mão-francesa, carga da mesa.
 
 ## Arquivos tocados
-- `dados/biblioteca.json`, `dados/puxadores.json`, `dados/regras.json` — itens GMAD, preço, corrediça padrão.
-- `dados/juncoes.json` (novo) — tabela de junções e ordem de montagem.
-- `dados/fixacao-parede.json` — `minimoParafusos`, `margemFileiras`.
-- `fonte/js/regras.js` — `precoPadrao`, corrediça (`corredicaDe`…), `JUNCOES`, `pontoNaFolha`/`pontoDaFolha`.
-- `fonte/js/nucleo/ferragens/fixacoes.js` — lê a tabela; entrada tapada.
-- `fonte/js/nucleo/ferragens/furacao-laterais.js`, `conferencia-furos.js` — furo em toda peça atravessada.
-- `fonte/js/nucleo/ferragens/fixacao-parede.js` — `distribuirParafusosParede` (mínimo, fileiras), todos os caminhos.
-- `fonte/js/nucleo/complementos.js` — travessa na altura toda.
-- `fonte/js/nucleo/frentes/gaveta.js`, `conteudos/gavetas-internas.js` — trilho da corrediça escolhida.
-- `fonte/js/formularios/*` — corrediça padrão, compras pela contagem.
-- `fonte/js/saidas.js`, `tela/paineis/listas.js` — preço padrão.
-- `fonte/js/revisao.js`, `tela/paineis/revisao.js`, `estilos/editor.css` — erros por extenso.
-- `fonte/telas/editor.html`, `tela/paineis/modulo.js` — campos corrediça, fileiras, travessa.
-- `ferramentas/auditoria-fixacoes.js`; testes `conferencias`, `ambiente`, `editor`, `nucleo`, `fixacao`, `furacao`.
-- `CLAUDE.md`, `docs/plano-mestre.md`, `docs/plano-execucao.md`, `docs/conhecimento-tecnico.md`, esta passagem, `docs/HISTORICO.md`.
+- `ferramentas/three-embutido.js` — limite de espera de 4 s por endereço do 3D.
+- `ferramentas/conferir-pagina.js` — reconhece o carregamento novo.
+- `docs/plano-mestre.md` — item 116 feito; decisões do 88; próximo número livre 117.
+- `docs/PASSAGEM_CONVERSA.md` (esta), `docs/HISTORICO.md` (passagem anterior no topo).
