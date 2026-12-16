@@ -37,10 +37,16 @@ function pedidoCorteCloud(pecas, codigos, rotulo = '') {
     const furos = d.furos || [];
     const verticalDrills = furos.filter(f => !String(f.face || '').startsWith('topo')).map(f => { const [x, y] = xy(f);
       return { corner:0, bolthole: !f.prof, x: arred(x), y: arred(y), depth: f.prof || e, diameter: f.d, face: f.face === 'externa' || f.face === 'inferior' ? 'e' : 'i' }; });
-    const horizontalDrills = furos.filter(f => String(f.face || '').startsWith('topo')).map(f => { const [, y] = xy(f);
+    furos.filter(f => f.cab?.tipo === 'rebaixo').forEach(f => { const [x, y] = xy(f);   // rebaixo da cabeça do parafuso (item 88)
+      verticalDrills.push({ corner:0, bolthole:false, x: arred(x), y: arred(y), depth: f.cab.prof, diameter: f.cab.d, face: furoDoOutroLado(f.cab) ? 'e' : 'i' }); });
+    // furo de borda: o formato só está conferido para as bordas esquerda/direita da peça deitada; os outros e o escareado vão avisados por escrito, não adivinhados
+    const naBorda = f => ['topo-esq', 'topo-dir'].includes(f.face) && !(f.lig && girada);
+    const semCodigo = furos.filter(f => furoDeTopo(f) && !naBorda(f)).length, escareados = furos.filter(f => f.cab?.tipo === 'escareado').length;
+    const aMao = [semCodigo && `${semCodigo} furos de borda: ver folha`, escareados && `${escareados} escareados: ver folha`];
+    const horizontalDrills = furos.filter(naBorda).map(f => { const [, y] = xy(f);
       return { corner: f.face === 'topo-dir' ? 1 : 0, direction:'XP', x:0, y: arred(y), z: arred(e / 2), depth: f.prof, diameter: f.d, face:'i' }; });
     const canal = (d.canais || [])[0];
-    parts.push({ quantity:1, c: arred(c), l: arred(l), function: pc.nomeLista || pc.nome, complement: [codigos.get(pc.id)?.codigo, rotulo].filter(Boolean).join(' · '),
+    parts.push({ quantity:1, c: arred(c), l: arred(l), function: pc.nomeLista || pc.nome, complement: [codigos.get(pc.id)?.codigo, rotulo, ...aMao].filter(Boolean).join(' · '),
       c1: fitaTexto(fl.C1), c2: fitaTexto(fl.C2), l1: fitaTexto(fl.L1), l2: fitaTexto(fl.L2),
       material: `${MATERIAIS[pc.mat]?.nome || pc.mat} ${String(e).replace('.', ',')}`,
       machining: (verticalDrills.length || horizontalDrills.length || canal) ? { x: arred(c), y: arred(l), z: e, startSide:0, verticalDrills, horizontalDrills,

@@ -6,11 +6,15 @@ function resultadoModulo(r, m) {
   r.compras.filter(l => BIBLIOTECA[l.ref]?.unid !== 'chapa').forEach(l => add(l.ref, l.qtd));
   r.pecas.filter(q => q.papel === 'prateleira').forEach(q => add(MODELOS_PRAT[q.apoio]?.suporte || 'pino-5', 4));   // suporte conforme o tipo da prateleira (item 19)
   const fx = calcularFixacoes(r.pecas), red10 = v => Math.ceil(v*1.2/10)*10;
-  ['paraf-40x50','paraf-40x30','paraf-35x14','paraf-35x25','paraf-50x60-bucha','cavilha-8x30', ...FIXACAO_PAREDE.buchas.map(b => b.ref)].forEach(t => { const n = fx.filter(f => f.tipo === t).length; add(t, t.startsWith('paraf-4') || t === 'paraf-35x14' ? red10(n) : n); });
+  ['paraf-40x50','paraf-40x30','paraf-35x14','paraf-35x25','paraf-50x60-bucha','cavilha-8x30','minifix-15', ...FIXACAO_PAREDE.buchas.map(b => b.ref)].forEach(t => { const n = fx.filter(f => f.tipo === t).length; add(t, t.startsWith('paraf-4') || t === 'paraf-35x14' ? red10(n) : n); });
   const fitaMm = r.pecas.filter(q => q.lista).reduce((s, q) => s + q.fita[0]*q.comp + q.fita[1]*q.larg, 0);
   add(c.espMDF <= 19 ? 'fita-pvc-22' : 'fita-pvc-35', Math.ceil(fitaMm*R.perdaFita/1000));
   r.ferragens = [...soma.entries()].map(([ref, qtd]) => { const b = BIBLIOTECA[ref];
     return { ref, item: b.nome + (b.marca ? ` — ${b.marca}${b.codigo ? ' ' + b.codigo : ''}` : ''), nome:b.nome, marca:b.marca, codigo:b.codigo, qtd, unid: b.metro ? 'm' : (b.unid === 'par' ? 'par' : 'un'), obs: b.metro ? 'metros, com 10% de perda' : (b.obs || ''), var:'' }; });
+  // tapa-furo e tampão (item 88): uma linha por cor, a da peça onde ele vai
+  const tampas = new Map(); fx.filter(f => f.tampa).forEach(f => { const k = f.tipo + '|' + r.pecas.find(q => q.id === f.dono).mat; tampas.set(k, (tampas.get(k) || 0) + 1); });
+  for (const [k, qtd] of tampas) { const [ref, mat] = k.split('|'), b = BIBLIOTECA[ref], cor = MATERIAIS[mat].nome, nome = `${b.nome}, cor ${cor}`;
+    r.ferragens.push({ ref, item:nome, nome, marca:b.marca, codigo:b.codigo, qtd, unid:'un', obs:b.obs, var:cor }); }
   // vidro: a linha de compra leva as medidas para a vidraçaria (ex.: "2 × 562 × 480 mm")
   const vidros = r.pecas.filter(q => q.ref === 'vidro-temperado-6' && q.lista === false), linhaVidro = r.ferragens.find(f => f.ref === 'vidro-temperado-6');
   if (linhaVidro && vidros.length) { const med = new Map(); vidros.forEach(q => { const k = `${fmt(q.comp)} × ${fmt(q.larg)}`; med.set(k, (med.get(k) || 0) + 1); });
@@ -30,8 +34,11 @@ function resultadoModulo(r, m) {
   }
   return r;
 }
+// móvel NOVO nasce com escareado + tapa-furo adesivo (Nathan, 15/12); projeto salvo não ganha a opção sozinho (parametrosAbertos, em tela/estado.js)
+const CABECA_MOVEL_NOVO = 'adesivo';
 TIPOS.modulo = {
   nomePadrao:'Móvel novo', nome:'Móvel livre (pela tela)', grupos:[], editor:'modulo',
   padrao: JSON.parse(JSON.stringify({ ...moduloDeArmario(TIPOS.armario.padrao), metodo:'padrao-nathan', metodoAjustes:{}, entrega:'desmontado' })),
   gerar: p => resultadoModulo(gerarModuloV3(p), p),
 };
+TIPOS.modulo.padrao.construcao.cabecaAparente = CABECA_MOVEL_NOVO;

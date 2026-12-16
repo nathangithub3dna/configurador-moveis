@@ -3,6 +3,7 @@
    decide a ferragem, as posições, se a peça atravessada é furada e o que fazer quando a entrada está tapada.
    Contatos: face-topo (a face de A encosta no topo de B: a ferragem atravessa A e entra em B), face-face, topo-topo.
    Cada item: { tipo, p:[x,y,z] entrada, dir:[x,y,z], comp, d, dono, atravessa?, furar?, regra }
+   Item 88 (face-visivel.js): face? (situação da face de entrada), cab? (escareado/rebaixo), tampa? (tapa-furo), furos? (das duas peças, no minifix e na cavilha).
    ===================================================================== */
 // a regra combina com a peça? (papel, cat, naoCat, id = fim do nome, juncaoLateral)
 const juncaoCombina = (filtro, pc) => !filtro || ((!filtro.papel || filtro.papel.includes(pc.papel)) && (!filtro.cat || filtro.cat.includes(pc.cat))
@@ -51,6 +52,7 @@ function calcularFixacoes(pecas) {
       // dois parafusos atravessando a mesma peça no mesmo ponto (ex.: base furada para a divisória em cima e para o rodapé embaixo)
       // se cruzariam dentro dela: o segundo anda 30 mm para dentro da sua linha (item 92)
       const ocupado = v => F.some(f => f.atravessa === A.id && Math.abs(f.p[q] - v) < 10 && Math.abs(f.p[fE] - meio) < 10);
+      const trocar = [];   // face aparente com minifix ou cavilha: a linha toda é refeita depois (item 88)
       const livre = v => !ocupado(v) && !(rg.ponto === 'entrada' && tapada(pt(xPonto, { [q]:v, [fE]:meio }), dir, A, B));
       for (const v0 of linha(ov[q][0], ov[q][1], rg.linha.margem, rg.linha.passo)) {
         let v = v0;
@@ -62,7 +64,20 @@ function calcularFixacoes(pecas) {
           if (v2 !== undefined) v = v2;
           else if (rg.seCoberta) { const s = rg.seCoberta; add(s.ref, pt(xContato - lado*15, { [q]:v, [fE]:meio }), dir, s.comp, s.d, B.id, { regra:rg.nome, noLugarDe:ref, atravessa:A.id }); continue; }
         }
-        add(ref, pt(xPonto, { [q]:v, [fE]:meio }), dir, comp, d, B.id, rg.furar ? { regra:rg.nome, atravessa:A.id, furar:true } : { regra:rg.nome });
+        const p = pt(xPonto, { [q]:v, [fE]:meio });
+        if (!rg.furar) { add(ref, p, dir, comp, d, B.id, { regra:rg.nome }); continue; }
+        // FACE VISÍVEL (item 88): parafuso que entra por face aparente segue a opção do móvel
+        const face = situacaoDaFace(A, p, dir, pecas), trat = tratamentoDaCabeca(A, face), extra = { regra:rg.nome, atravessa:A.id, furar:true, ...(face ? { face } : {}) };
+        if (trat?.troca) { trocar.push({ v, p, extra, tipo:trat.troca }); continue; }
+        if (!trat?.cab) { add(ref, p, dir, comp, d, B.id, extra); continue; }
+        const prof = fundoDaCabeca(trat.cab, A), rebaixo = trat.cab.tipo === 'rebaixo' ? prof : 0;   // no rebaixo a cabeça desce; no escareado fica rente
+        add(ref, p.map((x, i) => x + dir[i]*rebaixo), dir, comp, d, B.id, { ...extra, cab:{ tipo:trat.cab.tipo, d:trat.cab.d, prof } });
+        add(trat.tampa.ref, p, dir.map(x => -x), trat.tampa.esp, trat.tampa.d, A.id, { tampa:true, regra:rg.nome });
+      }
+      if (trocar.length) {
+        const r = juncaoEscondida(trocar[0].tipo, { A, B, dir, ax, fE, q, meio, lim:ov[q], vs:trocar.map(x => x.v), xContato, regra:rg.nome, face:'aparente' }, F, solidas);
+        F.push(...r.novas);
+        trocar.filter(x => r.semLugar.includes(x.v)).forEach(x => add(ref, x.p, dir, comp, d, B.id, { ...x.extra, semLugar:true }));
       }
     }
   }

@@ -25,6 +25,8 @@
 - Parede do móvel SUSPENSO: nunca menos de 5 parafusos, em qualquer caminho (calculado, manual, com erro, formulário). Móvel no chão fica como era. Teste `fixacao` e `furacao`.
 - 2 fileiras de parafusos na parede: as duas com o mesmo número; padrão 6 = 4 nas pontas a 40 mm da borda + 2 no meio; travessa na altura toda. Teste `fixacao` (duasMin, duasFuros).
 - Antes de dizer "pronto" num pedido sobre um móvel do Nathan: abrir o projeto real dele (pedir para salvar no Drive ou mandar o .json) e conferir o que ELE vai ver, não só o caso de teste. Se a mudança depende de ele escolher algo na tela, dizer isso antes, não depois.
+- Face visível (item 88): projeto salvo nunca muda de ferragem sozinho (sem `construcao.cabecaAparente` = parafuso); móvel novo nasce com escareado + tapa-furo adesivo; a face de BAIXO do suspenso só o Nathan decide (sem escolha: aviso + parafuso). Regra única em `nucleo/ferragens/face-visivel.js`, opções em `dados/juncoes.json`. Teste `face-visivel`.
+- Ele fura à mão, na oficina: todo furo de uma peça precisa estar escrito na folha dela (tabela que não cabe ganha folha de continuação). Teste `face-visivel`.
 - Regra nova ou mudada por ele: procurar TODOS os lugares que decidem a mesma coisa (grep) antes de mexer, e travar com teste. Decisão antiga que contrarie a regra dele cai (ex.: 85c, "sem furo quando a conta não fecha").
 
 ## Estrutura atual (Fase 0)

@@ -174,11 +174,18 @@ function construirCena(res) {
   const fixs = res.fixacoes || calcularFixacoes(res.pecas), eixoY = new THREE.Vector3(0,1,0);
   for (const f of fixs) {
     const no = nos.get(f.dono); if (!no) continue;
+    if (f.tampa) {   // tapa-furo (item 88): preso na peça, visível mesmo com "Fixações" desligado
+      const g = geometriaTampa(f), d = new THREE.Vector3(...f.dir), m = new THREE.Mesh(g, materialTampa(no.pc));
+      m.add(new THREE.LineSegments(new THREE.EdgesGeometry(g, 25), matLinha)); m.quaternion.setFromUnitVectors(eixoY, d);
+      m.position.set(...f.p).addScaledVector(d, f.comp/2).add(no.mesh.position); m.userData.fix = f; no.mover.add(m); continue;
+    }
     // fixador desenhado como a peça real: cabeça, rosca, material (tela/3d/pecas-reais.js)
     const d = new THREE.Vector3(...f.dir), g = geometriaFixador(f);
     const poe = (geo, mat) => { const m = new THREE.Mesh(geo, mat); m.quaternion.setFromUnitVectors(eixoY, d);
       m.position.set(...f.p).addScaledVector(d, f.comp/2).add(no.mesh.position); m.userData.fix = f; no.mover.add(m); fixObjs.push(m); };
     poe(g, g.userData.bucha ? MAT_FIX.nailon : materialFixador(f));
+    if (f.tambor) { const t = f.tambor, n = new THREE.Vector3(...t.n), m = new THREE.Mesh(geometriaTambor(t), MAT_FIX.zincado);
+      m.quaternion.setFromUnitVectors(eixoY, n); m.position.set(...t.p).addScaledVector(n, -t.prof/2).add(no.mesh.position); m.userData.fix = f; no.mover.add(m); fixObjs.push(m); }
     if (g.userData.bucha) poe(geometriaParafusoParede(f), MAT_FIX.zincado);   // parede: o parafuso atravessa a travessa e entra na bucha
   }
   aplicarFix();

@@ -2,7 +2,8 @@
   "_explicacao": {
     "regras": "Tabela de junções (item 86): para cada par de peças que se encostam, a primeira regra que combina decide a ferragem. O contato só acha o par; a regra vem daqui. 'contato': face-topo (a face da peça 'a' encosta no topo da peça 'b': a ferragem atravessa 'a' e entra em 'b'), face-face (duas faces) ou topo-topo. 'a'/'b': papel (função da peça), cat (categoria), id (fim do nome), juncaoLateral (peça presa por minifix/cavilha). 'ferragem': ref da biblioteca, comprimento e diâmetro; null = sem ferragem aqui (outra regra cuida). 'linha': margem até a ponta e passo máximo entre ferragens; 'grade': duas linhas (u e v) para face com face. 'ponto': 'entrada' (na face de fora da peça atravessada) ou 'contato' (cavilha: metade em cada peça). 'furar': furo passante na peça atravessada, na folha. 'seCoberta': o que fazer quando a peça que tapa a entrada já está montada — anda pela linha até achar lugar livre e, se não houver, usa esta ferragem no lugar.",
     "ordemMontagem": "Ordem em que as peças são montadas (item 86). Uma peça que tapa a entrada de um parafuso só atrapalha se for montada antes da ligação; montada depois, ela só esconde a cabeça. Mesma função: monta antes a que vem primeiro na lista de peças. Função fora da lista: conta como montada antes de tudo (o programa prefere achar problema a esconder).",
-    "cavilhaNoLugar": "[Suposição] Cavilha 8 × 30 + cola quando a entrada do parafuso fica tapada por peça já montada (ex.: duas travessas de fixação dos dois lados da mesma divisória). Confirmar com a loja (item 89); o furo de topo da cavilha é o item 87."
+    "cavilhaNoLugar": "[Suposição] Cavilha 8 × 30 + cola quando a entrada do parafuso fica tapada por peça já montada (ex.: duas travessas de fixação dos dois lados da mesma divisória). Confirmar com a loja (item 89); o furo de topo da cavilha é o item 87.",
+    "cabecaAparente": "Item 88: o que fazer com a cabeça do parafuso de montagem quando a face por onde ele entra aparece. 'cab': usinagem na face ('escareado' = cabeça rente; 'rebaixo' = cabeça no fundo, 'sobra' = chapa que fica embaixo da cabeça); 'tampa': o que cobre (ref da compra, diâmetro e espessura no 3D); 'troca': ferragem no lugar do parafuso. Fontes: tapa-furo adesivo Ø13 em cartela de 50 e tapa-furo de encaixe Ø10 em pacote de 100 (lojas, 15/12/2026). [Suposição] escareado Ø8 × 2 (cabeça do parafuso 4,0) e rebaixo de 8 mm: testar num retalho. 'folgaFuros': distância mínima entre furos vizinhos na troca [Suposição]."
   },
   "ordemMontagem": [
     "lateral",
@@ -278,5 +279,48 @@
       },
       "ponto": "contato"
     }
-  ]
+  ],
+  "cabecaAparente": {
+    "folgaFuros": 2,
+    "opcoes": {
+      "parafuso": {
+        "nome": "Parafuso à vista"
+      },
+      "adesivo": {
+        "nome": "Escareado rente + tapa-furo adesivo",
+        "cab": {
+          "tipo": "escareado",
+          "d": 8,
+          "prof": 2
+        },
+        "tampa": {
+          "ref": "tapa-furo-adesivo",
+          "d": 13,
+          "esp": 0.4
+        }
+      },
+      "tampao": {
+        "nome": "Rebaixo Ø10 + tampão de encaixe",
+        "cab": {
+          "tipo": "rebaixo",
+          "d": 10,
+          "prof": 8,
+          "sobra": 10
+        },
+        "tampa": {
+          "ref": "tapa-furo-encaixe",
+          "d": 12,
+          "esp": 1
+        }
+      },
+      "minifix": {
+        "nome": "Minifix + cavilha (desmonta)",
+        "troca": "minifix"
+      },
+      "cavilha": {
+        "nome": "Cavilha + cola (não desmonta)",
+        "troca": "cavilha"
+      }
+    }
+  }
 }

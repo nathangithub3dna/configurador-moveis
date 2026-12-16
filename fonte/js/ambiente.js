@@ -64,11 +64,31 @@ const AMB = {
   },
 };
 
+// FACES ENCOSTADAS (item 88): o que cobre cada lado do módulo k — parede do canto, outro módulo, peça livre ou a pedra do tampo.
+// Devolve, por lado, caixas nas medidas do próprio módulo: só a parte coberta deixa de ser aparente (ex.: torre ao lado do balcão).
+const ENCOSTO_TOL = 5;   // mm: até aqui conta como encostado
+function encostosDoModulo(amb, k, nParedes, livres) {
+  const mod = amb.modulos[k], { largura:W, altura:H, profundidade:P } = mod.modulo, B = mod.parede === 1, out = { esq:[], dir:[], cima:[], baixo:[] };
+  const caixa = m => AMB.noMundo(amb, m, [0, m.modulo.largura, 0, m.modulo.altura, 0, m.modulo.profundidade]);
+  const local = b => B ? [mod.x + W - b[5], mod.x + W - b[4], b[2] - mod.y, b[3] - mod.y, b[0], b[1]] : [b[0] - mod.x, b[1] - mod.x, b[2] - mod.y, b[3] - mod.y, b[4], b[5]];
+  const perto = (a, b) => Math.abs(a - b) <= ENCOSTO_TOL;
+  for (const bx of [...amb.modulos.filter((m, i) => i !== k && m.parede < nParedes).map(caixa), ...livres.filter(q => q.box && !q.giro).map(q => q.box)].map(local)) {
+    const r = { box:bx, tipo:'modulo' };
+    if (perto(bx[1], 0)) out.esq.push(r); if (perto(bx[0], W)) out.dir.push(r); if (perto(bx[3], 0)) out.baixo.push(r); if (perto(bx[2], H)) out.cima.push(r);
+  }
+  if (nParedes === 2 && perto(mod.x, 0)) out[B ? 'dir' : 'esq'].push({ box:[-1e6, 1e6, -1e6, 1e6, -1e6, 1e6], tipo:'parede' });   // canto do L
+  const inf = amb.modulos.filter(m => m.parede === mod.parede && m.linha === 'inferior');
+  if (mod.linha === 'inferior' && perto(mod.y + H, Math.max(...inf.map(m => m.y + m.modulo.altura)))) out.cima.push({ box:[0, W, H, H + amb.tampo.esp, 0, P], tipo:'coberta' });   // pedra do tampo contínuo
+  return out;
+}
+
 function gerarAmbiente(amb) {
   const E = [], A = [], pecas = [], fixacoes = [], soma = new Map();
   const paredes = amb.formato === 'L' ? amb.paredes.slice(0, 2) : amb.paredes.slice(0, 1);
+  const somar = f => { const k = f.ref + (f.var ? '|' + f.var : ''), s = soma.get(k); if (s) s.qtd += f.qtd; else soma.set(k, { ...f }); };   // var: cor do tapa-furo (item 88)
   const nomeP = i => 'parede ' + (paredes[i]?.nome || '?');
   const ext = (m) => [m.x, m.x + m.modulo.largura];
+  const lv = pecasLivres(amb, paredes);   // peças livres (livres.js): antes dos módulos, porque podem cobrir a lateral deles (item 88)
   // 1. cada módulo: avisos de parede, pontos e canto; depois gera as peças pelo núcleo
   amb.modulos.forEach((mod, k) => {
     const P = paredes[mod.parede], tag = `M${k + 1}`, rot = `${tag} (${mod.nome})`;
@@ -78,7 +98,7 @@ function gerarAmbiente(amb) {
     if (b > P.comprimento) E.push(`${rot}: passa ${fmt(b - P.comprimento)} mm do fim da ${nomeP(mod.parede)}.`);
     if (mod.y + mod.modulo.altura > P.altura) E.push(`${rot}: passa ${fmt(mod.y + mod.modulo.altura - P.altura)} mm da altura da ${nomeP(mod.parede)}.`);
     // pontos cobertos: esgoto/água/gás atrás de inferior; tomada atrás de qualquer módulo
-    const amb_ = {};
+    const amb_ = { encostos: encostosDoModulo(amb, k, paredes.length, lv.pecas) };
     for (const pt of amb.pontos.filter(p => p.parede === mod.parede && p.x > a && p.x < b && p.altura > mod.y && p.altura < mod.y + mod.modulo.altura)) {
       if (pt.tipo === 'esgoto') { amb_.esgoto = { altura: pt.altura - mod.y, recorteLarg:300, recorteProf:150 }; A.push(`${rot}: cobre o esgoto — prateleiras na faixa ganham recorte.`); }
       else A.push(`${rot}: cobre ${pt.tipo === 'tomada' ? 'uma tomada' : pt.tipo === 'gas' ? 'o ponto de gás' : 'o ponto de água'} a ${fmt(pt.altura)} mm do chão.`);
@@ -96,17 +116,17 @@ function gerarAmbiente(amb) {
       if (q.expPai) q.expPai = `${tag}-${q.expPai}`;
       pecas.push(q);
     }
-    r.ferragens.forEach(f => { const s = soma.get(f.ref); if (s) s.qtd += f.qtd; else soma.set(f.ref, { ...f }); });
+    r.ferragens.forEach(somar);
     (r.fixacoes || []).forEach(f => {
-      const p = AMB.noMundo(amb, mod, [f.p[0], f.p[0], f.p[1], f.p[1], f.p[2], f.p[2]]);
-      const dir = mod.parede === 0 ? f.dir : [f.dir[2], f.dir[1], -f.dir[0]];
-      fixacoes.push({ ...f, p:[p[0], p[2], p[4]], dir, dono:`${tag}-${f.dono}` });
+      const ponto = q => { const p = AMB.noMundo(amb, mod, [q[0], q[0], q[1], q[1], q[2], q[2]]); return [p[0], p[2], p[4]]; };
+      const sentido = v => mod.parede === 0 ? v : [v[2], v[1], -v[0]];
+      const { furos, ...fx } = f;   // os furos já estão nas folhas das peças
+      fixacoes.push({ ...fx, p:ponto(f.p), dir:sentido(f.dir), dono:`${tag}-${f.dono}`, ...(f.atravessa ? { atravessa:`${tag}-${f.atravessa}` } : {}), ...(f.tambor ? { tambor:{ ...f.tambor, p:ponto(f.tambor.p), n:sentido(f.tambor.n) } } : {}) });
     });
   });
   // 1b. peças livres (passo 1): chapas posicionadas à mão — livres.js
-  const lv = pecasLivres(amb, paredes);
   E.push(...lv.erros); A.push(...lv.avisos); pecas.push(...lv.pecas);
-  lv.ferragens.forEach(f => { const s = soma.get(f.ref); if (s) s.qtd += f.qtd; else soma.set(f.ref, { ...f }); });
+  lv.ferragens.forEach(somar);
   // peça livre (sem giro em ângulo) ocupando o mesmo lugar de uma peça de módulo
   const cruza = (a, b) => [0,1,2].every(i => Math.min(a[2*i+1], b[2*i+1]) - Math.max(a[2*i], b[2*i]) > 1);
   for (const q of lv.pecas.filter(p => !p.giro)) {

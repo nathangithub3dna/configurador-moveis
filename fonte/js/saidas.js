@@ -95,7 +95,15 @@ const TIPOS_FURO = {
   corredica:{ l:'C', nome:'Corrediça, pré-furo' },
   parede:   { l:'F', nome:'Fixação na parede, passante' },
   avulso:   { l:'A', nome:'Furo avulso (peça livre)' },
+  'minifix-pino':   { l:'N', nome:'Minifix, pino' },
+  'minifix-tambor': { l:'T', nome:'Minifix, tambor' },
+  'minifix-canal':  { l:'L', nome:'Minifix, canal na borda' },
+  cavilha:  { l:'V', nome:'Cavilha 8 × 30' },
 };
+// onde fica e o que mais leva cada furo (item 88): cabeça do parafuso (escareado ou rebaixo) e face/borda
+const NOME_FACE_FURO = { 'topo-esq':'borda esquerda', 'topo-dir':'borda direita', 'topo-sup':'borda de cima', 'topo-inf':'borda de baixo', interna:'face interna', externa:'face externa', superior:'face de cima', inferior:'face de baixo' };
+const textoCabeca = f => f.cab ? `${f.cab.tipo} Ø${fmt(f.cab.d)}${f.cab.tipo === 'rebaixo' ? ` × ${fmt(f.cab.prof)}` : ''} na ${NOME_FACE_FURO[f.cab.face]}` : '';
+const descricaoFuro = f => [TIPOS_FURO[f.tipo].nome, textoCabeca(f), f.face ? NOME_FACE_FURO[f.face] || f.face : ''].filter(Boolean).join(' · ');
 function listaDesenhos(pecas) {
   const ordem = ['caixa','enchimento','frente','gaveta','fundo','livre'];
   const mapa = new Map();
@@ -109,6 +117,12 @@ function listaDesenhos(pecas) {
     const furos = (g.pc.des.furos||[]).map(f => { cont[f.tipo] = (cont[f.tipo]||0)+1; return { ...f, rot: TIPOS_FURO[f.tipo].l + cont[f.tipo] }; });
     return { ...g, qtd:g.ids.length, titulo: g.ids.length > 1 ? (g.pc.nomeLista || g.pc.nome) : g.pc.nome, furos };
   });
+}
+// furo de borda visto de frente: retângulo do diâmetro × a profundidade, a partir da borda
+function retanguloDeTopo(f) {
+  const r = f.d / 2, [x0, x1, y0, y1] = { 'topo-esq':[f.x, f.x + f.prof, f.y - r, f.y + r], 'topo-dir':[f.x - f.prof, f.x, f.y - r, f.y + r],
+    'topo-inf':[f.x - r, f.x + r, f.y, f.y + f.prof], 'topo-sup':[f.x - r, f.x + r, f.y - f.prof, f.y] }[f.face];
+  return [[x0, y0], [x1, y0], [x1, y1], [x0, y1]];
 }
 function cmdsDesenho(d, furos, W, H, ts) {
   const c = [];
@@ -139,7 +153,9 @@ function cmdsDesenho(d, furos, W, H, ts) {
   (d.recortes||[]).forEach(r => c.push({ t:'text', p:[X(r.x+r.w/2), Y(d.h-r.h)-ts*0.6], s:`recorte ${fmt(r.w)} × ${fmt(r.h)}`, size:ts*0.8, anchor:'middle', papel:'cota' }));
   furos.forEach(f => {
     const r = Math.max(f.d/2*s, ts*0.22), cx = X(f.x), cy = Y(f.y);
-    c.push({ t:'circle', c:[cx,cy], r, papel:'furo' });
+    if (furoDeTopo(f)) c.push({ t:'poly', pts:retanguloDeTopo(f).map(([x,y]) => [X(x),Y(y)]), papel:'furo' });   // furo na borda: entra na chapa
+    else c.push({ t:'circle', c:[cx,cy], r, papel:'furo' });
+    if (f.cab) c.push({ t:'circle', c:[cx,cy], r:Math.max(f.cab.d/2*s, r*1.6), papel:'furo' });
     c.push({ t:'text', p:[cx + r + ts*0.15, cy - r*0.3 - ts*0.1], s:f.rot, size:ts*0.72, anchor:'start', papel:'furo' });
   });
   const tick = (x,y) => c.push({ t:'line', a:[x-ts*0.35,y+ts*0.35], b:[x+ts*0.35,y-ts*0.35], papel:'cota' });
@@ -175,7 +191,7 @@ function mostrarDesenhos(res) {
     const { cmds, W, H } = cmdsDesenho(d, it.furos, 560, 360, 11);
     const tab = it.furos.length ? el('div', { class:'tabela furos' }, el('table', {},
       el('thead', {}, el('tr', {}, ...['Furo','X','Y','Ø','Prof.','Tipo'].map((h,i) => el('th', { class:i>0&&i<5?'n':null, text:h })))),
-      el('tbody', {}, ...it.furos.map(f => el('tr', {}, el('td', { class:'mono', text:f.rot }), el('td', { class:'n', text:fmt(f.x) }), el('td', { class:'n', text:fmt(f.y) }), el('td', { class:'n', text:fmt(f.d) }), el('td', { class:'n', text:f.prof ? fmt(f.prof) : 'passa' }), el('td', { class:'obs', text:TIPOS_FURO[f.tipo].nome })))))) : null;
+      el('tbody', {}, ...it.furos.map(f => el('tr', {}, el('td', { class:'mono', text:f.rot }), el('td', { class:'n', text:fmt(f.x) }), el('td', { class:'n', text:fmt(f.y) }), el('td', { class:'n', text:fmt(f.d) }), el('td', { class:'n', text:f.prof ? fmt(f.prof) : 'passa' }), el('td', { class:'obs', text:descricaoFuro(f) })))))) : null;
     return el('article', { class:'des', id:'des-'+pc.id, 'data-ids':it.ids.join(' ') },
       el('h3', {}, el('span', { text:it.titulo }), el('button', { type:'button', text:'Mostrar no 3D', onclick:() => { selecionar(pc.id); $('palco').scrollIntoView({ behavior:'smooth', block:'center' }); } })),
       el('div', { class:'meta' }, 'Qtd ', el('b', { text:String(it.qtd) }), ` · ${MATERIAIS[pc.mat].nome} ${fmt(pc.esp)} mm · corte `, el('b', { text:`${fmt(pc.comp)} × ${fmt(pc.larg)}` }), ` · fita ${fitaTxt(pc.fita)} · ${d.vista}`),
@@ -272,8 +288,8 @@ function gerarPDF(op = {}) {   // op.semDesenhos: só capa (listas) e plano de c
       doc.setFont('helvetica','normal'); doc.setTextColor(30,34,38);
       it.furos.forEach(f => { [f.rot, fmt(f.x), fmt(f.y), fmt(f.d), f.prof ? fmt(f.prof) : 'passa'].forEach((v,i) => T(v, tx + [0,24,40,52,66][i], ty, { align: i ? 'right' : 'left' })); ty += 4; });
       ty += 2;
-      const tipos = [...new Set(it.furos.map(f => f.tipo))];
-      tipos.forEach(tp => { const lin = doc.splitTextToSize(pdfTxt(`${TIPOS_FURO[tp].l}: ${TIPOS_FURO[tp].nome}`), 82); T(lin, tx, ty); ty += 3.6*lin.length; });
+      const tipos = [...new Set(it.furos.map(f => `${TIPOS_FURO[f.tipo].l}: ${descricaoFuro(f)}`))];
+      tipos.forEach(tp => { const lin = doc.splitTextToSize(pdfTxt(tp), 82); T(lin, tx, ty); ty += 3.6*lin.length; });
       ty += 3;
     }
     doc.setFontSize(8.5); doc.setTextColor(90,98,104);
@@ -322,10 +338,14 @@ function gerarILogic() {
   const pecasVB = [], ocsVB = [], problemas = [], nomesUsados = new Set();
   dess.forEach((it, i) => {
     const pc = it.pc, d = pc.des, cod = String(i+1).padStart(2, '0');
-    const furos = it.furos.map(f => [f.x, f.y, f.d, f.prof].map(num).join(':')).join(';');
+    // a regra do Inventor só corta da face da vista: furo de borda, da outra face e cabeça do parafuso (item 88) vão escritos na observação
+    const naVista = f => !furoDeTopo(f) && !(furoDoOutroLado(f) && f.prof);
+    const furos = it.furos.filter(naVista).map(f => [f.x, f.y, f.d, f.prof].map(num).join(':')).join(';');
+    const aMao = new Map(); it.furos.filter(f => !naVista(f) || f.cab).forEach(f => { const k = f.cab ? textoCabeca(f) : `${descricaoFuro(f)} Ø${fmt(f.d)} × ${fmt(f.prof)}`; aMao.set(k, (aMao.get(k) || 0) + 1); });
+    const obsFuros = aMao.size ? `Furar à parte: ${[...aMao].map(([k, q]) => `${q} × ${k}`).join('; ')}.` : '';
     const rec = (d.recortes||[]).slice().sort((a,b)=>b.x-a.x).map(r => [r.x, r.w, r.h].map(num).join(':')).join(';');
     const ras = (d.rasgos||[]).map(r => [r.x, r.y, r.w, r.h].map(num).join(':')).join(';');
-    pecasVB.push(`"${[arq(`${cod} - ${it.titulo}`), limpa(it.titulo), `${base.split('-').filter(w=>w.length>2).map(w=>w[0]).join('').toUpperCase().slice(0,4) || 'MOV'}-${cod}`, num(d.w), num(d.h), num(pc.esp), fitaTxt(pc.fita), it.qtd, limpa(MATERIAIS[pc.mat].nome), furos, rec, limpa(pc.obs||''), ras].join('|')}"`);
+    pecasVB.push(`"${[arq(`${cod} - ${it.titulo}`), limpa(it.titulo), `${base.split('-').filter(w=>w.length>2).map(w=>w[0]).join('').toUpperCase().slice(0,4) || 'MOV'}-${cod}`, num(d.w), num(d.h), num(pc.esp), fitaTxt(pc.fita), it.qtd, limpa(MATERIAIS[pc.mat].nome), furos, rec, limpa([pc.obs, obsFuros].filter(Boolean).join(' ')), ras].join('|')}"`);
     it.ids.forEach(id => {
       const q = porId.get(id), pos = posicaoInventor(q);
       if (!pos.ok) { problemas.push(q.nome); return; }

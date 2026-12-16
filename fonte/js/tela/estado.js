@@ -4,6 +4,12 @@
    ===================================================================== */
 const CHAVE = 'configurador-moveis:v2';
 const projetoPadrao = (tipo = 'armario') => ({ tipo, nome:TIPOS[tipo].nomePadrao, parametros:JSON.parse(JSON.stringify(TIPOS[tipo].padrao)) });
+// parâmetros de um projeto salvo: o que ele não tem vem do padrão, menos a opção da cabeça do parafuso (item 88: projeto salvo não muda sozinho)
+function parametrosAbertos(tipo, salvos) {
+  const p = { ...JSON.parse(JSON.stringify(TIPOS[tipo].padrao)), ...salvos };
+  if (!salvos.construcao && p.construcao) delete p.construcao.cabecaAparente;
+  return p;
+}
 const estado = {
   projeto: projetoPadrao('modulo'), res:null, valido:null, sel:null, ocultas:new Set(),
   portas:false, gavetas:false, explode:0, cotas:true, medir:false, corte:'nenhum', cortePos:50,
@@ -12,7 +18,7 @@ const estado = {
 let temProjetoLocal = false;   // havia projeto salvo neste aparelho ao abrir (sem ele, a nuvem abre o mais recente)
 let localMaisNovo = false;     // a cópia do aparelho é de uma versão mais nova do programa: não abre e não é sobrescrita
 let formatoConvertidoDe = 0;   // o projeto aberto veio de um formato antigo: a nuvem guarda o original antes de gravar por cima
-try { const c = converterFormato(JSON.parse(localStorage.getItem(CHAVE)||'null')); if (c.erro === 'mais-novo') localMaisNovo = true; const s = c.projeto; if (c.convertido) formatoConvertidoDe = c.de; if (s && TIPOS[s.tipo] && s.parametros && (temProjetoLocal = true)) estado.projeto = { tipo:s.tipo, nome:s.nome||'Projeto', parametros:{ ...JSON.parse(JSON.stringify(TIPOS[s.tipo].padrao)), ...s.parametros }, codigo:s.codigo, orcamento:s.orcamento, liberacao:s.liberacao, conferencia:s.conferencia }; } catch(e) {}
+try { const c = converterFormato(JSON.parse(localStorage.getItem(CHAVE)||'null')); if (c.erro === 'mais-novo') localMaisNovo = true; const s = c.projeto; if (c.convertido) formatoConvertidoDe = c.de; if (s && TIPOS[s.tipo] && s.parametros && (temProjetoLocal = true)) estado.projeto = { tipo:s.tipo, nome:s.nome||'Projeto', parametros:parametrosAbertos(s.tipo, s.parametros), codigo:s.codigo, orcamento:s.orcamento, liberacao:s.liberacao, conferencia:s.conferencia }; } catch(e) {}
 const CHAVE_PRECOS = 'configurador-moveis:precos';
 let precos = {}; try { precos = JSON.parse(localStorage.getItem(CHAVE_PRECOS) || '{}') || {}; } catch(e) {}
 const salvarPrecos = () => { try { localStorage.setItem(CHAVE_PRECOS, JSON.stringify(precos)); } catch(e) {} };

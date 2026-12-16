@@ -385,6 +385,24 @@
     "unid": "cento",
     "emb": 100
   },
+  "tapa-furo-adesivo": {
+    "grupo": "Fixação",
+    "nome": "Tapa-furo adesivo Ø13",
+    "marca": "",
+    "codigo": "",
+    "unid": "cartela",
+    "emb": 50,
+    "obs": "Cartela com 50. Comprar na cor da chapa."
+  },
+  "tapa-furo-encaixe": {
+    "grupo": "Fixação",
+    "nome": "Tapa-furo de encaixe Ø10 (tampão)",
+    "marca": "",
+    "codigo": "",
+    "unid": "pacote",
+    "emb": 100,
+    "obs": "Pacote com 100. Comprar na cor da chapa."
+  },
   "cavilha-8x30": {
     "grupo": "Fixação",
     "nome": "Cavilha de madeira 8 × 30 mm + cola",

@@ -10,8 +10,8 @@ Aprovado pelo Nathan em 10/11/2026; reorganizado em 13/12/2026 (pedido dele: "re
 - Conversa saindo do plano com muitos pedidos soltos: o Claude avisa e mostra onde a Fila parou.
 - Todo bloco fecha com um caso real saindo completo em todas as saídas, não só com o teste.
 
-## Onde estamos (14/12/2026)
-Link do Claude na versão 103. Último trabalho (13–14/12): 109, 86, 110–115 (GMAD, tabela de junções, frente da gaveta, parafusos da parede do suspenso, erros por extenso na Conferência). 116 (abertura com limite de espera, v104). **Próximo: Bloco 0, item 88 (escolha do Nathan em 14/12).**
+## Onde estamos (15/12/2026)
+Link do Claude na versão 105. Último trabalho (15/12): 88, face visível. Antes (13–14/12): 109, 86, 110–115 (GMAD, tabela de junções, frente da gaveta, parafusos da parede do suspenso, erros por extenso na Conferência). 116 (abertura com limite de espera, v104). **Próximo: Bloco 0, item 87.**
 
 ## Fila
 
@@ -20,15 +20,7 @@ Ordem definida pelo Nathan em 13/12: Bloco 0 → item 35 → Blocos 5, 3, 4, 7 �
 Custo: P pequeno · M médio · G grande · GG muito grande. ★ = destrava trabalho real (guarda-roupa ou cozinha).
 
 ### Bloco 0 — Base técnica (novo, 13/12; vem antes por segurança da fabricação)
-- **87** Furo de topo: pré-furo na peça que recebe o parafuso, cavilha ou minifix, com Ø, profundidade e distância da borda da ficha do fabricante. Depende da peça de teste da loja. M
-- **88** Face visível: cada face marcada como aparente, parede, outro módulo ou interna; a junção segue a face (sem cabeça de parafuso em face aparente). Absorve o **39** (tapa-furo na compra). M
-  - Decisões do Nathan (14–15/12, depois do desenho comparando as quatro):
-    - Faces: o programa marca sozinho (frente, tampo de cima e lateral sem nada ao lado = aparente; lateral encostada na parede ou em outro módulo = interna; no Móvel livre sem ambiente ele marca o lado que encosta) e ele corrige por peça no Ajuste.
-    - Face de BAIXO do móvel suspenso: decisão dele por móvel (o programa não decide pela altura).
-    - Cabeça de parafuso em face aparente: escolha por móvel em Construção entre 5 opções — parafuso (como hoje) / parafuso escareado rente + tapa-furo adesivo na cor / rebaixo Ø10–12 + tampão de encaixe na cor (segura um pouco menos [Provável]) / minifix + cavilha (tambor por dentro, desmonta) / cavilha + cola (não desmonta). Tapa-furo e tampão vão para a compra.
-    - Projeto já salvo não muda sozinho: continua com parafuso até ele escolher outra opção.
-    - Móvel NOVO nasce com parafuso escareado + tapa-furo adesivo (Nathan, 15/12).
-    - Levantamento na mesa dele (salva em 14/12 12h17): 12 cabeças no tampo de cima, 10 nas laterais, 6 na face de baixo; armário padrão: 30 nas laterais.
+- **87** (parte feita no 88: minifix e cavilha em face aparente já saem com os furos das duas peças) Furo de topo: pré-furo na peça que recebe o parafuso, cavilha ou minifix, com Ø, profundidade e distância da borda da ficha do fabricante. Depende da peça de teste da loja. M
 - **89** Junção padrão: decidir com a loja entre parafuso 4 × 50 no topo do MDF (hoje), confirmat ou minifix + cavilha. Absorve a parte de junção do **31**. P–M
 - **90** Caminho da carga: no móvel suspenso, conferir também os parafusos da travessa de fixação nas laterais (hoje fora da conta do item 82); flecha de prateleira e de tampo pelo vão e pela carga; outras paredes (bloco furado, concreto, drywall); peso da pedra no gabinete do formulário. M–G
 - **92** (resto) Conferências que faltam: peça encostada sem ligação; recorte da divisória interna também no 3D. M
@@ -151,6 +143,7 @@ Guardados para não perder; só voltam à fila se o Nathan pedir.
 ## Feito (desde a aprovação do plano)
 | Item | O quê | Quando |
 |---|---|---|
+| 88 (e 39) | Face visível: o programa marca sozinho as faces que aparecem (tampo, laterais livres; no ambiente só a parte não coberta por vizinho, parede do canto, peça livre ou pedra); lados e face de baixo em Construção; correção por peça na ficha (Ajuste). 5 opções para a cabeça do parafuso, com furos, 3D, compra por cor, folha e passo a passo. Projeto salvo não muda; móvel novo: escareado + tapa-furo adesivo; formulários Armário/Gabinete ficam no parafuso. Folha: tabela de furos que não cabe ganha continuação. [Suposição] escareado Ø8 × 2 e rebaixo Ø10 × 8: testar num retalho. Sem preço: tapa-furo, tampão, minifix | 15/12 ✅ v105 |
 | 116 | Abertura: se um endereço do 3D não responde em 4 s, o programa tenta o próximo sem esperar para sempre (Opera do Nathan travou no jsdelivr) | 14/12 ✅ v104 (6848614) |
 | 115 | 2 fileiras sempre com o mesmo número de parafusos (o mínimo 5 virava 3 em cima + 2 embaixo; agora 6 = 4 nas pontas + 2 no meio) | 14/12 |
 | 114 | Móvel suspenso nunca abaixo de 5 parafusos na parede em NENHUM caminho: sem "Uso do móvel" (erro + 5), modo manual sem número (5), conta que não fecha (erro + todos os que cabem, bucha mais forte; antes, item 85c, ficava sem furo), gabinete suspenso do formulário (3 → 5). 2 fileiras levam a travessa para a altura toda sozinhas (antes, numa travessa de 80, as duas fileiras caíam na mesma linha) | 14/12 |

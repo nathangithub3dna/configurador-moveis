@@ -61,7 +61,7 @@ const FIX_REAL = {
   // [material, tipo do desenho]
   'paraf-40x50': ['bicromatizado', 'parafuso'], 'paraf-40x30': ['bicromatizado', 'parafuso'],
   'paraf-35x14': ['zincado', 'parafuso'], 'paraf-35x25': ['zincado', 'parafuso'],
-  'paraf-50x60-bucha': ['zincado', 'bucha'], 'cavilha-8x30': ['madeira', 'cavilha'],
+  'paraf-50x60-bucha': ['zincado', 'bucha'], 'cavilha-8x30': ['madeira', 'cavilha'], 'minifix-15': ['zincado', 'pino'],
   'pino-5': ['niquelado', 'pino'], 'suporte-vidro-5': ['niquelado', 'pino'], 'pino-oculto': ['escuro', 'pino'],
 };
 const MAT_FIX = {
@@ -111,3 +111,9 @@ function geometriaFixador(f) {
 function materialFixador(f) { return MAT_FIX[tipoFixReal(f.tipo)[0]]; }
 // parafuso da bucha (parede): desenhado à parte, sobre a bucha
 function geometriaParafusoParede(f) { const k = 'pp:' + f.d + 'x' + f.comp; return geoFixReal[k] ||= torno(perfilParafuso(f.d * 0.8, f.comp), 12); }
+// tapa-furo e tampão (item 88): disco na cor da peça, sempre visível, porque é o que se vê no móvel pronto
+function geometriaTampa(f) { const k = 'tampa:' + f.d + 'x' + f.comp; return geoFixReal[k] ||= new THREE.CylinderGeometry(f.d / 2, f.d / 2, f.comp, 28); }
+// tambor do minifix: disco de zamac encaixado na face da peça
+function geometriaTambor(t) { const k = 'tambor:' + t.d + 'x' + t.prof; return geoFixReal[k] ||= new THREE.CylinderGeometry(t.d / 2, t.d / 2, t.prof, 24); }
+const matTampa = {};
+const materialTampa = pc => matTampa[pc.mat] ||= new THREE.MeshLambertMaterial({ color:MATERIAIS[pc.mat].cor, clippingPlanes:planos });

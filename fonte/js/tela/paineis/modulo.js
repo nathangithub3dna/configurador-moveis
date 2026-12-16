@@ -30,11 +30,13 @@ function montarEditorModulo() {
   const fx0 = m.construcao?.fixacaoParede || {};   // item 82: fixação na parede do móvel suspenso
   const valor = { largura:m.largura, altura:m.altura, profundidade:m.profundidade, beiral:m.construcao?.beiral ?? 0,
     metodo:m.metodo, entrega:m.entrega || 'desmontado', puxador:Object.keys(PUXADORES).find(k => PUXADORES[k].ref === m.puxadorPorta?.ref) || '1', corredica:corredicaDe(m),
-    materialFrentes:m.materiais?.frentes || 'mdf-ru-branco', materialCaixa:m.materiais?.caixa || '', topoPassante:m.construcao?.topoPassante ? 'passante' : '', frenteGaveta:m.construcao?.frenteGaveta === 'embutida' ? 'embutida' : '', fixModo:fx0.modo === 'manual' ? 'manual' : '', fixAlturaTopo:m.construcao?.alturaTopo ?? '', fixMao:fx0.maoFrancesa || '', fixParede:fx0.parede || 'tijolo-macico', fixUso:fx0.uso || '', fixCarga:fx0.cargaKg ?? '', fixParafusos:fx0.parafusos ? String(fx0.parafusos) : '', fixFileiras:fx0.fileiras === 2 ? '2' : '', fixTravessa:fx0.travessa === 'inteira' ? 'inteira' : '' };
+    materialFrentes:m.materiais?.frentes || 'mdf-ru-branco', materialCaixa:m.materiais?.caixa || '', topoPassante:m.construcao?.topoPassante ? 'passante' : '', frenteGaveta:m.construcao?.frenteGaveta === 'embutida' ? 'embutida' : '', fixModo:fx0.modo === 'manual' ? 'manual' : '', fixAlturaTopo:m.construcao?.alturaTopo ?? '', fixMao:fx0.maoFrancesa || '', fixParede:fx0.parede || 'tijolo-macico', fixUso:fx0.uso || '', fixCarga:fx0.cargaKg ?? '', fixParafusos:fx0.parafusos ? String(fx0.parafusos) : '', fixFileiras:fx0.fileiras === 2 ? '2' : '', fixTravessa:fx0.travessa === 'inteira' ? 'inteira' : '',
+    cabeca:modoCabeca(m.construcao), ladoEsq:ladoEncosta(m, 'Esq'), ladoDir:ladoEncosta(m, 'Dir'), faceBaixo:m.construcao?.baixoAparente === true ? 'sim' : m.construcao?.baixoAparente === false ? 'nao' : '' };
   const opcoes = {
     metodo: Object.entries(METODOS_CONSTRUCAO.metodos).map(([k, v]) => [k, v.nome]),
     puxador: Object.entries(PUXADORES).map(([k, v]) => [k, v.rot]),
     corredica: opcoesCorredica(),
+    cabeca: Object.entries(CABECA.opcoes).map(([k, v]) => [k, v.nome]),
     materialFrentes: acabamentosOferecidos(m.materiais?.frentes),
     fixParede: Object.entries(FIXACAO_PAREDE.paredes).map(([k, v]) => [k, v.nome]),
     fixUso: [['', '— escolha o uso —'], ...Object.entries(FIXACAO_PAREDE.cargasUso).map(([k, v]) => [k, v.nome])],
@@ -61,6 +63,7 @@ function montarEditorModulo() {
     ed.querySelector('[data-modulo="fixCarga"]').placeholder = `${kgPadrao} (padrão)`; }
   const suspenso = (() => { try { return moduloSuspenso(resolverMetodo(m)); } catch (e) { return false; } })(), fxr = rLocal?.fixacaoParede;
   preencherModelo(ed, {
+    foraAmbiente: !noAmbiente, notaFaces: notaDasFaces(rLocal, noAmbiente),   // item 88
     fixCalc: fx0.modo !== 'manual', fixManual: fx0.modo === 'manual', suspenso,
     notaFixacao: !suspenso ? 'Móvel apoiado no chão: a fixação na parede não entra na conta.' : fx0.modo === 'manual' ? 'Sem cálculo: a quantidade não é conferida com a carga.'
       : fxr?.escolha ? `${fxr.escolha.n} × ${fxr.escolha.nome}. ${fxr.resumo}.` : fxr ? `Não passa na conta: ${fxr.resumo}. Veja o erro.` : '',
@@ -165,6 +168,14 @@ function montarEditorModulo() {
 function mudarModulo(fn) { fn(moduloEmEdicao()); montarFormulario(); atualizar(); }
 // resultado só do módulo aberto (no ambiente, as peças do projeto são do ambiente todo)
 function resultadoLocal() { const m = moduloEmEdicao(); try { return resultadoModulo(gerarModuloV3(m), m); } catch (e) { return null; } }
+// FACE VISÍVEL (item 88): em que cada lado encosta, e quantas ligações caem em face aparente
+function ladoEncosta(m, L) { return m.construcao?.['parede' + L] ? 'parede' : m.construcao?.['vizinho' + L] ? 'modulo' : ''; }
+function notaDasFaces(r, noAmbiente) {
+  if (noAmbiente) return 'No ambiente, o programa marca sozinho os lados encostados em parede ou em outro módulo.';
+  const n = new Map(); (r?.fixacoes || []).filter(f => f.face === 'aparente').forEach(f => n.set(f.atravessa, (n.get(f.atravessa) || 0) + 1));
+  if (!n.size) return 'Nenhuma ligação em face aparente.';
+  return `Ligações em face aparente: ${[...n].map(([id, q]) => `${r.pecas.find(p => p.id === id)?.nome || id} ${q}`).join(', ')}. Para corrigir uma peça: toque nela no 3D.`;
+}
 function ehModulo() { const ed = TIPOS[estado.projeto.tipo].editor; return ed === 'modulo' || (ed === 'ambiente' && !!moduloEmEdicao()); }   // funções (não const): a tela chama antes deste arquivo terminar de carregar
 
 $('form').addEventListener('click', e => {
@@ -218,6 +229,9 @@ $('form').addEventListener('change', e => {
       if (v === '') delete f[campo]; else f[campo] = ['cargaKg', 'parafusos', 'fileiras'].includes(campo) ? Number(v) : v;
       m.construcao = { ...m.construcao, fixacaoParede: f };
     }
+    if (k === 'cabeca') m.construcao = { ...m.construcao, cabecaAparente: v };   // item 88
+    if (k === 'ladoEsq' || k === 'ladoDir') { const L = k.slice(4); m.construcao = { ...m.construcao, ['parede' + L]: v === 'parede' }; if (v === 'modulo') m.construcao['vizinho' + L] = true; else delete m.construcao['vizinho' + L]; }
+    if (k === 'faceBaixo') { m.construcao = { ...m.construcao, baixoAparente: v === 'sim' }; if (!v) delete m.construcao.baixoAparente; }
     if (k === 'frenteGaveta') { m.construcao = { ...m.construcao, frenteGaveta: 'embutida' }; if (!v) delete m.construcao.frenteGaveta; }
     if (k === 'materialCaixa') { m.materiais = { ...m.materiais, caixa: v }; if (!v) delete m.materiais.caixa; }
   });

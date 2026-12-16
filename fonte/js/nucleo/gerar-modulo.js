@@ -88,9 +88,12 @@ function gerarModuloV3(m, contrato = {}) {
 
   fazerMaoFrancesa(ctx);            // nucleo/ferragens/mao-francesa.js (13/12): mão-francesa metálica embaixo do móvel suspenso
 
+  marcarFaces(ctx);                 // nucleo/ferragens/face-visivel.js (item 88): quais faces aparecem e a opção da cabeça do parafuso
+
   fazerFuracao(ctx);                // nucleo/ferragens/furacao-laterais.js
 
   conferirFurosParafusos(ctx);      // nucleo/ferragens/conferencia-furos.js (item 85j): furo sem parafuso / parafuso sem furo vira erro
+  avisarFaces(ctx);                 // nucleo/ferragens/face-visivel.js
   conferirPecas(ctx);               // nucleo/ferragens/conferencia-pecas.js (item 92): peças que se atravessam, perfil dentro de peça, furos ruins
 
   if (contrato.finalizar === false) return { pecas, erros:E, avisos:A, vaos:regioes };

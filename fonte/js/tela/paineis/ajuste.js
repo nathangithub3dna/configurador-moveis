@@ -32,7 +32,9 @@ function preencherAjustePeca(pc) {
   if (eixos.length === 3) eixos.splice(eixos.findIndex(k => med[k] === Math.min(...eixos.map(q => med[q]))), 1);   // a menor é a espessura
   const t = modeloDe('tplAjustePeca');
   const temMat = CATS_COM_MATERIAL.includes(pc.cat), temVeio = temMat && !!MATERIAIS[pc.mat]?.veio;
-  preencherModelo(t, { mede: eixos.length > 0, temMat, temVeio, ajustada: !!aj, situacao: [aj?.medidas ? '· medida mudada' : '', aj?.mat ? '· material próprio' : ''].join(' ').trim(),
+  // face de fora (item 88): só nas peças por onde entra ferragem de montagem pelo lado de fora do móvel
+  const faces = [...new Set((estado.res?.fixacoes || []).filter(f => f.atravessa === pc.id && f.face && f.face !== 'dentro').map(f => f.face))];
+  preencherModelo(t, { temFace: faces.length > 0, faceAuto: 'Automático' + (aj?.face ? '' : ` (${faces.map(f => NOME_FACE[f]).join(' e ')})`), mede: eixos.length > 0, temMat, temVeio, ajustada: !!aj, situacao: [aj?.medidas ? '· medida mudada' : '', aj?.mat ? '· material próprio' : '', aj?.face ? '· face corrigida' : ''].join(' ').trim(),
     nota: eixos.length ? 'Escolha o que fica no lugar quando a medida mudar. O resto do móvel continua seguindo a regra.'
       : pc.cat === 'ferragem' ? 'Ferragem: só dá para desligar.' : 'Esta peça não muda de medida por aqui (porta, gaveta ou peça com furos próprios): mude o vão ou o módulo.' });
   t.querySelector('.aj-medidas').replaceChildren(...eixos.map(k => {
@@ -43,6 +45,7 @@ function preencherAjustePeca(pc) {
     sel.value = aj?.medidas?.[k]?.fixo || 'ini';
     return l;
   }));
+  if (faces.length) t.querySelector('[data-aj-face]').value = aj?.face || '';
   if (temMat) {
     const sm = t.querySelector('[data-aj-mat]');
     sm.replaceChildren(el('option', { value: '' }, 'Igual ao resto do grupo'), ...acabamentosOferecidos(aj?.mat).map(([k, nome]) => el('option', { value: k }, nome)));
@@ -55,18 +58,20 @@ function preencherAjustePeca(pc) {
   }
   caixa.replaceChildren(t);
 }
+const NOME_FACE = { aparente:'aparece', parede:'encostada na parede', modulo:'encostada em outro móvel', coberta:'coberta pelo tampo', interna:'não aparece', escolher:'escolha em Construção' };
 // peças de chapa que podem ter material próprio (item 79)
 const CATS_COM_MATERIAL = ['caixa', 'frente', 'enchimento', 'gaveta'];
 $('fAjuste').addEventListener('change', e => {
-  const campo = e.target.matches('[data-aj-mat]') ? 'mat' : e.target.matches('[data-aj-veio]') ? 'veio' : null; if (!campo) return;
+  const campo = e.target.matches('[data-aj-mat]') ? 'mat' : e.target.matches('[data-aj-veio]') ? 'veio' : e.target.matches('[data-aj-face]') ? 'face' : null; if (!campo) return;
   const pc = nos.get(estado.sel)?.pc, dono = donoDaPeca(pc); if (!dono) return;
   const { m, idLocal } = dono, v = e.target.value;
   mudarAjustes(m, aj => {
     const a = { ...(aj[idLocal] || {}), nome: nomeSemModulo(pc) };
     if (v) a[campo] = v; else delete a[campo];
-    if (a.mat || a.veio || a.medidas || a.desligar) aj[idLocal] = a; else delete aj[idLocal];
+    if (a.mat || a.veio || a.face || a.medidas || a.desligar) aj[idLocal] = a; else delete aj[idLocal];
   });
   if (campo === 'mat') toast(v ? `Material desta peça: ${MATERIAIS[v].nome}.` : 'A peça voltou ao material do grupo.');
+  else if (campo === 'face') toast(v === 'aparente' ? 'Face marcada como aparente.' : v ? 'Face marcada como não aparente.' : 'Face no automático.');
   else toast(v ? `Veio ${v === 'comp' ? 'no comprimento' : 'na largura'}. O plano de corte segue o mesmo sentido.` : 'Veio no automático.');
 });
 
@@ -96,7 +101,7 @@ $('fAjuste').addEventListener('click', e => {
 // lista no editor do módulo: tudo o que foi ajustado, com "voltar à regra"
 function preencherAjustesEditor(ed, m) {
   const lista = Object.entries(m.pecasAjuste || {});
-  const desc = aj => aj.desligar ? 'desligada' : [...Object.entries(aj.medidas || {}).map(([k, v]) => `${EIXOS_TELA[k]?.rot.toLowerCase() || k} ${fmt(v.valor)} mm (${EIXOS_TELA[k]?.fixos.find(f => f[0] === v.fixo)?.[1] || ''})`), ...(aj.mat ? [`material ${MATERIAIS[aj.mat]?.nome || aj.mat}`] : []), ...(aj.veio ? [`veio ${aj.veio === 'comp' ? 'no comprimento' : 'na largura'}`] : [])].join(', ');
+  const desc = aj => aj.desligar ? 'desligada' : [...Object.entries(aj.medidas || {}).map(([k, v]) => `${EIXOS_TELA[k]?.rot.toLowerCase() || k} ${fmt(v.valor)} mm (${EIXOS_TELA[k]?.fixos.find(f => f[0] === v.fixo)?.[1] || ''})`), ...(aj.mat ? [`material ${MATERIAIS[aj.mat]?.nome || aj.mat}`] : []), ...(aj.veio ? [`veio ${aj.veio === 'comp' ? 'no comprimento' : 'na largura'}`] : []), ...(aj.face ? [aj.face === 'aparente' ? 'face de fora aparece' : 'face de fora não aparece'] : [])].join(', ');
   ed.querySelector('[data-lista="ajustes"]').replaceChildren(...lista.map(([id, aj]) => {
     const li = modeloDe('tplAjusteItem'); preencherModelo(li, { nome: aj.nome || id, desc: desc(aj) });
     li.querySelector('button').dataset.id = id; return li;

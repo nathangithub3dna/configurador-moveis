@@ -41,14 +41,14 @@ function conferirPecas(ctx) {
     for (const q of chapas) if (q !== frente) { const ov = sobreposicao(bx, q.box);
       if (ov.every(v => v > FOLGA_CONF)) achou.push(`${pf.nome} entra em ${q.nome} (${ov.map(r1).join(' × ')} mm)`); }
   }
-  const naFace = f => !f.face || ['interna', 'externa', 'A', 'B'].includes(f.face);   // furo de topo (borda) tem coordenada própria
+  const naFace = f => !f.face || ['interna', 'externa', 'superior', 'inferior', 'A', 'B'].includes(f.face);   // furo de topo (borda) tem coordenada própria
   const furosRuins = [];
   for (const q of chapas) { const w = q.des?.w, h = q.des?.h, fs = (q.des?.furos || []).filter(naFace); if (!w || !h) continue;
-    for (const f of fs) { const r = (f.d || 0) / 2;
+    for (const f of fs) { const r = Math.max(f.d || 0, f.cab?.d || 0) / 2;   // com o escareado ou o rebaixo da cabeça (item 88)
       if (f.x < -0.5 || f.x > w + 0.5 || f.y < -0.5 || f.y > h + 0.5) furosRuins.push(`${q.nome}: furo ${f.tipo} fora da peça`);
       else if (r > 0 && (f.x - r < 1 || f.x + r > w - 1 || f.y - r < 1 || f.y + r > h - 1)) furosRuins.push(`${q.nome}: furo ${f.tipo} Ø${f.d} encostado na borda`); }
     for (let i = 0; i < fs.length; i++) for (let j = i + 1; j < fs.length; j++) { const a = fs[i], b = fs[j];
-      if ((a.face || 'interna') !== (b.face || 'interna')) continue;
+      if (furoDoOutroLado(a) !== furoDoOutroLado(b) && a.prof && b.prof) continue;   // faces opostas, sem nenhum passante
       const dist = Math.hypot(a.x - b.x, a.y - b.y);
       if (dist < (a.d + b.d) / 2 - 0.1 && !(a.tipo === b.tipo && dist < 0.1)) furosRuins.push(`${q.nome}: furos ${a.tipo} e ${b.tipo} se cruzam`); }
   }

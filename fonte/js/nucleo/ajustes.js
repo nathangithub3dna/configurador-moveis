@@ -1,5 +1,5 @@
 /* AJUSTE POR PEÇA (passo 1c) — em qualquer módulo: desligar uma peça ou mudar a medida dela.
-   m.pecasAjuste = { '<id da peça>': { desligar:true } | { mat:'<material>' (só esta peça) , medidas:{ x|y|z: { valor, fixo:'ini'|'fim'|'centro' } } } }
+   m.pecasAjuste = { '<id da peça>': { desligar:true } | { face:'aparente'|'escondida' } | { mat:'<material>' (só esta peça) , medidas:{ x|y|z: { valor, fixo:'ini'|'fim'|'centro' } } } }
    Eixos do módulo: x = largura (esquerda → direita), y = altura (chão → cima), z = profundidade (parede → frente).
    fixo = o lado que não se mexe: 'ini' = esquerda/embaixo/atrás, 'fim' = direita/em cima/na frente.
    Desligar leva junto o que é da peça (dobradiças e puxador da porta; caixa da gaveta). O resto segue a regra. */
@@ -26,6 +26,7 @@ function aplicarAjustesPecas(pecas, ajustes, E, A) {
       for (let k = pecas.length - 1; k >= 0; k--) if (fora.has(pecas[k].id)) pecas.splice(k, 1);
       continue;
     }
+    if (aj.face) pc.facePeca = aj.face;   // face de fora corrigida à mão (item 88): 'aparente' | 'escondida'
     if (aj.mat) pc.matPeca = aj.mat;
     if (aj.veio) pc.veioPeca = aj.veio;   // sentido do veio só desta peça: 'comp' | 'larg'   // material só desta peça (item 79): vale junto com a medida
     const meds = Object.entries(aj.medidas || {}).filter(([, v]) => v && v.valor !== undefined && v.valor !== '');

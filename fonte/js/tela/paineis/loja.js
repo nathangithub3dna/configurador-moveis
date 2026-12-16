@@ -44,7 +44,7 @@ function mostrarFolha() {
   const ps = pecasComFolha(), atual = ps.some(p => p.id === estado.folhaSel) ? estado.folhaSel : ps[0]?.id;
   sel.replaceChildren(...ps.map(p => el('option', { value:p.id, selected:p.id === atual }, `${estado.codigos?.get(p.id)?.codigo || ''} — ${p.nome}`)));
   estado.folhaSel = atual; $('btnFolhas').disabled = !window.jspdf || !window.svg2pdf && !window.jspdf?.jsPDF?.API?.svg;
-  const pc = ps.find(p => p.id === atual); $('folhaSvg').innerHTML = pc ? folhaPecaSVG(pc, extraFolha(pc)) : '';
+  const pc = ps.find(p => p.id === atual); $('folhaSvg').innerHTML = pc ? folhasDaPeca(pc, extraFolha(pc)).join('') : '';
 }
 $('selFolha').addEventListener('change', e => { estado.folhaSel = e.target.value; mostrarFolha(); });
 $('btnFolhas').addEventListener('click', async () => {

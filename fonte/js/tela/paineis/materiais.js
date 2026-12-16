@@ -12,7 +12,7 @@ document.querySelector('nav.mat-abas').addEventListener('click', e => {
   abaMateriais = b.dataset.matAba; aplicarAbaMateriais();
 });
 
-const FIXADORES = /^(paraf-|cavilha|minifix|kit-minifix|fischer-|pino|suporte-vidro|clip-rodape)/;
+const FIXADORES = /^(paraf-|tapa-furo|cavilha|minifix|kit-minifix|fischer-|pino|suporte-vidro|clip-rodape)/;
 function tabelaMat(cab, linhas, vazio, numCols = []) {
   if (!linhas.length) return el('p', { class:'vazio', text:vazio });
   return el('table', {}, el('thead', {}, el('tr', {}, ...cab.map((t, i) => el('th', { class:numCols.includes(i) ? 'n' : '', text:t })))),
@@ -37,7 +37,7 @@ function mostrarMateriais(res) {
   // FUROS: por tipo, diâmetro e profundidade, somando todas as peças
   const furos = new Map();
   for (const q of res.pecas.filter(q => q.lista)) for (const f of (q.des?.furos || [])) {
-    const nome = TIPOS_FURO[f.tipo]?.nome || f.tipo, k = `${nome}|${f.d}|${f.prof || 0}`;
+    const nome = [TIPOS_FURO[f.tipo]?.nome || f.tipo, f.cab ? `com ${f.cab.tipo} Ø${fmt(f.cab.d)}` : ''].filter(Boolean).join(', '), k = `${nome}|${f.d}|${f.prof || 0}`;
     const o = furos.get(k) || { nome, d:f.d, prof:f.prof || 0, n:0, pecas:new Set() }; o.n++; o.pecas.add(q.nomeLista || q.nome); furos.set(k, o);
   }
   $('tabFuros').replaceChildren(tabelaMat(['Furo', 'Ø', 'Prof.', 'Qtd'],
