@@ -5,13 +5,13 @@ Aprovado pelo Nathan em 10/11/2026; reorganizado em 13/12/2026 (pedido dele: "re
 ## Como usar
 - Começo de cada conversa: ler este plano e a passagem (`docs/PASSAGEM_CONVERSA.md`).
 - O trabalho sai da **Fila**, um bloco por vez; o Nathan aprova antes do próximo.
-- Pedido novo: se já está na fila, citar o número; se não, ganha número novo (o próximo livre é **117**) e entra no bloco certo. Defeito ou perda de dados passa na frente.
+- Pedido novo: se já está na fila, citar o número; se não, ganha número novo (o próximo livre é **118**) e entra no bloco certo. Defeito ou perda de dados passa na frente.
 - Item feito: sai da Fila e ganha uma linha em **Feito** (data, commit, versão do link). O detalhe fica no GitHub e no `docs/HISTORICO.md`.
 - Conversa saindo do plano com muitos pedidos soltos: o Claude avisa e mostra onde a Fila parou.
 - Todo bloco fecha com um caso real saindo completo em todas as saídas, não só com o teste.
 
 ## Onde estamos (15/12/2026)
-Link do Claude na versão 105. Último trabalho (15/12): 88, face visível. Antes (13–14/12): 109, 86, 110–115 (GMAD, tabela de junções, frente da gaveta, parafusos da parede do suspenso, erros por extenso na Conferência). 116 (abertura com limite de espera, v104). **Próximo: Bloco 0, item 87.**
+Link do Claude na versão 106 (18/12: 117, tela cheia). Trabalho anterior (15/12): 88, face visível. Antes (13–14/12): 109, 86, 110–115 (GMAD, tabela de junções, frente da gaveta, parafusos da parede do suspenso, erros por extenso na Conferência). 116 (abertura com limite de espera, v104). **Próximo: Bloco 0, item 87.**
 
 ## Fila
 
@@ -143,6 +143,7 @@ Guardados para não perder; só voltam à fila se o Nathan pedir.
 ## Feito (desde a aprovação do plano)
 | Item | O quê | Quando |
 |---|---|---|
+| 117 | Celular: botão "Tela cheia" no canto inferior direito; na tela cheia as ferramentas do 3D ficam numa linha embaixo, com "Sair" no mesmo canto, e as opções de Explodir, Cortar e Mostrar abrem acima dela. Corrigido: na tela cheia, passar para Esquema escondia o "Sair" | 18/12 ✅ v106 |
 | 88 (e 39) | Face visível: o programa marca sozinho as faces que aparecem (tampo, laterais livres; no ambiente só a parte não coberta por vizinho, parede do canto, peça livre ou pedra); lados e face de baixo em Construção; correção por peça na ficha (Ajuste). 5 opções para a cabeça do parafuso, com furos, 3D, compra por cor, folha e passo a passo. Projeto salvo não muda; móvel novo: escareado + tapa-furo adesivo; formulários Armário/Gabinete ficam no parafuso. Folha: tabela de furos que não cabe ganha continuação. [Suposição] escareado Ø8 × 2 e rebaixo Ø10 × 8: testar num retalho. Sem preço: tapa-furo, tampão, minifix | 15/12 ✅ v105 |
 | 116 | Abertura: se um endereço do 3D não responde em 4 s, o programa tenta o próximo sem esperar para sempre (Opera do Nathan travou no jsdelivr) | 14/12 ✅ v104 (6848614) |
 | 115 | 2 fileiras sempre com o mesmo número de parafusos (o mínimo 5 virava 3 em cima + 2 embaixo; agora 6 = 4 nas pontas + 2 no meio) | 14/12 |

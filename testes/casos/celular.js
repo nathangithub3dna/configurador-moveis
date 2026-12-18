@@ -25,7 +25,7 @@ module.exports = { id:'celular', descricao:'Tela do celular: etapas, trilho do 3
     return { altura3d:Math.round(v.height), barraAcimaEtapas: b.bottom <= e.top + 1, barraVisivel: b.height > 40 }; });
   // 13/12: todos os botões do trilho alcançáveis — inteiros acima da barra "Editar o móvel" e é o próprio botão que recebe o toque
   const alcance = await page.evaluate(() => { const lim = document.getElementById('ladoPuxar').getBoundingClientRect().top;
-    return [...document.querySelectorAll('#trilho3d button')].filter(b => { const r = b.getBoundingClientRect(), el = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+    return [...document.querySelectorAll('#trilho3d button, #bTelaCheia')].filter(b => { const r = b.getBoundingClientRect(), el = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
       return !(r.bottom <= lim && r.height > 40 && (el === b || b.contains(el))); }).map(b => b.textContent.trim()); });
   await page.click('#ladoPuxar'); const painelAbriu = await page.evaluate(() => !document.getElementById('form').closest('.painel').hidden && getComputedStyle(document.getElementById('form')).display !== 'none' && document.getElementById('lado').classList.contains('aberto'));
   await page.click('#ladoPuxar');
@@ -35,6 +35,19 @@ module.exports = { id:'celular', descricao:'Tela do celular: etapas, trilho do 3
   await page.click('#trilho3d [data-faixa-abre="explodir"]'); await page.fill('#t3Explodir', '40');
   const t3 = await page.evaluate(() => ({ barra:getComputedStyle(document.querySelector('.vista>.barra')).display, fix:document.getElementById('bFix').getAttribute('aria-pressed'),
     corte:document.getElementById('selCorte').value, exp:document.getElementById('rExplodir').value, faixa:!document.getElementById('faixa3d').hidden }));
+  // item 117 (Nathan, 18/12): botão da tela cheia no canto inferior direito; na tela cheia as ferramentas ficam numa linha embaixo,
+  // todas recebem o toque, a faixa abre acima delas e "Sair" fica no mesmo canto, também no Esquema
+  await page.click('#faixa3dFechar');
+  const medirFoco = () => page.evaluate(() => { const bs = [...document.querySelectorAll('#trilho3d button, #bTelaCheia')], rs = bs.map(b => b.getBoundingClientRect()), s = rs.at(-1), H = innerHeight, W = innerWidth, fx = document.getElementById('faixa3d');
+    return { semToque:bs.filter((b, i) => { const el = document.elementFromPoint(rs[i].left + rs[i].width/2, rs[i].top + rs[i].height/2); return !(el === b || b.contains(el)) || rs[i].height < 44 || rs[i].width < 40 || b.scrollWidth > b.clientWidth; }).map(b => b.textContent.trim()),
+      umaLinha:rs.every(r => Math.abs(r.top - s.top) < 2) && s.top > H - 90, canto:W - s.right <= 12 && H - s.bottom <= 20, sair:bs.at(-1).textContent.trim(), faixaAcima:fx.hidden || fx.getBoundingClientRect().bottom <= s.top }; });
+  const cantoNormal = await page.evaluate(() => { const r = document.getElementById('bTelaCheia').getBoundingClientRect(), b = document.getElementById('ladoPuxar').getBoundingClientRect(); return innerWidth - r.right <= 12 && b.top - r.bottom >= 0 && b.top - r.bottom < 30; });
+  await page.click('#bTelaCheia'); const foco = [];
+  for (const [width, height] of [[390, 844], [360, 600], [844, 390]]) { await page.setViewportSize({ width, height }); await page.waitForTimeout(250); foco.push(await medirFoco()); }
+  await page.setViewportSize({ width:390, height:844 }); await page.click('#trilho3d [data-faixa-abre="cortar"]'); foco.push(await medirFoco()); await page.click('#faixa3dFechar');
+  await page.click('#bEsquema'); const sairNoEsquema = await page.evaluate(() => { const b = document.getElementById('bTelaCheia'), r = b.getBoundingClientRect(), el = document.elementFromPoint(r.left + r.width/2, r.top + r.height/2); return el === b || b.contains(el); });
+  await page.click('#bTelaCheia'); const saiu = await page.evaluate(() => !document.body.classList.contains('foco')); await page.click('#b3D');
+  const focoOk = cantoNormal && sairNoEsquema && saiu && foco.every(f => !f.semToque.length && f.umaLinha && f.canto && f.sair === 'Sair' && f.faixaAcima);
   // Materiais: as 6 abas; Particular entra na compra
   await page.click('#etapas [data-etapa="materiais"]');
   await page.click('[data-mat-aba="particular"]');
@@ -44,12 +57,12 @@ module.exports = { id:'celular', descricao:'Tela do celular: etapas, trilho do 3
     return { abas:[...document.querySelectorAll('[data-mat-aba]')].map(b => b.textContent.trim()), visiveis:[...document.querySelectorAll('[data-secao="materiais"][data-mat]')].filter(s => !s.hidden).map(s => s.dataset.mat),
       linha: l && { nome:l.nome, compra:l.compra, total:l.total }, salvo:(window.__configurador.estado.projeto.particulares || []).length,
       mdf:document.querySelector('[data-mat="mdf"]').hidden }; });
-  const ok = !alcance.length && cheia.altura3d >= 840 && cheia.barraAcimaEtapas && cheia.barraVisivel && painelAbriu && JSON.stringify(etapas) === JSON.stringify(['montar:Montar', 'corte:Conferência', 'materiais:Materiais', 'compras:Compras'])
+  const ok = focoOk && !alcance.length && cheia.altura3d >= 840 && cheia.barraAcimaEtapas && cheia.barraVisivel && painelAbriu && JSON.stringify(etapas) === JSON.stringify(['montar:Montar', 'corte:Conferência', 'materiais:Materiais', 'compras:Compras'])
     && Math.abs(topo.nome - topo.desfazer) < 20 && topo.largura <= 390
     && t3.barra === 'none' && t3.fix === 'true' && t3.corte === 'x' && t3.exp === '40' && t3.faixa
     && mat.abas.length === 6 && mat.abas[5] === 'Particular' && JSON.stringify(mat.visiveis) === '["particular"]' && mat.mdf
     && mat.linha?.compra === 2 && mat.linha?.total === 300 && mat.salvo === 1 && !erros.length;
-  if (!ok) { falhas++; console.log('TELA DO CELULAR (94/95) ERRADO  ' + JSON.stringify({ alcance, cheia, painelAbriu, etapas, topo, t3, mat, paginaErros: erros })); }
+  if (!ok) { falhas++; console.log('TELA DO CELULAR (94/95) ERRADO  ' + JSON.stringify({ cantoNormal, foco, sairNoEsquema, saiu, alcance, cheia, painelAbriu, etapas, topo, t3, mat, paginaErros: erros })); }
   else console.log('TELA DO CELULAR (94/95) OK  ' + JSON.stringify({ topo, t3, mat:mat.linha }));
   await page.close();
   // 13/12: num celular o endereço principal do 3D (jsdelivr) falhou e o programa não abriu. Com ele bloqueado,

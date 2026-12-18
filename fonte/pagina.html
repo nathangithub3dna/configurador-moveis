@@ -136,10 +136,9 @@
           <button class="btn" id="cuboOrto" type="button" aria-pressed="false" title="Ortogonal: sem perspectiva (linhas paralelas)">Orto</button>
         </div>
       </div>
-      <!-- TRILHO DO 3D NO CELULAR (item 94, opção B escolhida pelo Nathan 13/12): cinco botões com nome à esquerda do 3D;
+      <!-- TRILHO DO 3D NO CELULAR (item 94, opção B escolhida pelo Nathan 13/12): botões com nome à esquerda do 3D; na tela cheia, em linha embaixo;
            Explodir, Cortar e Mostrar abrem a faixa embaixo. Os controles usam as mesmas funções da barra (data-ferramenta, data-ajuste, data-corte em barra-abas.js). js/tela/paineis/trilho-3d.js -->
       <nav class="trilho3d" id="trilho3d" aria-label="Ferramentas do 3D">
-        <button type="button" id="bTelaCheia" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span data-texto="telaCheia">Tela cheia</span></button>
         <button type="button" data-ferramenta="fix" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v13M8 7h8M9 16l3 5 3-5"/></svg>Fixações</button>
         <button type="button" data-ferramenta="cotas" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M3 8v8M21 8v8M7 12l-3-2v4zM17 12l3-2v4z"/></svg>Cotas</button>
         <button type="button" data-faixa-abre="explodir" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="8" height="8" rx="1"/><path d="M4 4l3 3M20 4l-3 3M4 20l3-3M20 20l-3-3"/></svg>Explodir</button>
@@ -147,6 +146,8 @@
         <button type="button" data-ferramenta="render" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg>Render</button>
         <button type="button" data-faixa-abre="mostrar" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Mostrar</button>
       </nav>
+      <!-- tela cheia (item 117): canto inferior direito, ao alcance do polegar; na tela cheia o mesmo botão, no mesmo canto, vira "Sair" -->
+      <button type="button" class="tela-cheia" id="bTelaCheia" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span data-texto="telaCheia">Tela cheia</span></button>
       <div class="faixa3d" id="faixa3d" hidden>
         <div class="faixa3d-cab"><b data-texto="titulo"></b><button type="button" class="btn" id="faixa3dFechar">Pronto</button></div>
         <div data-faixa="explodir" hidden>

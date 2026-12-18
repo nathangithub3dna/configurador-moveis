@@ -154,20 +154,28 @@ body{padding-left:calc(var(--trilho) + 28px)}
   body[data-etapa="montar"] .trilho3d{top:calc(var(--topo-h,110px) + 52px);bottom:calc(var(--etapas-h,72px) + 76px);gap:6px;
     overflow-y:auto;overscroll-behavior:contain;padding:2px 4px 6px 2px;scrollbar-width:none}
   body[data-etapa="montar"] .trilho3d::-webkit-scrollbar{display:none}
-  body[data-etapa="montar"] .trilho3d button{width:58px;min-height:52px;flex:none;font-size:10.5px;gap:2px;transition:transform .12s ease,box-shadow .12s ease}
-  body[data-etapa="montar"] .trilho3d svg{width:20px;height:20px}
-  body[data-etapa="montar"] .trilho3d button:active{transform:scale(.94)}
+  body[data-etapa="montar"] .trilho3d button,body[data-etapa="montar"] .tela-cheia{width:58px;min-height:52px;flex:none;font-size:10.5px;gap:2px;transition:transform .12s ease,box-shadow .12s ease}
+  body[data-etapa="montar"] .trilho3d svg,body[data-etapa="montar"] .tela-cheia svg{width:20px;height:20px}
+  body[data-etapa="montar"] .trilho3d button:active,body[data-etapa="montar"] .tela-cheia:active{transform:scale(.94)}
+  /* tela cheia no canto inferior direito, logo acima da barra "Editar o móvel"; a legenda das fixações deixa o lugar dela */
+  body[data-etapa="montar"] .tela-cheia{bottom:calc(var(--etapas-h,72px) + 80px)}
+  body[data-etapa="montar"] .leg-fix{right:76px}
   body[data-etapa="montar"] .troca-vista{top:calc(var(--topo-h,110px) + 8px)}
   body[data-etapa="montar"] .cubo{top:calc(var(--topo-h,110px) + 8px)}
 }
 /* nuvem: no celular só o ícone (verde = salvo, vermelho = problema); o texto inteiro fica no title */
 @media (max-width:900px){ body[data-etapa="montar"] .estado-nuvem{flex:none;width:18px;min-width:18px;overflow:hidden} }
-/* tela cheia (botão no trilho): só o móvel e as ferramentas */
+/* tela cheia (item 117, Nathan 18/12): só o móvel e as ferramentas, numa linha embaixo, com "Sair" no canto direito.
+   --foco-base = distância da borda de baixo; --foco-linha = altura da linha de botões */
 @media (max-width:900px){
   body.foco[data-etapa="montar"] header.topo,body.foco[data-etapa="montar"] #etapas,body.foco[data-etapa="montar"] .lado{display:none}
-  body.foco[data-etapa="montar"]{--topo-h:0px;--etapas-h:0px}
-  body.foco[data-etapa="montar"] .trilho3d{top:calc(env(safe-area-inset-top,0px) + 56px);bottom:calc(env(safe-area-inset-bottom,0px) + 12px)}
+  body.foco[data-etapa="montar"]{--topo-h:0px;--etapas-h:0px;--foco-base:calc(env(safe-area-inset-bottom,0px) + 12px);--foco-linha:54px}
+  body.foco[data-etapa="montar"] .tela-cheia{display:flex;bottom:var(--foco-base);width:50px;min-height:var(--foco-linha)}
+  body.foco[data-etapa="montar"] .trilho3d{flex-direction:row;gap:4px;padding:0;overflow:visible;top:auto;left:8px;right:62px;bottom:var(--foco-base)}
+  body.foco[data-etapa="montar"] .trilho3d button{flex:1 1 0;width:auto;min-width:0;min-height:var(--foco-linha);font-size:10px}
   body.foco[data-etapa="montar"] .troca-vista,body.foco[data-etapa="montar"] .cubo{top:calc(env(safe-area-inset-top,0px) + 8px)}
-  body.foco[data-etapa="montar"] .faixa3d:not([hidden]),body.foco[data-etapa="montar"] .leg-fix{bottom:calc(env(safe-area-inset-bottom,0px) + 12px)}
+  body.foco[data-etapa="montar"] .faixa3d:not([hidden]),body.foco[data-etapa="montar"] .leg-fix{bottom:calc(var(--foco-base) + var(--foco-linha) + 10px)}
+  body.foco[data-etapa="montar"] .leg-fix{left:8px;right:8px}
+  body.foco[data-etapa="montar"] .esquema{bottom:calc(var(--foco-base) + var(--foco-linha) + 10px)}
   body.foco #bTelaCheia{color:var(--accent);box-shadow:var(--sombra-dentro)}
 }
