@@ -117,3 +117,45 @@ function geometriaTampa(f) { const k = 'tampa:' + f.d + 'x' + f.comp; return geo
 function geometriaTambor(t) { const k = 'tambor:' + t.d + 'x' + t.prof; return geoFixReal[k] ||= new THREE.CylinderGeometry(t.d / 2, t.d / 2, t.prof, 24); }
 const matTampa = {};
 const materialTampa = pc => matTampa[pc.mat] ||= new THREE.MeshLambertMaterial({ color:MATERIAIS[pc.mat].cor, clippingPlanes:planos });
+
+// PUXADOR TUBULAR (alça em H, item 118 — Hettich Asopus 128: Ø12, 140 de comprimento, 40 de altura): barra redonda e dois pés redondos.
+// Pés com 0,8 do diâmetro da barra [Suposição: a ficha não dá o diâmetro do pé]. Origem: centro da peça na face da frente.
+function geoPuxadorTubular(vertical, comp, larg, proj, furacao) {
+  const r = larg / 2, rp = r * 0.8, barra = new THREE.CapsuleGeometry(r, Math.max(comp - larg, 1), 8, 20);   // em pé (eixo y)
+  if (!vertical) barra.rotateZ(Math.PI / 2);
+  barra.translate(0, 0, proj - r);
+  const partes = [barra];
+  for (const sn of [-1, 1]) { const p = new THREE.CylinderGeometry(rp, rp, proj - r, 16); p.rotateX(Math.PI / 2); p.translate(vertical ? 0 : sn * furacao / 2, vertical ? sn * furacao / 2 : 0, (proj - r) / 2); partes.push(p); }
+  return mergeGeometries(partes.map(q => q.toNonIndexed()));
+}
+// DOBRADIÇA BLUM CLIP top BLUMOTION 71B3550 (item 118) — modelo completo: caneco na porta, braço e calço na lateral.
+// Medidas da ficha: caneco Ø35 × 13, centro a 22 da borda; parafusos do caneco a 45 entre si e 9,5 para dentro; calço com a linha a 37 da frente e furos a 32.
+// Formato do braço, da cabeça e do calço: [Suposição: desenho aproximado, sem o arquivo CAD da Blum].
+const DOB = { caneco:35, prof:12, abaLarg:12, abaComp:56, abaDentro:9.5, cabeca:18, braco:13, bracoAlt:16, bracoComp:58, calcoLinha:37, calcoAlt:42, calcoComp:18, calcoEsp:9 };
+// eixos da dobradiça: porta → a lateral está em x; basculante → o topo está em y
+const eixoDob = pc => pc.mov?.tipo === 'basculante' ? { n:1, l:0 } : { n:0, l:1 };
+function caixaEixos(ax, a0, a1, l0, l1, z0, z1) { const b = [0, 0, 0, 0, z0, z1]; b[2*ax.n] = Math.min(a0, a1); b[2*ax.n+1] = Math.max(a0, a1); b[2*ax.l] = l0; b[2*ax.l+1] = l1; return b; }
+const caixaGeo = b => { const g = new THREE.BoxGeometry(b[1]-b[0], b[3]-b[2], b[5]-b[4]); g.translate((b[0]+b[1])/2, (b[2]+b[3])/2, (b[4]+b[5])/2); return g.toNonIndexed(); };
+function geoDobradicaCaneco(pc) {
+  const ax = eixoDob(pc), b = pc.box, zc = b[4] + 1, cN = (b[2*ax.n] + b[2*ax.n+1]) / 2, cL = (b[2*ax.l] + b[2*ax.l+1]) / 2;
+  const piv = pc.mov?.tipo === 'basculante' ? pc.mov.pivY : pc.mov?.pivX, sIn = piv === undefined || cN >= piv ? 1 : -1;   // para dentro da porta
+  const copo = new THREE.CylinderGeometry(DOB.caneco/2, DOB.caneco/2, DOB.prof, 28); copo.rotateX(Math.PI/2);
+  const c3 = [0, 0, zc + DOB.prof/2]; c3[ax.n] = cN; c3[ax.l] = cL; copo.translate(...c3);
+  const aba = caixaEixos(ax, cN + sIn*(DOB.abaDentro - DOB.abaLarg/2), cN + sIn*(DOB.abaDentro + DOB.abaLarg/2), cL - DOB.abaComp/2, cL + DOB.abaComp/2, zc - 1.5, zc);
+  const cab = caixaEixos(ax, cN - DOB.cabeca/2, cN + DOB.cabeca/2, cL - DOB.bracoAlt/2, cL + DOB.bracoAlt/2, zc - 11, zc - 1.5);
+  return mergeGeometries([copo.toNonIndexed(), caixaGeo(aba), caixaGeo(cab)]);
+}
+// braço e calço: acha a chapa do lado do eixo (lateral, divisória ou topo) e encosta neles a face de dentro dela
+function bracoDobradica(pc, pecas) {
+  const ax = eixoDob(pc), b = pc.box, zc = b[4] + 1, cN = (b[2*ax.n] + b[2*ax.n+1]) / 2, cL = (b[2*ax.l] + b[2*ax.l+1]) / 2;
+  const piv = pc.mov?.tipo === 'basculante' ? pc.mov.pivY : pc.mov?.pivX; if (piv === undefined) return null;
+  const sIn = cN >= piv ? 1 : -1, zLinha = zc - DOB.calcoLinha;
+  const face = q => sIn > 0 ? q.box[2*ax.n+1] : q.box[2*ax.n];
+  const cand = pecas.filter(q => q.cat === 'caixa' && q.box && q.box[2*ax.l] <= cL && q.box[2*ax.l+1] >= cL && q.box[4] <= zLinha && q.box[5] >= zLinha - 1
+    && (sIn > 0 ? face(q) <= cN + 6 && face(q) >= piv - 30 : face(q) >= cN - 6 && face(q) <= piv + 30));
+  if (!cand.length) return null;
+  const painel = cand.reduce((m, q) => Math.abs(face(q) - cN) < Math.abs(face(m) - cN) ? q : m), f = face(painel);
+  const braco = caixaEixos(ax, f, f + sIn*DOB.braco, cL - DOB.bracoAlt/2, cL + DOB.bracoAlt/2, zc - DOB.bracoComp, zc - 11);
+  const calco = caixaEixos(ax, f, f + sIn*DOB.calcoEsp, cL - DOB.calcoAlt/2, cL + DOB.calcoAlt/2, zLinha - DOB.calcoComp/2, zLinha + DOB.calcoComp/2);
+  return { painel, g:mergeGeometries([caixaGeo(braco), caixaGeo(calco)]) };
+}

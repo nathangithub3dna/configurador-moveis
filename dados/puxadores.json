@@ -76,5 +76,15 @@
     "largExterna": 20.5,
     "cor": "#c3c7ca",
     "conf": "o perfil abraça a borda da porta por fora (encaixe em U, sem usinar a porta); largura externa 20,5 para MDF 18 conforme o Rometal RM-086 (o DMA não publica); encaixe de 10 mm na borda (a porta fica 20 mm mais curta) — medida suposta, conferir na peça"
+  },
+  "8": {
+    "ref": "pux-hettich-asopus-128",
+    "rot": "Hettich Asopus 128 (alça tubular em H) · inox escovado",
+    "modelo": "tubular",
+    "furacao": 128,
+    "comp": 140,
+    "larg": 12,
+    "proj": 40,
+    "cor": "#b9bec2"
   }
 }

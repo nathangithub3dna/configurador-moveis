@@ -42,6 +42,12 @@ async function gerarGLB() {
       movimento: pc.mov ? (pc.mov.tipo==='porta' ? { tipo:'porta', lado:pc.mov.lado, pivo_m:[pc.mov.pivX/1000, 0, pc.mov.pivZ/1000], eixo:'y', angulo_max:pc.mov.angMax } : { tipo:'gaveta', curso_m:pc.mov.curso/1000, eixo:pc.mov.eixo || 'z' }) : null };
     c.add(m);
   }
+  // dobradiça (item 118): braço e calço, que no 3D ficam presos na lateral
+  for (const pc of estado.res.pecas.filter(q => q.papel === 'dobradica')) {
+    const b = bracoDobradica(pc, estado.res.pecas); if (!b) continue;
+    b.g.scale(0.001, 0.001, 0.001); mats.dobradica ||= new THREE.MeshStandardMaterial({ name:'niquelado', color:0xd3d6da, roughness:0.25, metalness:1 });
+    const m = new THREE.Mesh(b.g, mats.dobradica); m.name = `ferragem_niquelado_${pc.id}-braco`; c.add(m);
+  }
   return await new GLTFExporter().parseAsync(c, { binary:true });
 }
 // salvar: dentro do Claude usa o recurso de downloads dele; em qualquer outro navegador, baixa direto (arquivo comum)

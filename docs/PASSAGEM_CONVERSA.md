@@ -1,25 +1,20 @@
-# Passagem — Configurador de Móveis — 18/12/2026
+# Passagem — Configurador de Móveis — 27/12/2026
 
 ## Onde paramos
-Link do Claude na **versão 106**: item 117 (tela cheia do celular com as ferramentas embaixo e o botão no canto inferior direito). Item 88 (face visível) pronto na versão 105. Todos os testes iguais à referência, com a área nova `face-visivel`. Conferido na mesa real do Nathan (Drive, 14/12 12h17) nas 5 opções: sem erros, 6 parafusos na parede em todas.
+Link do Claude na **versão 107**: item 118. Puxador em alça tubular **Hettich Asopus 128** (9070103, inox escovado) entrou na biblioteca e nas opções de puxador; a dobradiça **Blum 71B3550** ganhou modelo 3D completo (caneco e cabeça andam com a porta; braço e calço ficam presos na lateral) e vai assim no pacote do Blender. Todos os testes iguais à referência, com a área nova `ferragens-3d`.
+
+O gabinete do banheiro do Nathan (Drive, "Gabinete do banheiro — 2026-12-27 21h15.json") foi passado para **Móvel livre** com o Asopus nas 2 portas e na gaveta e tapa-furo adesivo nas cabeças aparentes; salvo no Drive como arquivo novo (o de 21h15 ficou como estava). Foto realista renderizada no Blender **na nuvem** (bpy 5.0.1 instalado com uv em /tmp/bl; cena = cópia de `codigo/blender-cena-banheiro.py` com a pasta de saída trocada; tapa-furos postos a partir das fixações).
 
 ## Próximo passo
-1. O Nathan escolhe a opção na mesa dele (Construção › Cabeça de parafuso em face aparente) e diz se a face de baixo aparece. O projeto salvo continua com parafuso até lá.
-2. Pela fila: item 87 (furo de topo do parafuso e cavilhas que não vêm do 88), depois 89, 90, 92 (resto), item 35, Blocos 5, 3, 4, 7.
-
-## Feito nesta conversa
-- `fonte/js/nucleo/ferragens/face-visivel.js`: situação da face, opção da cabeça, minifix/cavilha com furos das duas peças, avisos. Opções e medidas em `dados/juncoes.json` (`cabecaAparente`).
-- Tela: 4 campos em Construção (cabeça, lado esquerdo, lado direito, face de baixo) e "Face de fora desta peça" na ficha.
-- Saídas: tapa-furo no 3D, compra por cor, folha (escareado/rebaixo, furo de borda, continuação da tabela), iLogic (furos que ele não corta vão na observação), CorteCloud, passo a passo.
-- Ambiente: lateral coberta só em parte (torre ao lado de balcão) só esconde a parte coberta.
+1. Item 119: o Nathan decide se cria o apoio "direto no chão". Hoje o gabinete com pés = 0 é lido como suspenso (5 parafusos na parede em vez de 3).
+2. Pela fila: item 87, depois 89, 90, 92 (resto), item 35, Blocos 5, 3, 4, 7.
 
 ## Sem testar / riscos
-- [Suposição] Escareado Ø8 × 2 e rebaixo Ø10 × 8: testar num retalho de MDF 18.
-- Sem preço na biblioteca: tapa-furo adesivo, tampão e minifix.
-- Resistência de tampão, minifix e cavilha na travessa do móvel suspenso não é calculada (item 90); sai aviso.
-- Formulários Armário e Gabinete continuam com parafuso à vista (não têm Construção).
-- Publicação v106 não aberta no aparelho do Nathan. v104 no Opera dele segue sem confirmação.
-- Folha de peça com minifix tem muitas cotas juntas; a tabela tem todos os furos.
+- Formato do braço, da cabeça e do calço da dobradiça e diâmetro dos pés do puxador (0,8 da barra): [Suposição], sem CAD do fabricante.
+- Puxador Asopus sai 40 mm: a porta 1 (lado da parede) passa a abrir só até 87,5° (antes 90°). Aviso aparece no móvel.
+- Sem preço do Asopus na biblioteca.
+- Versão 107 não aberta no aparelho do Nathan.
+- Render na nuvem: o ambiente (bpy) some quando a sessão acaba; para refazer, instalar de novo o wheel do bpy 5.0.1 (Python 3.11) com uv.
 
 ## Arquivos tocados
-Ver o commit do item 88.
+Ver o commit do item 118.

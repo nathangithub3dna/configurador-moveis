@@ -271,6 +271,15 @@
     "unid": "un",
     "emb": 1
   },
+  "pux-hettich-asopus-128": {
+    "grupo": "Ferragens",
+    "nome": "Puxador Asopus 128 mm, alça tubular Ø12, inox escovado",
+    "marca": "Hettich",
+    "codigo": "9070103",
+    "unid": "un",
+    "emb": 1,
+    "obs": "Ficha Hettich (shop.hettich.com, 27/12/2026): furação 128, comprimento 140, Ø12, altura 40. Vendido em qualquer quantidade."
+  },
   "pux-hettich-como-320": {
     "grupo": "Ferragens",
     "nome": "Puxador Como 320 mm, inox escovado",

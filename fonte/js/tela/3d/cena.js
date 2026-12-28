@@ -92,6 +92,7 @@ function geometriaDe(pc) {
   let g;
   if (pc.papel === 'corredica') return geoCorredica(pc);      // tela/3d/pecas-reais.js
   if (pc.papel === 'trilho-correr') return geoTrilho(pc);
+  if (pc.papel === 'dobradica') return geoDobradicaCaneco(pc);   // tela/3d/pecas-reais.js
   if (pc.forma?.tipo === 'livre') {
     // peça livre: contorno do desenho (recortes na borda de cima, vazados) extrudado para dentro da face A, nos eixos da peça
     const f = pc.forma, pts = [[0,0],[f.W,0],[f.W,f.H]];
@@ -124,6 +125,8 @@ function geometriaDe(pc) {
     const v = pc.forma.dir === 'v', comp = v ? h : w, larg = v ? w : h, mod = pc.forma.modelo || 'barra';
     if (mod === 'bloco') {
       g = new THREE.BoxGeometry(v?larg:comp, v?comp:larg, d); g.translate(c[0], c[1], z0 + d/2);
+    } else if (mod === 'tubular') {
+      g = geoPuxadorTubular(v, comp, larg, d, pc.forma.furacao || (comp - 32)); g.translate(c[0], c[1], z0);   // tela/3d/pecas-reais.js
     } else if (mod === 'concha') {
       // concha: base fina na frente + casca saliente (o dedo entra por baixo)
       const base = new THREE.BoxGeometry(v?larg:comp, v?comp:larg, 4); base.translate(0, 0, 2);
@@ -168,6 +171,12 @@ function construirCena(res) {
     mover.add(mesh); wrapper.add(mover); raiz.add(wrapper);
     const cExp = centro(pc.expPai ? porId.get(pc.expPai) : pc);
     nos.set(pc.id, { pc, mesh, wrapper, mover, dirExp: cExp.sub(mid), ang:0, slide:0 });
+  }
+  // dobradiça (item 118): o braço e o calço ficam presos na lateral, no grupo dela; o caneco anda com a porta
+  for (const pc of res.pecas.filter(q => q.papel === 'dobradica')) {
+    const b = bracoDobradica(pc, res.pecas); if (!b) continue;
+    const no = nos.get(b.painel.id), m = new THREE.Mesh(b.g, matCat.ferragem);
+    m.add(new THREE.LineSegments(new THREE.EdgesGeometry(b.g, 25), matLinha)); m.position.copy(no.mesh.position); m.userData.peca = pc; no.mover.add(m);
   }
   // fixações: ficam dentro do grupo da peça "dona" para acompanhar gaveta/explosão
   fixObjs = [];
