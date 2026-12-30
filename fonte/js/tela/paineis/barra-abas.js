@@ -12,6 +12,8 @@ function refletirFerramentas() {
   document.querySelectorAll('[data-ajuste="cortePos"]').forEach(r => { r.value = estado.cortePos; r.disabled = estado.corte === 'nenhum'; });
   document.querySelectorAll('[data-corte]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.corte === estado.corte)));
   $('selCorte').value = estado.corte;
+  document.querySelectorAll('[data-ajuste^="luz-"]').forEach(r => { r.value = estado.luz[r.dataset.ajuste.slice(4)]; });
+  $('grupoLuz').hidden = !estado.render;
 }
 function alternarFerramenta(chave) { estado[chave] = !estado[chave]; DEPOIS_FERRAMENTA[chave]?.(); refletirFerramentas(); }
 function definirCorte(eixo) { estado.corte = eixo; aplicarCorte(); refletirFerramentas(); }
@@ -28,12 +30,14 @@ function aplicarCorte() {
 }
 document.addEventListener('click', e => {
   const f = e.target.closest('[data-ferramenta]'); if (f) return alternarFerramenta(f.dataset.ferramenta);
-  const c = e.target.closest('[data-corte]'); if (c) definirCorte(c.dataset.corte);
+  const c = e.target.closest('[data-corte]'); if (c) return definirCorte(c.dataset.corte);
+  if (e.target.closest('[data-acao="luz-padrao"]')) { definirLuz(LUZ_PADRAO); refletirFerramentas(); }
 });
 document.addEventListener('input', e => {
   const a = e.target.dataset?.ajuste; if (!a) return;
   if (a === 'explode') estado.explode = Number(e.target.value) / 100;
   if (a === 'cortePos') { estado.cortePos = Number(e.target.value); aplicarCorte(); }
+  if (a.startsWith('luz-')) definirLuz({ [a.slice(4)]:e.target.value });
   refletirFerramentas();
 });
 document.addEventListener('change', e => { if (e.target.dataset?.ajuste === 'explode') construirCotas(); });

@@ -16,7 +16,7 @@ let cam = camP;
 const controles = new OrbitControls(cam, renderer.domElement);
 controles.enableDamping = true; controles.dampingFactor = 0.12;
 
-cena.add(new THREE.HemisphereLight(0xffffff, 0x9aa3a8, 1.9));
+const luzCeu = new THREE.HemisphereLight(0xffffff, 0x9aa3a8, 1.9); cena.add(luzCeu);
 const luz1 = new THREE.DirectionalLight(0xffffff, 1.5); luz1.position.set(1400, 2200, 2600); cena.add(luz1);
 const luz2 = new THREE.DirectionalLight(0xffffff, 0.5); luz2.position.set(-1600, 900, 800); cena.add(luz2);
 
@@ -249,6 +249,7 @@ function aplicarRender() {
     Object.assign(sc, { left:-m, right:m, top:m, bottom:-m, near:10, far:m * 6 }); sc.updateProjectionMatrix();
     chaoRender.scale.set(m * 2, m * 2, 1); chaoRender.position.set(L / 2, 0.5, P / 2 + 300);
   }
+  aplicarLuz();
   cena.traverse(o => { if (o.material) [].concat(o.material).forEach(mt => { mt.needsUpdate = true; }); });
 }
 

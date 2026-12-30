@@ -101,6 +101,13 @@
         <button class="btn" id="bCotas" data-ferramenta="cotas" aria-pressed="true" type="button">Cotas</button>
         <button class="btn" id="bRender" data-ferramenta="render" aria-pressed="false" type="button" title="Sombras e cores de foto, sem linhas (primeira versão)">Renderizado</button>
       </div>
+      <!-- luz do renderizado (item 120): só aparece com ele ligado; js/tela/3d/luz.js -->
+      <div class="grupo grupo-luz" id="grupoLuz" role="group" aria-label="Luz do renderizado" hidden>
+        <label class="desl">Luz: força<input type="range" id="rLuzForca" data-ajuste="luz-forca" min="10" max="200" value="100"></label>
+        <label class="desl">Lado<input type="range" id="rLuzLado" data-ajuste="luz-lado" min="-80" max="80" value="20"></label>
+        <label class="desl">Altura<input type="range" id="rLuzAltura" data-ajuste="luz-altura" min="10" max="85" value="35"></label>
+        <button class="btn" data-acao="luz-padrao" type="button" title="Volta a luz ao padrão">Luz padrão</button>
+      </div>
       <span class="sep"></span>
       <div class="grupo">
         <select id="selCorte" aria-label="Corte">
@@ -149,7 +156,7 @@
       <!-- tela cheia (item 117): canto inferior direito, ao alcance do polegar; na tela cheia o mesmo botão, no mesmo canto, vira "Sair" -->
       <button type="button" class="tela-cheia" id="bTelaCheia" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span data-texto="telaCheia">Tela cheia</span></button>
       <div class="faixa3d" id="faixa3d" hidden>
-        <div class="faixa3d-cab"><b data-texto="titulo"></b><button type="button" class="btn" id="faixa3dFechar">Pronto</button></div>
+        <div class="faixa3d-cab"><b data-texto="titulo"></b><button type="button" class="btn" data-faixa="luz" data-acao="luz-padrao" hidden>Luz padrão</button><button type="button" class="btn" id="faixa3dFechar">Pronto</button></div>
         <div data-faixa="explodir" hidden>
           <label class="faixa3d-reg">Afastar as peças<input type="range" id="t3Explodir" data-ajuste="explode" min="0" max="100" value="0"></label>
         </div>
@@ -161,6 +168,11 @@
             <button type="button" class="btn" data-corte="z">Fundo</button>
           </div>
           <label class="faixa3d-reg">Posição do corte<input type="range" id="t3Corte" data-ajuste="cortePos" min="0" max="100" value="50"></label>
+        </div>
+        <div data-faixa="luz" class="faixa3d-luz" hidden>
+          <label class="faixa3d-reg">Força<input type="range" id="t3LuzForca" data-ajuste="luz-forca" min="10" max="200" value="100"></label>
+          <label class="faixa3d-reg">Lado<input type="range" id="t3LuzLado" data-ajuste="luz-lado" min="-80" max="80" value="20"></label>
+          <label class="faixa3d-reg">Altura<input type="range" id="t3LuzAltura" data-ajuste="luz-altura" min="10" max="85" value="35"></label>
         </div>
         <div data-faixa="mostrar" hidden>
           <div class="faixa3d-opcoes duas">
@@ -425,6 +437,7 @@
 /*@inclui:js/tela/ajuste-nomes.js*/
 /*@inclui:js/tela/formulario.js*/
 /*@inclui:js/tela/3d/cena.js*/
+/*@inclui:js/tela/3d/luz.js*/
 /*@inclui:js/tela/3d/pecas-reais.js*/
 /*@inclui:js/tela/3d/cotas.js*/
 /*@inclui:js/tela/3d/camera.js*/

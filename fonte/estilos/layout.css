@@ -63,6 +63,8 @@ legend{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:upperc
 .barra .btn{padding:5px 9px;font-size:12.5px}
 .barra label.desl{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted)}
 .barra input[type=range]{width:110px;accent-color:var(--accent)}
+.barra .grupo-luz{flex-wrap:wrap;gap:4px 10px}
+.barra .grupo-luz[hidden]{display:none}
 .barra select{padding:5px 6px;border:1px solid var(--line);border-radius:6px;background:var(--surface);font-size:12.5px}
 .palco{position:relative;flex:1;min-height:0;touch-action:none}
 .palco canvas{display:block}
@@ -212,6 +214,8 @@ text.d-eixo,text.d-frente{fill:var(--muted);stroke:none;letter-spacing:.06em}
   .faixa3d-opcoes .btn{min-height:44px;width:auto;padding:4px;justify-content:center;font-size:13px}
   .faixa3d-reg{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted)}
   .faixa3d-reg input{width:100%;height:36px}
+  .faixa3d-luz .faixa3d-reg{display:grid;grid-template-columns:52px minmax(0,1fr);align-items:center}
+  .faixa3d-cab b{margin-right:auto}
   .leg-fix{top:auto;left:80px;right:8px;bottom:8px;max-width:none;font-size:11px}
   .faixa3d:not([hidden])~.leg-fix{display:none}
 }

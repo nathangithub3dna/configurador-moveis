@@ -108,6 +108,8 @@ legend{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:upperc
 .barra .btn{padding:5px 9px;font-size:12.5px}
 .barra label.desl{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted)}
 .barra input[type=range]{width:110px;accent-color:var(--accent)}
+.barra .grupo-luz{flex-wrap:wrap;gap:4px 10px}
+.barra .grupo-luz[hidden]{display:none}
 .barra select{padding:5px 6px;border:1px solid var(--line);border-radius:6px;background:var(--surface);font-size:12.5px}
 .palco{position:relative;flex:1;min-height:0;touch-action:none}
 .palco canvas{display:block}
@@ -257,6 +259,8 @@ text.d-eixo,text.d-frente{fill:var(--muted);stroke:none;letter-spacing:.06em}
   .faixa3d-opcoes .btn{min-height:44px;width:auto;padding:4px;justify-content:center;font-size:13px}
   .faixa3d-reg{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted)}
   .faixa3d-reg input{width:100%;height:36px}
+  .faixa3d-luz .faixa3d-reg{display:grid;grid-template-columns:52px minmax(0,1fr);align-items:center}
+  .faixa3d-cab b{margin-right:auto}
   .leg-fix{top:auto;left:80px;right:8px;bottom:8px;max-width:none;font-size:11px}
   .faixa3d:not([hidden])~.leg-fix{display:none}
 }
@@ -881,6 +885,13 @@ body{padding-left:calc(var(--trilho) + 28px)}
         <button class="btn" id="bCotas" data-ferramenta="cotas" aria-pressed="true" type="button">Cotas</button>
         <button class="btn" id="bRender" data-ferramenta="render" aria-pressed="false" type="button" title="Sombras e cores de foto, sem linhas (primeira versão)">Renderizado</button>
       </div>
+      <!-- luz do renderizado (item 120): só aparece com ele ligado; js/tela/3d/luz.js -->
+      <div class="grupo grupo-luz" id="grupoLuz" role="group" aria-label="Luz do renderizado" hidden>
+        <label class="desl">Luz: força<input type="range" id="rLuzForca" data-ajuste="luz-forca" min="10" max="200" value="100"></label>
+        <label class="desl">Lado<input type="range" id="rLuzLado" data-ajuste="luz-lado" min="-80" max="80" value="20"></label>
+        <label class="desl">Altura<input type="range" id="rLuzAltura" data-ajuste="luz-altura" min="10" max="85" value="35"></label>
+        <button class="btn" data-acao="luz-padrao" type="button" title="Volta a luz ao padrão">Luz padrão</button>
+      </div>
       <span class="sep"></span>
       <div class="grupo">
         <select id="selCorte" aria-label="Corte">
@@ -929,7 +940,7 @@ body{padding-left:calc(var(--trilho) + 28px)}
       <!-- tela cheia (item 117): canto inferior direito, ao alcance do polegar; na tela cheia o mesmo botão, no mesmo canto, vira "Sair" -->
       <button type="button" class="tela-cheia" id="bTelaCheia" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span data-texto="telaCheia">Tela cheia</span></button>
       <div class="faixa3d" id="faixa3d" hidden>
-        <div class="faixa3d-cab"><b data-texto="titulo"></b><button type="button" class="btn" id="faixa3dFechar">Pronto</button></div>
+        <div class="faixa3d-cab"><b data-texto="titulo"></b><button type="button" class="btn" data-faixa="luz" data-acao="luz-padrao" hidden>Luz padrão</button><button type="button" class="btn" id="faixa3dFechar">Pronto</button></div>
         <div data-faixa="explodir" hidden>
           <label class="faixa3d-reg">Afastar as peças<input type="range" id="t3Explodir" data-ajuste="explode" min="0" max="100" value="0"></label>
         </div>
@@ -941,6 +952,11 @@ body{padding-left:calc(var(--trilho) + 28px)}
             <button type="button" class="btn" data-corte="z">Fundo</button>
           </div>
           <label class="faixa3d-reg">Posição do corte<input type="range" id="t3Corte" data-ajuste="cortePos" min="0" max="100" value="50"></label>
+        </div>
+        <div data-faixa="luz" class="faixa3d-luz" hidden>
+          <label class="faixa3d-reg">Força<input type="range" id="t3LuzForca" data-ajuste="luz-forca" min="10" max="200" value="100"></label>
+          <label class="faixa3d-reg">Lado<input type="range" id="t3LuzLado" data-ajuste="luz-lado" min="-80" max="80" value="20"></label>
+          <label class="faixa3d-reg">Altura<input type="range" id="t3LuzAltura" data-ajuste="luz-altura" min="10" max="85" value="35"></label>
         </div>
         <div data-faixa="mostrar" hidden>
           <div class="faixa3d-opcoes duas">
@@ -12125,7 +12141,7 @@ let cam = camP;
 const controles = new OrbitControls(cam, renderer.domElement);
 controles.enableDamping = true; controles.dampingFactor = 0.12;
 
-cena.add(new THREE.HemisphereLight(0xffffff, 0x9aa3a8, 1.9));
+const luzCeu = new THREE.HemisphereLight(0xffffff, 0x9aa3a8, 1.9); cena.add(luzCeu);
 const luz1 = new THREE.DirectionalLight(0xffffff, 1.5); luz1.position.set(1400, 2200, 2600); cena.add(luz1);
 const luz2 = new THREE.DirectionalLight(0xffffff, 0.5); luz2.position.set(-1600, 900, 800); cena.add(luz2);
 
@@ -12358,6 +12374,7 @@ function aplicarRender() {
     Object.assign(sc, { left:-m, right:m, top:m, bottom:-m, near:10, far:m * 6 }); sc.updateProjectionMatrix();
     chaoRender.scale.set(m * 2, m * 2, 1); chaoRender.position.set(L / 2, 0.5, P / 2 + 300);
   }
+  aplicarLuz();
   cena.traverse(o => { if (o.material) [].concat(o.material).forEach(mt => { mt.needsUpdate = true; }); });
 }
 
@@ -12379,6 +12396,28 @@ function aplicarTema() {
 }
 try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', aplicarTema); } catch(e) {}
 new MutationObserver(aplicarTema).observe(document.documentElement, { attributes:true, attributeFilter:['data-theme'] });
+// TELA — luz do modo renderizado (item 120, pedido do Nathan 29/12): força, lado e altura, ajustados pelas réguas data-ajuste (barra-abas.js).
+// Só vale com o Renderizado ligado; no modo técnico a luz é sempre a fixa. Fica guardada no aparelho, não no projeto.
+const LUZ_PADRAO = { forca:100, lado:20, altura:35 };   // força em %; lado em graus (− esquerda, + direita do móvel); altura em graus acima do piso
+const LUZ_LIMITES = { forca:[10, 200], lado:[-80, 80], altura:[10, 85] };   // iguais aos min/max das réguas em pagina.html; atrás do móvel é parede
+const CHAVE_LUZ = 'configurador-moveis:luz';
+const LUZ_FIXA = { pos:luz1.position.clone(), luzes:[luzCeu, luz1, luz2].map(l => [l, l.intensity]) };
+const valorLuz = (k, v) => v !== null && v !== '' && Number.isFinite(Number(v)) ? Math.min(LUZ_LIMITES[k][1], Math.max(LUZ_LIMITES[k][0], Number(v))) : LUZ_PADRAO[k];
+{ let g = {}; try { g = JSON.parse(localStorage.getItem(CHAVE_LUZ)) || {}; } catch (e) {}
+  estado.luz = Object.fromEntries(Object.keys(LUZ_PADRAO).map(k => [k, valorLuz(k, g[k] ?? null)])); }
+function aplicarLuz() {
+  const on = !!estado.render, { forca, lado, altura } = estado.luz;
+  LUZ_FIXA.luzes.forEach(([l, i]) => { l.intensity = on ? i * forca / 100 : i; });
+  if (!on || !dimsCena) { luz1.position.copy(LUZ_FIXA.pos); return; }
+  // gira em volta do centro do móvel, sempre à mesma distância (dentro do alcance da sombra definido em aplicarRender)
+  const a = lado * Math.PI / 180, h = altura * Math.PI / 180, { L, P } = dimsCena, H = dimsCena.H + (dimsCena.elev || 0), dist = (Math.max(L, H, P) + 1500) * 2;
+  luz1.position.set(Math.sin(a) * Math.cos(h), Math.sin(h), Math.cos(a) * Math.cos(h)).multiplyScalar(dist).add(luz1.target.position);
+}
+function definirLuz(mudar) {
+  for (const [k, v] of Object.entries(mudar)) estado.luz[k] = valorLuz(k, v);
+  try { localStorage.setItem(CHAVE_LUZ, JSON.stringify(estado.luz)); } catch (e) {}
+  aplicarLuz();
+}
 // TELA — desenho das ferragens próximo da peça real (pedido do Nathan 13/12: "eu gostaria de ver a peça real… para que não pareça mal feito").
 // Perfil G, corrediça telescópica e trilho de correr são a SEÇÃO da peça extrudada no comprimento; parafusos, pinos e cavilhas
 // são peças torneadas (cabeça, rosca, ponta). Medidas de seção marcadas [Suposição] onde não há ficha do fabricante.
@@ -12777,6 +12816,8 @@ function refletirFerramentas() {
   document.querySelectorAll('[data-ajuste="cortePos"]').forEach(r => { r.value = estado.cortePos; r.disabled = estado.corte === 'nenhum'; });
   document.querySelectorAll('[data-corte]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.corte === estado.corte)));
   $('selCorte').value = estado.corte;
+  document.querySelectorAll('[data-ajuste^="luz-"]').forEach(r => { r.value = estado.luz[r.dataset.ajuste.slice(4)]; });
+  $('grupoLuz').hidden = !estado.render;
 }
 function alternarFerramenta(chave) { estado[chave] = !estado[chave]; DEPOIS_FERRAMENTA[chave]?.(); refletirFerramentas(); }
 function definirCorte(eixo) { estado.corte = eixo; aplicarCorte(); refletirFerramentas(); }
@@ -12793,12 +12834,14 @@ function aplicarCorte() {
 }
 document.addEventListener('click', e => {
   const f = e.target.closest('[data-ferramenta]'); if (f) return alternarFerramenta(f.dataset.ferramenta);
-  const c = e.target.closest('[data-corte]'); if (c) definirCorte(c.dataset.corte);
+  const c = e.target.closest('[data-corte]'); if (c) return definirCorte(c.dataset.corte);
+  if (e.target.closest('[data-acao="luz-padrao"]')) { definirLuz(LUZ_PADRAO); refletirFerramentas(); }
 });
 document.addEventListener('input', e => {
   const a = e.target.dataset?.ajuste; if (!a) return;
   if (a === 'explode') estado.explode = Number(e.target.value) / 100;
   if (a === 'cortePos') { estado.cortePos = Number(e.target.value); aplicarCorte(); }
+  if (a.startsWith('luz-')) definirLuz({ [a.slice(4)]:e.target.value });
   refletirFerramentas();
 });
 document.addEventListener('change', e => { if (e.target.dataset?.ajuste === 'explode') construirCotas(); });
@@ -12812,7 +12855,7 @@ refletirFerramentas();
 // TELA — trilho do 3D no celular (item 94, opção B, 13/12). Aqui só fica o que é do trilho: qual faixa está aberta.
 // Ligar/desligar, cortar e explodir são as mesmas funções da barra (barra-abas.js), pelos atributos data-ferramenta/data-ajuste/data-corte.
 (() => {
-  const TITULOS = { explodir:'Explodir', cortar:'Cortar o móvel', mostrar:'Mostrar no 3D' };
+  const TITULOS = { explodir:'Explodir', cortar:'Cortar o móvel', mostrar:'Mostrar no 3D', luz:'Luz' };
   let aberta = '';
   function mostrarFaixa() {
     const faixa = $('faixa3d');
@@ -12822,6 +12865,9 @@ refletirFerramentas();
     faixa.querySelector('[data-texto="titulo"]').textContent = TITULOS[aberta] || '';
   }
   $('trilho3d').addEventListener('click', e => { const b = e.target.closest('[data-faixa-abre]'); if (!b) return; aberta = aberta === b.dataset.faixaAbre ? '' : b.dataset.faixaAbre; mostrarFaixa(); });
+  // item 120: ligar o Render abre a faixa da luz; desligar fecha. "Pronto" fecha só a faixa, e o Render continua ligado.
+  // Escuta no document para rodar depois de barra-abas.js, que é quem muda estado.render.
+  document.addEventListener('click', e => { if (!e.target.closest('#trilho3d [data-ferramenta="render"]')) return; aberta = estado.render ? 'luz' : aberta === 'luz' ? '' : aberta; mostrarFaixa(); });
   $('faixa3dFechar').addEventListener('click', () => { aberta = ''; mostrarFaixa(); });
   mostrarFaixa();
   // TELA CHEIA (13/12, pedido do Nathan): some o topo, as etapas e a barra "Editar o móvel"; fica só o móvel e as ferramentas.
@@ -13600,7 +13646,7 @@ aplicarTema();
 carregarProjeto();
 redimensionar();
 quadro();
-window.__configurador = { FORMATO, R, trilhoCorredica, listaDeCompras, calcularFixacoes, chaveMontagem, antesDe, converterFormato, abrirProjetoTexto, salvarNuvem, atualizar, selecionar, nosAtual: () => nos, AMB, pecaDeTeste, conferenciaFabricacao, calcularOrcamento, congelarRevisao, orcamentoPDF, folhaPecaSVG, folhasDaPeca, folhasPDF, capaSVG, montagemSVG, ED, pedidoCorteCloud, codigosDasPecas, etiquetasPDF, planoDeCorte, gerarModuloV3, CONVERSORES_V3, resolverMetodo, METODOS_CONSTRUCAO, estado, TIPOS, listaDeCorte, nos, gerarPDF, listaDesenhos, gerarILogic, posicaoInventor, cam: () => ({ camera: cam, controles }) };
+window.__configurador = { FORMATO, R, trilhoCorredica, listaDeCompras, calcularFixacoes, chaveMontagem, antesDe, converterFormato, abrirProjetoTexto, salvarNuvem, atualizar, selecionar, nosAtual: () => nos, AMB, pecaDeTeste, conferenciaFabricacao, calcularOrcamento, congelarRevisao, orcamentoPDF, folhaPecaSVG, folhasDaPeca, folhasPDF, capaSVG, montagemSVG, ED, pedidoCorteCloud, codigosDasPecas, etiquetasPDF, planoDeCorte, gerarModuloV3, CONVERSORES_V3, resolverMetodo, METODOS_CONSTRUCAO, estado, TIPOS, listaDeCorte, nos, gerarPDF, listaDesenhos, gerarILogic, posicaoInventor, cam: () => ({ camera: cam, controles }), luzCena: () => ({ forca: luz1.intensity, ceu: luzCeu.intensity, pos: luz1.position.toArray(), alvo: luz1.target.position.toArray(), alcance: luz1.shadow.camera.far }) };
 /* =====================================================================
    5a. TELA DO MÓVEL LIVRE — liga a estrutura (modelos em pagina.html) à
    lógica (js/editor-modulo.js). Aqui só se preenche e se reage a cliques;
